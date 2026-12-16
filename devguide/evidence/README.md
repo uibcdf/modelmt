@@ -1,0 +1,106 @@
+# One deposited prediction, two reference copies
+
+[Guide](../README.md) · Observed on 15 December 2026 · Linux x86-64
+
+How much does agreement depend on which experimental copy is used?
+This repository reproduced the earlier [MolSysMT experiment](https://git.uibcdf.org/MolI/molsysmt/src/commit/121648d181db81272a26846f0fabf99bb18ee77d/devguide/scientific_models/structure.md#tctim-reference-sensitivity)
+using existing public operations. The comparison code is specific to these
+data. No ModelMT package, provider runtime or prediction was used.
+
+## Reproduce from the repository root
+
+For the original-file study use an environment with MolSysMT, Sabueso,
+PyUnitWizard, NumPy, pytest and pytest-receptor. Set `MODELMT_SAMPLE`
+to an authorized local copy of the Sabueso directory. At Ixtlilton this is
+the existing shared input. Leave that directory unchanged.
+
+```bash
+export MODELMT_SAMPLE=/fast_data_2/MolI/sabueso/local_data/validation/prediction-confidence-164-20261211
+export PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES=""
+python devguide/evidence/replay_offline.py
+```
+
+The [replay command](replay_offline.py) requires the directory setting and
+runs [four tests](test_reference.py) with pytest-receptor. It fails on
+unexpected Python imports of `boltz`, `alphafold`, `alphafold3`, `torch` or
+`jax` and checks Python audit events for socket connection, address lookup
+and datagram send attempts. The observed run passed all four tests with
+zero blocked attempts. This process-local diagnostic does not enforce OS
+isolation or inspect native network activity.
+
+For ordinary development run `python -m pytest --receptor=llm devguide/evidence`.
+With `MODELMT_SAMPLE` unset only the synthetic threshold and file-integrity
+tests run. Two original-file tests explicitly skip. With it set, missing
+files or failed digests fail the study. No automatic download is provided.
+
+## Source and provenance
+
+The [Sabueso receipt](https://git.uibcdf.org/MolI/sabueso/src/commit/8cc326d07cc713e67739223aa19ea3027d3b23b0/devguide/evidence/prediction_confidence_receiving_20261211.md)
+identifies the source capture. Credit Google DeepMind and EMBL-EBI for
+[AlphaFold DB entry P52270](https://alphafold.ebi.ac.uk/entry/P52270).
+The crystal structure is [1TCD in the Protein Data Bank](https://www.rcsb.org/structure/1TCD)
+as distributed in MolSysMT. The input files remain with their providers.
+
+| Original file | SHA-256 |
+| --- | --- |
+| AF-P52270-F1-model_v6.cif | `5f33a9bc769eed6f07d4e775431d714137fbc7f5a0d1bfcf1609c79683d66c41` |
+| AF-P52270-F1-predicted_aligned_error_v6.json | `ac8e81cf534efe8a4baa8377d4577779daabf01bcb50b3a77b3ab912876874e8` |
+| AF-P52270-F1-prediction-api.json | `f4a42682a479b14597601351fa5cec6402ee8287c7edb86f30f1100deb193917` |
+| 1tcd.pdb | `6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d` |
+
+Python 3.14.10, NumPy 2.5.5, pytest 9.2.0 and pytest-receptor
+`1.2.3+6.g4687c72` were used. The editable imports resolved to the
+following checkouts. Their generated version strings can refer to earlier
+installation revisions.
+
+| Import | Git revision at replay | Reported version |
+| --- | --- | --- |
+| molsysmt | `121648d181db81272a26846f0fabf99bb18ee77d` | `0.24.0+8.g50406ff99` |
+| sabueso | `9ce4efe81e9a9e20c532dbc712c03678c7460b6d` | `0.17.0+10.g19d9ce72` |
+| pyunitwizard | `e26492d6eace02d64307b99e214d533be41fffe6` | `0.29.5+5.g4b68ca4` |
+
+The MolSysMT native extension file had SHA-256
+`0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a`.
+The study did not verify a clean wheel build or capture a Recorda
+prediction event.
+
+## Method and observations
+
+The pinned model contains 251 positions. Ordered Cα labels run from 4 to
+251 in 1TCD A and 3 to 251 in B. The test checks ordering and residue
+names across the 248 shared positions. It uses this fixture's verified
+numbering. An unrelated target requires its own correspondence.
+
+For each site, consider all other selected Cα sites strictly within 15 Å
+in the reference. Compute the absolute change in each pair distance.
+At each of 0.5, 1, 2 and 4 Å count the fraction strictly below the threshold.
+Average the four fractions and multiply by 100. Weight sites equally.
+The common-pair comparison uses the intersection of the two reference
+neighbourhoods. Pair counts below are unordered. A site with no eligible
+neighbours stops this particular control.
+
+| Pair choice | Pairs A | Pairs B | Mean A | Mean B | Sites differing by more than five points |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Per reference | 6,612 | 6,548 | 99.58 | 96.77 | 30 of 248 |
+| Common pairs | 6,442 | 6,442 | 99.56 | 97.04 | 28 of 248 |
+
+The numerical tests use a tolerance of 0.005 for rounded means.
+Self-comparison yields 100 at all sites. Reversing the predicted axis
+without changing the declared mapping gives 26.66 against A. The latter
+is a negative control for correspondence. A high score alone cannot
+certify an atom map.
+
+**Source claims.** The ModelCIF gives 97.32 for global pLDDT and the
+metadata capture gives 97.31. The mean of local scores at the shared
+positions is 97.68. These assertions have distinct origins or scopes.
+Using one-based reference positions, PAE aligned on 1 and evaluated at 5
+is 11 Å. Reversing the roles yields 6 Å. A transpose would change the result.
+
+**Limitations.** The Cα comparison follows the idea of a
+[local distance test](https://github.com/google-deepmind/alphafold/blob/main/alphafold/model/lddt.py)
+on a restricted scope. It excludes side chains, interfaces and chemistry
+checks. The copies share a crystal. They do not establish predictive
+performance, calibration, independence or a preferred reference. The
+five-point contrast describes this example only.
