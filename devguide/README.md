@@ -21,6 +21,7 @@ ModelMT has no installable library or live provider. Start with
 | Compare a model with observations | [Assessment](assessment.md) | [Reproduce the 1TCD study](evidence/README.md) |
 | Understand the proposed Python interface | [Native objects and worked trace](native_objects.md) | [API design](public_api_design.md), [architecture](architecture.md) and [provenance](provenance.md) |
 | Identify a method or model revision | [Model taxonomy](model_taxonomy.md) | [Capability evidence](validation.md) |
+| Find a technology named by Tamarind Bio | [Two-article inventory](tamarind_inventory.md) | [Responsibilities across MolI](boundaries.md) |
 | Evaluate a technology | [Provider inventory](engine_inventory.md) | [Integration policy](engine_integration.md), [Boltz](boltz.md) and [AlphaFold](alphafold.md) |
 | Collaborate across MolI | [Boundaries](boundaries.md) | [Reference cases](reference_cases.md) |
 | Check a claim | [Validation matrix](validation.md) | [Scientific benchmarks](scientific_benchmarks.md) |

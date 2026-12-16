@@ -9,6 +9,10 @@ contains a broader inventory and its sources. A technology appearing here
 does not establish a dependency, license decision, supported version or
 performance ranking. No engine has been qualified in ModelMT.
 
+The [Tamarind Bio inventory](tamarind_inventory.md) covers both articles,
+including technologies outside the first priorities below. Each entry
+identifies a question for ModelMT or an exchange with another component.
+
 | Priority | Technology | What it would teach us | Decision before inclusion |
 | --- | --- | --- | --- |
 | First archive and possible first runtime | [Boltz-2](boltz.md) | Whether a monomer and a declared complex can share output handling. | Verify original outputs, positional maps, optional matrix semantics, local-only execution and runtime compatibility. |
