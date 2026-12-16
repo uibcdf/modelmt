@@ -4,10 +4,41 @@ import importlib.abc
 import os
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 BLOCKED = {"alphafold", "alphafold3", "boltz", "jax", "torch"}
 SOCKET_EVENTS = {"socket.connect", "socket.getaddrinfo", "socket.sendto"}
+
+
+REQUIRED = (
+    "test_strict_thresholds_and_empty_denominator",
+    "test_reject_changed_bytes_before_parsing",
+    "test_preserve_provider_discrepancy_and_pae_direction",
+    "test_same_prediction_two_reference_copies",
+)
+
+
+class RequiredChecks:
+    """Require successful execution of every reviewed observation exactly once."""
+
+    def __init__(self):
+        self.passed = Counter()
+
+    def pytest_runtest_logreport(self, report):
+        if report.passed and not hasattr(report, "wasxfail"):
+            name = report.nodeid.rsplit("/", 1)[-1]
+            self.passed[name, report.when] += 1
+
+    def incomplete(self):
+        return [
+            name
+            for name in REQUIRED
+            if any(
+                self.passed[f"test_reference.py::{name}", phase] != 1
+                for phase in ("setup", "call", "teardown")
+            )
+        ]
 
 
 def main():
@@ -34,6 +65,7 @@ def main():
     sys.addaudithook(check_socket)
     import pytest
 
+    checks = RequiredChecks()
     with tempfile.TemporaryDirectory(prefix="modelmt-study-") as tmp:
         status = pytest.main(
             [
@@ -43,10 +75,18 @@ def main():
                 f"cache_dir={tmp}/cache",
                 f"--basetemp={tmp}/work",
                 str(Path(__file__).with_name("test_reference.py")),
-            ]
+            ],
+            plugins=[checks],
         )
     print(f"Blocked attempts: {attempts}")
-    return status or int(bool(attempts))
+    incomplete = checks.incomplete()
+    if incomplete:
+        print(
+            "Incomplete or repeated study checks:",
+            ", ".join(incomplete),
+            file=sys.stderr,
+        )
+    return status or int(bool(attempts or incomplete))
 
 
 if __name__ == "__main__":

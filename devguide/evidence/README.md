@@ -31,9 +31,17 @@ zero blocked attempts. This process-local diagnostic does not enforce OS
 isolation or inspect native network activity.
 
 For ordinary development run `python -m pytest --receptor=llm devguide/evidence`.
-With `MODELMT_SAMPLE` unset only the synthetic threshold and file-integrity
-tests run. Two original-file tests explicitly skip. With it set, missing
-files or failed digests fail the study. No automatic download is provided.
+Without `MODELMT_SAMPLE`, ordinary pytest skips the original-file tests.
+With it set, missing files or failed digests fail the study. No automatic
+download is provided. Ordinary pytest also runs a [launcher regression](test_replay_offline.py).
+
+**Replay correction, 15 December 2026.** In [the initial revision](https://git.uibcdf.org/MolI/modelmt/commit/31cf9b5f03fb9ba594642ede30f07e951bdae9be)
+an inherited `PYTEST_ADDOPTS="-k strict_thresholds"` produced a successful
+one-test subset even with an invalid dataset path. The original four-test
+receipt remains valid. Under [ModelMT #2](https://git.uibcdf.org/MolI/modelmt/issues/2)
+the dedicated command additionally requires one successful setup, call and
+teardown per reviewed case. A reduced run can no longer certify the study.
+Keep the launcher's required cases in sync with changes to this study.
 
 ## Source and provenance
 
