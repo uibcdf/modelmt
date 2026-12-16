@@ -12,6 +12,11 @@
 | Does the method estimate its error adequately? | Matched predictions and observations from an independent cohort, using a defined target quantity. | A disagreement score may measure a different endpoint from the provider estimate. |
 | Which candidate should be examined first? | A declared ranking criterion, alternatives, eligibility and sensitivity to scope. | The decision to use a candidate remains with the caller or protocol. |
 
+Before combining measurements, inspect the [evidence for individual regions
+and relationships](structural_evidence.md). The [constructed examples](evidence/README.md#two-blind-spots-in-the-distance-comparison)
+show how a perfect local score can coexist with a change of handedness
+or an incorrect relative placement.
+
 ## Comparison procedure to evaluate
 
 1. Identify the candidate geometry, state, source scope and reference

@@ -23,6 +23,16 @@ among candidates. They separate when an archived prediction is reopened
 years later, a reference changes, or a model from an unrelated method
 needs evaluation. The original result should survive all three events.
 
+## A test of usefulness for MolI
+
+A researcher should be able to ask which structural conclusions survive
+a new reference or a different method, inspect the conflicting observations
+and find the results affected by an earlier mistake. Treat support for
+local structure, relative placement and molecular plausibility separately.
+The [design review](design_review.md) explains the implications for the
+first delivery. The [investigation example](moli_integration.md) follows
+a changed observation across component boundaries.
+
 ## Why a component
 
 A molecular system can faithfully represent the observable atoms and

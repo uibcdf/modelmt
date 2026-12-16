@@ -21,6 +21,24 @@ defer admission would leave the records and tests usable by existing owners.
 | Live generation | A bounded, attributable local profile produces candidates that can be reopened without the engine. | Code, assets, compatibility, resource limits or data permissions remain unresolved. |
 | Scientific evaluation | An independent benchmark quantifies error, uncertainty, abstention and out-of-domain limits. | The evaluation population overlaps development data without a suitable control. |
 
+## Priorities beyond the initial delivery
+
+1. **Spatially resolved evidence.** Separate what is known about a
+   region from its placement relative to the rest of the model. Extend
+   the two blind-spot controls to independent reference observations.
+2. **Methods and collections.** Exercise [a provider substitution](provider_comparison.md)
+   with missing outcomes and genuinely different evidence definitions.
+   Recover a partially completed comparison and measure the cost of
+   querying one block from a large result.
+3. **Alternative hypotheses.** Preserve conflicting observations and
+   identify which differences survive reference and correspondence choices.
+   Use the [MolI receiving case](moli_integration.md) to show that a
+   scientist can revise one conclusion without replacing unrelated results.
+4. **Broader structural evidence.** Evaluate comparative models, partial
+   observations and heterogeneous chemistry through [explicit evidence
+   profiles](structural_evidence.md#beyond-a-single-reference-structure).
+   Verify new scopes independently before generalizing rankings or confidence.
+
 ## Longer-range scientific questions
 
 - Can a modeller distinguish uncertain relative domain placement from

@@ -12,7 +12,7 @@ and verified readers rather than requiring all evidence to fit in one file.
 
 | Part | Minimum content |
 | --- | --- |
-| Manifest | Version, archive ID, source kind, original references, request, candidate ledger and artifact table. |
+| Manifest | Version, archive ID, source kind, original references, request when known, outcome ledger, model identities and artifact table. |
 | Artifacts | Logical ID, role, owner, media or schema type, relative location or explicit external reference, byte length and SHA-256. |
 | Molecular views | Source coordinates, optional H5MSM projection, maps, precision, units and any processing or losses. |
 | Confidence | Original field identity, scope, axes, units, shape, encoding and data reference. Preserve native extensions and distinguish optional absence. |

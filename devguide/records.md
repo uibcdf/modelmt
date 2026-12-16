@@ -13,7 +13,8 @@ their original field names.
 | --- | --- |
 | Request | Identity, task, ordered occurrences, supplied evidence and hashes, expected slots, declared chemistry, requested outputs, settings and execution permissions. |
 | Run or import | Stable ID, origin kind, source references, implementation and model revisions where known, requested and effective settings, assets, limits and attempts. Keep unknown facts explicit. |
-| Candidate row | ID, request slot if known, source identifiers, rank and ranking definition, technical status and reasons, usable output index, coordinates, maps and evidence references when available. |
+| Outcome row | ID, slot and attempt if known, source identifiers, status, reasons, optional model reference and retained artifact references. Also represent imported outcomes with unknown slot history. |
+| Structural candidate | Model ID, original rank and definition when known, links to outcomes, molecular content, maps, quality evidence, eligibility and usable output index where applicable. |
 | Measurement | Definition and version, subject, candidate, axes and direction, unit or scale, values or reference, coverage, missing reasons and source. Preserve raw alongside derived values. |
 | Projection | Source candidate IDs, output order, structure and chemical-state indices, original and output maps, omitted fields, reductions, unit conversions and historical observations. |
 | Assessment | Assessment ID, inputs, reference versions, selection, correspondence, algorithm, settings, endpoint, eligible and evaluated counts, observations, exclusions, uncertainty, dependence and limitations. |
@@ -39,6 +40,20 @@ metadata. Unknown extensions must remain recoverable or be reported as lost.
 | No reference or no overlap | Report what could be assessed and why the requested reference comparison was unevaluated. |
 | Only part of the requested scope was evaluated | Give counts, masks and exclusions for the full requested scope. Report partial coverage. |
 | Evidence output was capped | Track truncation separately from the fraction actually evaluated. |
+
+## Counting and addressing
+
+Expose requested slots, observed attempts, outcome rows, structural
+candidates, usable projections and independent evidence groups separately.
+Give a count only where the inventory is known. A directory with one
+top-ranked file establishes neither how many samples were requested nor
+whether they were independent. An empty ledger for an uninspectable
+directory cannot support a zero-failure claim.
+
+Use `prediction.outcomes` for diagnosis and `prediction.candidates`
+for identified structural models. Follow outcome links to the candidate
+and resolve usable coordinates through their maps. Preserve rejected
+artifacts and original status codes. See the [worked example](conceptual_data_model.md#worked-sample-ledger).
 
 ## Independent axes
 

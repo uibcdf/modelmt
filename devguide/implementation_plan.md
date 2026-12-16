@@ -18,7 +18,7 @@ Use the central guide synchronizer for adopted relationships. Verify
 the import, test tools, dependency metadata and packaged artifacts in
 the supported profile before claiming a runnable package.
 
-## 1. Deliver one verified offline path
+## 1. Deliver one verified offline path with a scientific comparison
 
 Consume an existing single-chain manifest through the public MolSysMT
 reader. Preserve the manifest and digest. Build candidate records through
@@ -26,19 +26,30 @@ explicit output indices. Expose read-only inspection, one native projection
 and a selected confidence query. Preserve the optional capture policy.
 Supply an example that opens a moved archive without the engine.
 
+In the same milestone, assess a supplied structural model without requiring
+a provider record. Contrast a local and a relational endpoint and attach
+the mapped support, eligibility and limitations to each. Exercise the
+[constructed controls](evidence/README.md#two-blind-spots-in-the-distance-comparison)
+and make the disagreement recoverable from a fresh process. A user should
+be able to trace a surprising result back to its evidence. A reader alone
+would leave the central scientific question unanswered.
+
 Exit when original, missing, failed, reordered, damaged and incompatible
 cases satisfy [the validation matrix](validation.md). Include an authorized
 provider-produced example independent of the synthetic archive writer.
 Do not alter the existing MolSysMT return value to fit this design.
 
-## 2. Provide a second interpretation and an independent assessment
+## 2. Compare providers and alternative references
 
+Test the [provider substitution case](provider_comparison.md) first with
+two offline examples and different native fields. Require a negative
+result for incompatible observables and a changed effective input.
 Use a deposited AlphaFold DB example and an original export with different
 axis conventions. Delegate source retrieval and existing confidence handling
 to Sabueso. Compare common and specialist readback, including an unavailable
 field. Record the relation between a native sample and any top-level alias.
 
-Exercise assessment separately on a supplied model with no native score.
+Extend the first assessment to multiple references.
 Reproduce the [two-copy comparison](evidence/README.md) and control for
 missing observations, ambiguity and changes of reference. Require fresh
 process readback with source hashes and unchanged earlier assessments.
@@ -50,7 +61,9 @@ and the orientation of pair data. Keep all placements and admission decisions
 at the consumer. Prove it can open one archived result, retrieve the desired
 axes and reject a deliberately switched map. Repeat after a molecular
 reorder. With Praxis verify that the stored protocol identifies the result
-and exclusions without rerunning inference.
+and exclusions without rerunning inference. Include the
+[change-of-evidence exercise](moli_integration.md#change-one-assumption-at-a-time)
+with at least one affected result and one unaffected sibling.
 
 ## 4. Qualify a first local engine separately
 

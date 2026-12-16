@@ -20,6 +20,8 @@ installable ModelMT package, qualified predictor, public API or release.
 The specialist modules discussed here are proposals. No weights are included.
 
 - [What would ModelMT do?](devguide/charter.md)
+- [Which conclusions survive a change in evidence?](devguide/design_review.md)
+- [How could a scientist challenge a result in MolI?](devguide/moli_integration.md)
 - [How would it work with MolSysMT, BindingMT and other components?](devguide/boundaries.md)
 - [What should users be able to ask?](devguide/operations.md)
 - [What would justify a scientific claim?](devguide/validation.md)

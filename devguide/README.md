@@ -10,7 +10,10 @@ and the [scientific responsibilities](boundaries.md). The
 
 | I want to… | Start here | Then inspect |
 | --- | --- | --- |
+| Evaluate the proposal critically | [Design review](design_review.md) | [Consequences for MolI](moli_integration.md) |
 | Understand why this component could exist | [Scientific charter](charter.md) | [Questions and operations](operations.md) |
+| Know what can be concluded about part of a model | [Regions, relations and observations](structural_evidence.md) | [Two blind spots in distance scores](evidence/README.md#two-blind-spots-in-the-distance-comparison) |
+| Substitute a provider or compare many results | [Interchange and collection controls](provider_comparison.md) | [What a consumer can verify](validation.md#what-a-consumer-should-be-able-to-discover) |
 | Inspect a saved prediction | [Conceptual model](conceptual_data_model.md) | [Records](records.md) and [portable archives](archives.md) |
 | Work with a molecular system | [Molecular interchange](molecular_interchange.md) | [Confidence and scope](confidence.md) |
 | Compare a model with observations | [Assessment](assessment.md) | [Reproduce the 1TCD study](evidence/README.md) |

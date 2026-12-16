@@ -20,6 +20,27 @@ test leaves the installed package open. A library may support reading one
 technology without being able to run it. The [local study](evidence/README.md)
 is an executed software and scientific-sensitivity check only.
 
+## What a consumer should be able to discover
+
+Expose the evidence for a specific operation, task, implementation and
+version through [capability inspection](operations.md). Keep its provenance
+available to a direct user and to Praxis. A package-level badge or a list
+of installed engines cannot communicate this result.
+
+| Fact | Example from the study | Out-of-scope example |
+| --- | --- | --- |
+| Source of evidence | One identified deposited model and two copies from one crystal | A held-out collection of independent targets |
+| Verified scope | Frozen Cα correspondence on 248 shared positions, declared masks and tolerances | All-atom accuracy, domain assignment or binding |
+| Independent challenge | Reflection preserves distances while handedness changes | Approval of a molecule for a particular protocol |
+| Reproduction | [Inputs, exact revisions and offline command](evidence/README.md) | Portability of an installed ModelMT package |
+| Limit requiring reassessment | A different map, endpoint, chemical representation or software profile | Automatic inheritance of an earlier qualification |
+
+For each profile publish the validation owner, method revision, original
+inputs or permitted references, tested conditions, exclusions, uncertainty,
+known counterexamples and triggers for revalidation. Return evidence links
+and reasons for missing scope. Do not count an unavailable validation
+record as evidence of method failure or success.
+
 ## Minimal regression set for the first implementation
 
 - One complete sample, one failed slot, no usable samples and a duplicate

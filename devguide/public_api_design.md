@@ -11,7 +11,8 @@ candidate by identity and cross the molecular boundary explicitly.
 import modelmt as mmt
 
 prediction = mmt.open_prediction(manifest, manifest_sha256=expected)
-rows = prediction.candidates
+ledger = prediction.outcomes
+models = prediction.candidates
 projection = prediction.to_molsys(candidate_id=chosen_id, return_report=True)
 molecular_system = projection["molecular_system"]
 mapping = projection["report"]
@@ -26,11 +27,14 @@ or a diagnostic. The initial view never silently picks a winner.
 
 ```python
 field = prediction.get_confidence(candidate_id=chosen_id, metric="plddt")
-first = mmt.assess(molecular_system, reference=copy_a, method=method, scope=scope)
-second = mmt.assess(molecular_system, reference=copy_b, method=method, scope=scope)
+first = mmt.assess(projection, reference=copy_a, method=method, scope=scope)
+second = mmt.assess(projection, reference=copy_b, method=method, scope=scope)
 comparison = mmt.compare([first, second], coverage="common")
 ```
 
+Here `projection` includes the molecular system and its checked source
+report. The operation must verify their continued agreement. If coordinates
+change between calls, an unchanged report cannot certify the new model.
 A bare molecular input does not prove its source. When provenance is
 needed the assessment should accept the candidate reference and mapping
 directly, or an explicit link to the verified projection. Check the actual

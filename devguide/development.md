@@ -23,7 +23,7 @@ python -m pytest --receptor=llm devguide/evidence
 ```
 
 The [study](evidence/README.md) explains which cases require original
-files and how to exercise all four under the import and socket diagnostic.
+files and how to run all six study checks under the import and socket diagnostic.
 These are development checks. There is no package installation step yet.
 
 ## Data lifecycle

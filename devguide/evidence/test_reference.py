@@ -131,20 +131,25 @@ def _distances(system, indices):
     return values
 
 
-def test_same_prediction_two_reference_copies(originals):
+@pytest.fixture(scope="module")
+def structures(originals):
     import molsysmt as msm
 
-    tile, _, _, cif, pdb = originals
+    return tuple(
+        msm.convert(str(path), to_form="molsysmt.MolSys", get_missing_bonds=False)
+        for path in originals[3:]
+    )
+
+
+def test_same_prediction_two_reference_copies(originals, structures):
+    tile = originals[0]
     local = tile.plddt("A")["items"]
     assert [row["reference_position"] for row in local] == list(range(1, 252))
     assert np.mean([row["value"] for row in local[3:]]) == pytest.approx(
         97.68, abs=0.005
     )
 
-    model, crystal = [
-        msm.convert(str(path), to_form="molsysmt.MolSys", get_missing_bonds=False)
-        for path in (cif, pdb)
-    ]
+    model, crystal = structures
     model_axis, a_axis, b_axis = (
         _axis(model, "A", 1),
         _axis(crystal, "A", 4),
@@ -168,3 +173,89 @@ def test_same_prediction_two_reference_copies(originals):
         assert np.count_nonzero(abs(x - y) > 5) == changed
     wrong_order = pred[::-1, ::-1]
     assert _agreement(wrong_order, a, ma).mean() == pytest.approx(26.66, abs=0.005)
+
+
+def _coordinates(system):
+    import molsysmt as msm
+
+    return msm.pyunitwizard.get_value(
+        msm.get(system, coordinates=True), to_unit="nm"
+    ).copy()
+
+
+def _changed_copy(system, xyz):
+    import molsysmt as msm
+
+    other = msm.copy(system)
+    msm.set(other, coordinates=msm.pyunitwizard.quantity(xyz, "nm"))
+    return other
+
+
+def test_distance_score_cannot_identify_a_reflection(structures):
+    import molsysmt as msm
+
+    model, _ = structures
+    xyz = _coordinates(model)
+    atoms, _ = _axis(model, "A", 1)
+    initial = _distances(model, atoms)
+    expected = msm.structure.get_alpha_carbon_chirality(model)
+    status = expected["status"][0]
+    assert (status == "l_like").sum() == 234
+    assert (status == "achiral_glycine").sum() == 17
+    for factors, orientation in [([-1, -1, 1], 1), ([-1, 1, 1], -1)]:
+        other = _changed_copy(model, xyz * factors)
+        observed = _distances(other, atoms)
+        np.testing.assert_allclose(observed, initial, rtol=0, atol=1e-10)
+        scores = _agreement(observed, initial, _neighbors(initial))
+        np.testing.assert_array_equal(scores, np.full(248, 100))
+        measured = msm.structure.get_alpha_carbon_chirality(other)
+        np.testing.assert_array_equal(
+            measured["group_indices"], expected["group_indices"]
+        )
+        np.testing.assert_array_equal(measured["sign"], orientation * expected["sign"])
+        expected_status = np.where(
+            status == "achiral_glycine",
+            status,
+            "l_like" if orientation == 1 else "d_like",
+        )
+        np.testing.assert_array_equal(measured["status"][0], expected_status)
+    np.testing.assert_array_equal(xyz, _coordinates(model))
+
+
+def test_identical_internal_distances_can_hide_wrong_relative_placement(structures):
+    import molsysmt as msm
+
+    model, _ = structures
+    atoms, _ = _axis(model, "A", 1)
+    initial = _distances(model, atoms)
+    groups = np.asarray(msm.get(model, element="atom", group_index=True))
+    np.testing.assert_array_equal(groups[atoms], np.arange(3, 251))
+    xyz = _coordinates(model)
+    shifted = xyz.copy()
+    # The two halves are artificial test partitions, with no domain assignment.
+    second = groups >= 127
+    shifted[:, second, 0] += 1.0
+    other = _changed_copy(model, shifted)
+    observed = _distances(other, atoms)
+    pairs = _neighbors(initial)
+    in_second = second[atoms]
+    internal = pairs & (in_second[None, :] == in_second[:, None])
+    crossing = pairs & ~internal
+    assert [m.sum() // 2 for m in (pairs, internal, crossing)] == [6724, 5144, 1580]
+    assert crossing.any(axis=1).sum() == 203
+    np.testing.assert_allclose(
+        observed[internal], initial[internal], rtol=0, atol=1e-10
+    )
+    np.testing.assert_array_equal(
+        _agreement(observed, initial, internal), np.full(248, 100)
+    )
+    assert _agreement(observed, initial, pairs).mean() == pytest.approx(
+        84.174335, abs=1e-6
+    )
+    # Each crossing pair contributes once, including those beyond every tolerance.
+    errors = np.abs(observed - initial)[np.triu(crossing, 1)]
+    assert len(errors) == 1580
+    assert (errors >= 4).sum() == 769
+    fraction = np.mean([np.mean(errors < t) for t in (0.5, 1, 2, 4)])
+    assert 100 * fraction == pytest.approx(24.208861, abs=1e-6)
+    np.testing.assert_array_equal(xyz, _coordinates(model))

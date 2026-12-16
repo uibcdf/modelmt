@@ -16,6 +16,8 @@ REQUIRED = (
     "test_reject_changed_bytes_before_parsing",
     "test_preserve_provider_discrepancy_and_pae_direction",
     "test_same_prediction_two_reference_copies",
+    "test_distance_score_cannot_identify_a_reflection",
+    "test_identical_internal_distances_can_hide_wrong_relative_placement",
 )
 
 

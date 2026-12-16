@@ -23,10 +23,10 @@ python devguide/evidence/replay_offline.py
 ```
 
 The [replay command](replay_offline.py) requires the directory setting and
-runs [four tests](test_reference.py) with pytest-receptor. It fails on
+runs [six tests](test_reference.py) with pytest-receptor. It fails on
 unexpected Python imports of `boltz`, `alphafold`, `alphafold3`, `torch` or
 `jax` and checks Python audit events for socket connection, address lookup
-and datagram send attempts. The observed run passed all four tests with
+and datagram send attempts. The expanded study passed all six tests with
 zero blocked attempts. This process-local diagnostic does not enforce OS
 isolation or inspect native network activity.
 
@@ -112,3 +112,44 @@ on a restricted scope. It excludes side chains, interfaces and chemistry
 checks. The copies share a crystal. They do not establish predictive
 performance, calibration, independence or a preferred reference. The
 five-point contrast describes this example only.
+
+## Two blind spots in the distance comparison
+
+**Additional controls, 15 December 2026.** These constructed examples
+exercise interpretation of the same pinned model. They do not simulate
+a new prediction or an experimentally observed motion. Each transformation
+uses an independent molecular copy. Both tests verify the original
+coordinates remain exactly unchanged.
+
+**Handedness.** Compare the model to a rotation by 180° about the z axis
+and to a reflection across the yz plane. Both keep the full 248-site
+distance matrix within 10⁻¹⁰ Å and give 100 at every selected site.
+[MolSysMT's chirality operation](https://git.uibcdf.org/MolI/molsysmt/src/commit/121648d181db81272a26846f0fabf99bb18ee77d/molsysmt/structure/get_alpha_carbon_chirality.py)
+on all 251 groups distinguishes the two cases. The original and rotation
+have 234 L-like centres. Reflection gives 234 D-like centres, with all
+17 glycine positions classified as achiral in every case. This is a
+geometric diagnostic. A distance score cannot certify stereochemistry.
+
+**Relative placement.** For this control only, use the deposited model
+itself as reference. Split the shared positions into two artificial
+124-site blocks, 4–127 and 128–251. Move the latter block rigidly by
+1 nm along x. These are index partitions with no domain interpretation.
+The altered geometry is deliberately inconsistent. Keep the reference
+neighbours fixed.
+
+| Scope | Unordered pairs | Weighting | Agreement on a 0–100 scale |
+| --- | ---: | --- | ---: |
+| Within blocks | 5,144 | Equal sites | 100.00 |
+| Across blocks | 1,580 | Equal pairs | 24.21 |
+| All reference neighbours | 6,724 | Equal sites | 84.17 |
+
+Only 203 sites have a crossing neighbour. For 769 of the 1,580 crossing
+pairs the discrepancy reaches or exceeds 4 Å. The crossing number uses
+each pair once, avoiding a fictitious score for sites without a crossing
+neighbour. The whole figure cannot be reconstructed as a pair-weighted
+average of the first two rows. Report the denominator and aggregation
+rule with every comparison.
+
+**Design consequence.** A local score, a check of molecular plausibility
+and a relation between parts of a model answer independent questions.
+Retain each result and its scope. See [evidence by region and relationship](../structural_evidence.md).
