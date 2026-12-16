@@ -22,9 +22,12 @@ ruff format --check devguide/evidence
 python -m pytest --receptor=llm devguide/evidence
 ```
 
-The [study](evidence/README.md) explains which cases require original
-files and how to run all six study checks under the import and socket diagnostic.
-These are development checks. There is no package installation step yet.
+The dedicated [study replay](evidence/README.md) runs six reference
+checks under the import and socket diagnostic. The ordinary pytest command
+also runs a launcher regression and four [collection checks](collective_analysis.md).
+Without `MODELMT_SAMPLE`, the original-file cases skip in ordinary pytest
+and the dedicated replay declines to certify the study. There is no
+package installation step yet.
 
 ## Data lifecycle
 

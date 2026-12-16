@@ -25,6 +25,10 @@ reader. Preserve the manifest and digest. Build candidate records through
 explicit output indices. Expose read-only inspection, one native projection
 and a selected confidence query. Preserve the optional capture policy.
 Supply an example that opens a moved archive without the engine.
+Use the [proposed objects](native_objects.md) to test selection by ID,
+repeated projections and a missing slot. Apply the [taxonomy](model_taxonomy.md)
+to separate verified provider identity from unknown training or weight
+details. Require explicit evidence for every asserted identity.
 
 In the same milestone, assess a supplied structural model without requiring
 a provider record. Contrast a local and a relational endpoint and attach
@@ -53,6 +57,13 @@ Extend the first assessment to multiple references.
 Reproduce the [two-copy comparison](evidence/README.md) and control for
 missing observations, ambiguity and changes of reference. Require fresh
 process readback with source hashes and unchanged earlier assessments.
+
+Repeat the [collection exercise](collective_analysis.md) on real exports
+after documenting the molecular correspondence and the evidence for
+shared ancestry. Recompute support from individual samples under each
+declared weighting. Test that repeating a display occurrence leaves
+candidate counts unchanged. A real comparison may have a different
+outcome from the synthetic exercise.
 
 ## 3. Demonstrate one real cross-component handoff
 

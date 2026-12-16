@@ -59,5 +59,8 @@ A trial selecting one protocol and applying an acceptance rule belongs in
 Praxis. Scientific callers should be able to inspect ModelMT evidence
 without either a study runner or a graphical client.
 
-The [API sketch](public_api_design.md) shows how the parts compose. The
-[implementation plan](implementation_plan.md) selects a smaller first set.
+Use the [modelling task profiles](modelling_tasks.md) to define supported
+operations and the [collection example](collective_analysis.md) to test
+whether several apparent votes share a source. The [API sketch](public_api_design.md)
+and [native object contracts](native_objects.md) show how the parts compose.
+The [implementation plan](implementation_plan.md) selects a smaller first set.

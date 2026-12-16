@@ -2,6 +2,8 @@
 
 [Guide](README.md) · Review of priorities on 15 December 2026
 
+Use the [taxonomy](model_taxonomy.md) to distinguish scientific methods,
+software implementations, model parameters and structural candidates.
 This is a selection of questions to investigate. The [suite survey](https://git.uibcdf.org/MolI/molsysmt/src/commit/121648d181db81272a26846f0fabf99bb18ee77d/devguide/scientific_models/README.md)
 contains a broader inventory and its sources. A technology appearing here
 does not establish a dependency, license decision, supported version or

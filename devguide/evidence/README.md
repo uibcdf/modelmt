@@ -33,7 +33,10 @@ isolation or inspect native network activity.
 For ordinary development run `python -m pytest --receptor=llm devguide/evidence`.
 Without `MODELMT_SAMPLE`, ordinary pytest skips the original-file tests.
 With it set, missing files or failed digests fail the study. No automatic
-download is provided. Ordinary pytest also runs a [launcher regression](test_replay_offline.py).
+download is provided. Ordinary pytest also runs a [launcher regression](test_replay_offline.py)
+and the four checks of the [synthetic collection](../collective_analysis.md).
+Those five additional checks require no original files. The dedicated
+replay covers only the six reference checks.
 
 **Replay correction, 15 December 2026.** In [the initial revision](https://git.uibcdf.org/MolI/modelmt/commit/31cf9b5f03fb9ba594642ede30f07e951bdae9be)
 an inherited `PYTEST_ADDOPTS="-k strict_thresholds"` produced a successful

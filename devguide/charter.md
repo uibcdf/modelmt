@@ -49,6 +49,11 @@ reassess models through one tested treatment of candidate identity, axes,
 coverage and uncertainty. The [original architecture review](https://git.uibcdf.org/MolI/molsysmt/src/commit/121648d181db81272a26846f0fabf99bb18ee77d/devguide/scientific_models/architecture_review.md#structural-prediction-and-assessment)
 compares that option with distributed readers and assessment alone.
 
+The [scientific vision](scientific_vision.md) proposes what a mature
+component should enable. See [modelling tasks](modelling_tasks.md) for
+scientific inputs and tests beyond a single chain, and [collective
+analysis](collective_analysis.md) for alternatives across methods.
+
 ## Scope by maturity
 
 | Horizon | Intended work | Evidence needed |

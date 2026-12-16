@@ -9,6 +9,8 @@ provider evidence and an executed [offline study](evidence/README.md).
 The [first implementation plan](implementation_plan.md) describes a
 possible transition to an admitted scientific component. A decision to
 defer admission would leave the records and tests usable by existing owners.
+The [scientific vision](scientific_vision.md) describes the questions
+that motivate these milestones.
 
 ## What progress would look like
 
@@ -28,6 +30,7 @@ defer admission would leave the records and tests usable by existing owners.
    the two blind-spot controls to independent reference observations.
 2. **Methods and collections.** Exercise [a provider substitution](provider_comparison.md)
    with missing outcomes and genuinely different evidence definitions.
+   Check [how source dependence affects support](collective_analysis.md).
    Recover a partially completed comparison and measure the cost of
    querying one block from a large result.
 3. **Alternative hypotheses.** Preserve conflicting observations and
@@ -37,7 +40,9 @@ defer admission would leave the records and tests usable by existing owners.
 4. **Broader structural evidence.** Evaluate comparative models, partial
    observations and heterogeneous chemistry through [explicit evidence
    profiles](structural_evidence.md#beyond-a-single-reference-structure).
-   Verify new scopes independently before generalizing rankings or confidence.
+   Use the [modelling tasks](modelling_tasks.md) to identify which
+   observations are independent of the inputs. Verify new scopes
+   independently before generalizing rankings or confidence.
 
 ## Longer-range scientific questions
 

@@ -14,12 +14,15 @@ assessing structural models from any source. Researchers should be able to
 use either capability directly, including without Moli, the optional agent.
 
 **Project definition and offline evidence.** This repository contains the
-[developer guide](devguide/README.md), design proposals and
-[a reference comparison](devguide/evidence/README.md). There is no
-installable ModelMT package, qualified predictor, public API or release.
+[developer guide](devguide/README.md), a
+[comparison against two reference copies](devguide/evidence/README.md)
+and a [worked example of related samples](devguide/collective_analysis.md).
+There is no installable ModelMT package, qualified predictor, public API
+or release.
 The specialist modules discussed here are proposals. No weights are included.
 
 - [What would ModelMT do?](devguide/charter.md)
+- [What should a mature ModelMT enable within MolI?](devguide/scientific_vision.md)
 - [Which conclusions survive a change in evidence?](devguide/design_review.md)
 - [How could a scientist challenge a result in MolI?](devguide/moli_integration.md)
 - [How would it work with MolSysMT, BindingMT and other components?](devguide/boundaries.md)

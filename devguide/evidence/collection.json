@@ -1,0 +1,16 @@
+{
+  "purpose": "Synthetic arithmetic for one separation. No coordinates or provider predictions.",
+  "subject": "illustration-1",
+  "observable": {"name": "separation", "sites": ["left", "right"], "unit": "pm"},
+  "pair_tolerance_pm": 50,
+  "outcomes": [
+    {"prediction_id": "A", "slot": 0, "candidate_id": "1", "source_group": "g1", "value": 200},
+    {"prediction_id": "A", "slot": 1, "candidate_id": "2", "source_group": "g1", "value": 220},
+    {"prediction_id": "A", "slot": 2, "candidate_id": "3", "source_group": "g1", "value": 240},
+    {"prediction_id": "B", "slot": 0, "candidate_id": "1", "source_group": "g2", "value": 800},
+    {"prediction_id": "C", "slot": 0, "candidate_id": "1", "source_group": "g3", "value": 840},
+    {"prediction_id": "D", "slot": 0, "candidate_id": "1", "source_group": "g4", "value": null, "reason": "unmapped_site"},
+    {"prediction_id": "D", "slot": 1, "candidate_id": null, "source_group": "g4", "value": null, "reason": "failed_attempt"}
+  ],
+  "display": [["A", "1"], ["B", "1"], ["A", "2"], ["C", "1"], ["A", "3"], ["D", "1"], ["A", "1"]]
+}

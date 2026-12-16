@@ -2,10 +2,16 @@
 
 [Guide](README.md) · Illustrative Python only. No names are published APIs.
 
+See [native objects](native_objects.md) for the expected shape, identity,
+mutability and failure behavior of each return value. Here `mmt` is an
+illustrative import alias.
+
 ## Open first, inspect, then project
 
 A common operation returns a scientific result. The user can select a
 candidate by identity and cross the molecular boundary explicitly.
+The caller supplies a verified manifest location and its expected digest.
+The example uses the [worked ledger](conceptual_data_model.md#worked-sample-ledger).
 
 ```python
 import modelmt as mmt
@@ -13,9 +19,10 @@ import modelmt as mmt
 prediction = mmt.open_prediction(manifest, manifest_sha256=expected)
 ledger = prediction.outcomes
 models = prediction.candidates
+chosen_id = "r1-c2"
 projection = prediction.to_molsys(candidate_id=chosen_id, return_report=True)
 molecular_system = projection["molecular_system"]
-mapping = projection["report"]
+projection_report = projection["report"]
 ```
 
 The choice of `chosen_id` is made by the caller. If the request has a

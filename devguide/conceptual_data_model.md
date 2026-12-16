@@ -2,6 +2,10 @@
 
 [Guide](README.md) · Proposed concepts, independent of serialization
 
+For the proposed Python representation and a worked projection, see
+[native objects](native_objects.md). The [taxonomy](model_taxonomy.md)
+distinguishes structural candidates from methods, distributions and weights.
+
 ## What changes when an experiment is repeated?
 
 A **subject** describes the supplied molecular identities. A **request**
