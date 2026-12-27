@@ -8,7 +8,13 @@ Start with [AGENTS.md](../AGENTS.md), [the shared guide](../MOLSYSSUITE_GUIDE.md
 and [the reporting protocol](reporting_protocol.md). The initial guide
 snapshot is byte-identical to the [central revision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/e0685579f48ba90cfea17d23f1df297fd62957cc/MOLSYSSUITE_GUIDE.md)
 with SHA-256 `999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb`.
-Formal membership and registered synchronization remain pending.
+
+MolSysSuite [registered ModelMT](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/20166aa343637df56fb214ebada4d941edb8f626/suite.toml)
+as an active, incubating primary scientific component on 27 December 2026.
+The common guide matches the registered source. The [reporting tools](reporting_protocol.md#local-reports)
+are the first part of the official starter adopted here. The [scope decision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#modelmt)
+keeps the existing MolSysMT reader available. Review the first root manifest
+with MolSysSuite on arrival or by 31 January 2027.
 
 Keep the charter and proposed interfaces consistent with owner decisions.
 Distinguish an executable test from an illustrative Python sketch. Before
@@ -47,9 +53,9 @@ receipts and verification artifacts, confirm jobs have stopped and remove
 temporary files when the purpose ends. Keep secrets, weights and sensitive
 inputs out of Git and journals.
 
-## Package adoption after approval
+## Package adoption
 
-Receive the central Python starter and applicable relationships. Check
+Review the package files from the starter separately. Check
 ArgDigest public validation, DepDigest optional imports, SMonitor diagnostics,
 PyUnitWizard quantities, Recorda capture, Ackredit attribution and developer
 tools against actual use. Record justified non-applicability where appropriate.
