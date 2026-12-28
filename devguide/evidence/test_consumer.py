@@ -1,4 +1,4 @@
-"""Independent receiving controls for the pinned AlphaFold DB study."""
+"""Exercise the standalone examples using public ModelMT operations."""
 
 import json
 import os
@@ -6,6 +6,8 @@ import shutil
 import subprocess
 import sys
 from dataclasses import replace
+from datetime import datetime
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -14,24 +16,21 @@ from offline_support import PINS
 from receive_deposit import _check_pae, _verify, receive
 
 
-def test_receive_deposit_in_fresh_process(tmp_path):
-    sample = os.environ.get("MODELMT_SAMPLE")
-    if not sample:
-        pytest.skip("Set MODELMT_SAMPLE to the pinned Sabueso capture")
+def _run_example(tmp_path, script, **settings):
     import modelmt
 
     # The standalone copy has no test helpers or archive writer. Supply the
     # package root only for source runs. Installed runs use their own interpreter.
-    for name in ("receive_deposit.py", "offline_support.py"):
+    for name in (script, "offline_support.py"):
         shutil.copyfile(Path(__file__).with_name(name), tmp_path / name)
-    env = dict(os.environ, MODELMT_SAMPLE=str(Path(sample).resolve(strict=True)))
+    env = dict(os.environ, **settings)
     paths = [str(tmp_path)]
     root = Path(__file__).resolve().parents[2]
     if Path(modelmt.__file__).resolve() == root / "modelmt/__init__.py":
         paths.append(str(root))
     env["PYTHONPATH"] = os.pathsep.join(paths)
     child = subprocess.run(
-        [sys.executable, "-B", "-P", "receive_deposit.py"],
+        [sys.executable, "-B", "-P", script],
         env=env,
         cwd=tmp_path,
         text=True,
@@ -40,7 +39,79 @@ def test_receive_deposit_in_fresh_process(tmp_path):
         check=False,
     )
     assert child.returncode == 0, child.stderr
-    report = json.loads(child.stdout)
+    return json.loads(child.stdout)
+
+
+def test_audit_request_in_fresh_process(tmp_path):
+    source = Path(__file__).with_name("assets")
+    staged = tmp_path / "assets"
+    staged.mkdir()
+    files = ("registry.json", "first.txt", "second.txt")
+    for name in files:
+        shutil.copyfile(source / name, staged / name)
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    example = _run_example(tmp_path, "audit_request.py", TMPDIR=str(scratch))
+    assert example["request"] == {
+        "task": "structure_prediction",
+        "representation": "protein_sequence",
+        "route": "local_python",
+        "inputs": ["example/A"],
+        "outputs": ["coordinates", "pae"],
+    }
+    checks = example["checks"]
+    assert set(checks) == {"original", "community", "before", "after"}
+    assert len({row["request_id"] for row in checks.values()}) == 1
+    assert len({row["resolution_id"] for row in checks.values()}) == 3
+    for name, row in checks.items():
+        assert datetime.fromisoformat(row["checked_at"]).tzinfo is not None
+        distribution = "boltz" if name == "original" else "boltz-community"
+        assert row["distribution"] == distribution
+        profile = "original" if name == "original" else "community"
+        assert row["profile"] == f"modelmt/boltz-2-{profile}@1"
+        assert row["authorized"] is row["scientifically_evaluated"] is None
+        assert row["ready"] is row["executable"] is False
+        assert {"no_execution_adapter", "authorization_unchecked"} <= set(
+            row["reasons"]
+        )
+        if name in {"original", "community"}:
+            assert row["assets_available"] is row["asset_ref"] is None
+            assert not row["files"] and "missing_assets" in row["reasons"]
+
+    before, after = checks["before"], checks["after"]
+    assert before["resolution_id"] == after["resolution_id"]
+    assert before["asset_ref"] == after["asset_ref"] == "example/inert@1"
+    pin = sha256((source / "registry.json").read_bytes()).hexdigest()
+    assert before["manifest_sha256"] == after["manifest_sha256"] == pin
+    assert before["assets_available"] is True and after["assets_available"] is False
+    assert "assets_unverified" not in before["reasons"]
+    assert "assets_unverified" in after["reasons"]
+    first, second = before["files"]
+    changed, unchanged = after["files"]
+    assert first["status"] == second["status"] == "verified"
+    assert changed["file"] == first["file"] and unchanged == second
+    assert second["file"]["filename"] == "second.txt"
+    assert second["observed_sha256"] == second["file"]["sha256"]
+    assert changed["file"]["filename"] == "first.txt"
+    assert changed["status"] == "sha256_mismatch"
+    assert changed["observed_size_bytes"] == first["file"]["size_bytes"]
+    assert first["observed_sha256"] == first["file"]["sha256"]
+    assert changed["observed_sha256"] == sha256(b"Inert file C\n").hexdigest()
+    assert changed["observed_sha256"] != first["observed_sha256"]
+    for name in files:
+        assert (staged / name).read_bytes() == (source / name).read_bytes()
+    assert not list(scratch.iterdir())
+
+
+def test_receive_deposit_in_fresh_process(tmp_path):
+    sample = os.environ.get("MODELMT_SAMPLE")
+    if not sample:
+        pytest.skip("Set MODELMT_SAMPLE to the pinned Sabueso capture")
+    report = _run_example(
+        tmp_path,
+        "receive_deposit.py",
+        MODELMT_SAMPLE=str(Path(sample).resolve(strict=True)),
+    )
     assert report["sha256"] == PINS
     assert report["profile"] == "modelmt/alphafold-db@1"
     assert report["model"] == "AF-P52270-F1 v6"

@@ -40,7 +40,7 @@ the environments.
 The [study replay](evidence/README.md) requires six reference checks
 under the import and socket diagnostic. The [model cases](evidence/model_cases.md#reproduction)
 add three. The [experimental package](offline.md#reproduce-the-controls)
-adds four [integration checks](evidence/test_profiles.py) and four
+adds four [integration checks](evidence/test_profiles.py) and five
 [consumer controls](evidence/test_consumer.py).
 Ordinary pytest also runs three launcher regressions,
 four [collection checks](collective_analysis.md) and five

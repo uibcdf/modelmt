@@ -144,8 +144,9 @@ python -B -m devguide.evidence.replay_offline --with-modelmt
 ```
 
 This checks six reference observations, [four source integrations](evidence/test_profiles.py)
-and [four consumer controls](evidence/test_consumer.py).
-Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all seventeen.
+and [five consumer controls](evidence/test_consumer.py), including the
+[offline request audit](requests.md#audit-one-request-across-four-checks).
+Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all eighteen.
 See [ModelMT #9](https://git.uibcdf.org/MolI/modelmt/issues/9) for the
 deposit checks and [ModelMT #10](https://git.uibcdf.org/MolI/modelmt/issues/10)
 for the [saved reference check](evidence/README.md#saved-sample-references).

@@ -36,6 +36,7 @@ PROFILES = (
 )
 
 CONSUMER = (
+    "test_audit_request_in_fresh_process",
     "test_receive_deposit_in_fresh_process",
     "test_refuse_replacement_before_reading",
     "test_refuse_reversed_pae",
@@ -77,7 +78,7 @@ def main():
     parser.add_argument(
         "--with-modelmt",
         action="store_true",
-        help="Also require the ModelMT reader, assessments and standalone consumer.",
+        help="Also require the ModelMT reader, assessments and standalone examples.",
     )
     args = parser.parse_args()
     suites = {"test_reference.py": REQUIRED}

@@ -8,6 +8,33 @@ prerequisites. It returns a `CheckedRequest` even when a well-formed
 request cannot proceed. **Every current profile returns `ready=False`.**
 ModelMT has no execution adapter.
 
+## Audit one request across four checks
+
+Run the [example](evidence/audit_request.py) from the repository root
+with the package dependencies. The input is an invented reference.
+The [two files](assets.md#try-the-example) contain plain text.
+
+```bash
+python -B -m devguide.evidence.audit_request
+```
+
+The JSON contains the declaration in `request` and four observations
+in `checks`. Read the profile, selected distribution, observed version,
+Python version, time and reasons alongside each decision.
+
+| Observation | What changes | What to check |
+| --- | --- | --- |
+| `original` | Select `modelmt/boltz-2-original@1` without assets. | The requested distribution is `boltz`. File availability is unknown. |
+| `community` | Switch to `modelmt/boltz-2-community@1` without assets. | Same request ID, different resolution ID. The provider observation concerns `boltz-community`. |
+| `before` | Add the pinned `example/inert@1` selection. | A third resolution. Both file digests match. Permission and scientific evaluation remain unknown. |
+| `after` | Change one byte of `first.txt` in a temporary copy. | Both IDs match `before`. The file still has 13 bytes. Its status is `sha256_mismatch` while `second.txt` remains `verified`. |
+
+All four checks return `ready=false` and `executable=false`. The local
+provider status and timestamps can vary. The example discards its private
+copies and omits installation paths. It uses the existing public operations.
+The JSON layout belongs to this example. See the [offline controls](evidence/README.md#request-audit)
+and [ModelMT #11](https://git.uibcdf.org/MolI/modelmt/issues/11).
+
 ## Try a repeated input
 
 Run this example from the repository root. The three input references

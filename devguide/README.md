@@ -1,6 +1,6 @@
 # ModelMT developer guide
 
-**Status on 27 December 2026.** Model Multi-Toolkit is an active,
+**Status on 28 December 2026.** Model Multi-Toolkit is an active,
 incubating member of MolSysSuite. Try the [offline operations](offline.md)
 for the first two experimental operations. For the wider proposal see the
 [charter](charter.md), [scope review](scope_review.md) and
@@ -36,6 +36,7 @@ and representation data. No live provider has been qualified.
 | Find a model by task, representation or route | [Experimental catalogue](model_catalogue.md) | [Priority models](engine_inventory.md) and [cases beyond structures](engine_inventory.md#cases-for-the-wider-proposal) |
 | Check local files for a specific profile and asset revision | [Asset registry](assets.md) | [Synthetic manifest](evidence/assets/registry.json) and [verification controls](../tests/test_assets.py) |
 | Check a request without running a model | [Repeated input example](requests.md) | [Request controls](../tests/test_requests.py) and [proposed execution](public_api_design.md#check-a-request-and-run-it-once) |
+| Audit a profile change and a local file change | [Run the four checks](requests.md#audit-one-request-across-four-checks) | [Standalone example](evidence/audit_request.py) and [verification](evidence/README.md#request-audit) |
 | Identify which code and weights produced a result | [Model life cycle](model_lifecycle.md) | [Engine checks](engine_integration.md) and [provenance](provenance.md) |
 | Understand a batch, retry or revised result | [Worked histories](architecture_cases.md#reopening-a-partial-result) | [Output references](records.md#referring-to-an-exact-result) and [reuse](model_lifecycle.md#what-can-be-reused) |
 | Define a modelling problem | [Comparative, conditional, joint and integrative tasks](modelling_tasks.md) | [Questions and operations](operations.md) |
@@ -53,7 +54,7 @@ and representation data. No live provider has been qualified.
 | Evaluate a technology | [Provider inventory](engine_inventory.md) | [Integration policy](engine_integration.md), [Boltz](boltz.md) and [AlphaFold](alphafold.md) |
 | Collaborate across MolI | [Boundaries](boundaries.md) | [Reference cases](reference_cases.md) |
 | Check a claim | [Validation matrix](validation.md) | [Scientific benchmarks](scientific_benchmarks.md) |
-| Plan the next change | [Priorities, status and dependencies](implementation_plan.md#order-of-work) | [First regression test](implementation_plan.md#check-a-saved-sample-reference) and [longer-term roadmap](roadmap.md) |
+| Plan the next change | [Priorities, status and dependencies](implementation_plan.md#order-of-work) | [Original Boltz export](implementation_plan.md#check-an-original-boltz-export) and [longer-term roadmap](roadmap.md) |
 | Contribute | [Development](development.md) | [Instructions](AGENTS.md) and [reporting](reporting_protocol.md) |
 
 ## Four distinctions to carry through a review

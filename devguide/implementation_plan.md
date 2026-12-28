@@ -1,10 +1,12 @@
 # ModelMT implementation plan
 
-[Guide](README.md) · 28 December 2026 · [Source reviewed at `9199fb0`](https://git.uibcdf.org/MolI/modelmt/commit/9199fb0b9d75867a9d0ec2d560f8a1161bbe8eaf) · [Research roadmap](roadmap.md)
+[Guide](README.md) · 28 December 2026 · [Package baseline `9199fb0`](https://git.uibcdf.org/MolI/modelmt/commit/9199fb0b9d75867a9d0ec2d560f8a1161bbe8eaf) · [Research roadmap](roadmap.md)
 
-The [saved sample regression](#check-a-saved-sample-reference) exercises
-the consumer boundary. The next independent example is an
-[audit of one request](#audit-one-request) using inert files.
+The [saved sample regression](#check-a-saved-sample-reference) and the
+[request audit](#audit-one-request) now run offline. The next question
+for the Boltz module requires an [original export](#check-an-original-boltz-export).
+The [installed reader](#verify-an-installed-reader) and [receiving component](#verify-use-by-another-component)
+can be checked independently.
 
 ## Order of work
 
@@ -15,8 +17,8 @@ team. Each row can advance as its inputs become available.
 | Priority | Deliverable | Current state | What it needs |
 | --- | --- | --- | --- |
 | Completed | [Saved sample regression](#check-a-saved-sample-reference) | [Synthetic check](evidence/README.md#saved-sample-references) | Existing MolSysMT fixture and reader |
-| In parallel | [Audit of a model request](#audit-one-request) | Individual checks available | Two Boltz profiles and the inert asset registry |
-| In parallel | [Original Boltz-2 sample audit](#check-an-original-boltz-export) | Awaiting files | Authorized export and independent sample records |
+| Completed | [Audit of a model request](#audit-one-request) | [Runnable example](requests.md#audit-one-request-across-four-checks) | Two Boltz profiles and the inert asset registry |
+| First | [Original Boltz-2 sample audit](#check-an-original-boltz-export) | Awaiting files | Authorized export and independent sample records |
 | In parallel | [Installed offline operations](#verify-an-installed-reader) | Source integration tested | Clean installation with a compatible MolSysMT reader |
 | In parallel | [First receiving component](#verify-use-by-another-component) | ModelMT example only | A receiving team and its own public operation |
 | Next | [Common and family APIs](#decide-which-family-operations-to-expose) | Proposed | A specific native distinction and evidence from two families for any shared behavior |
@@ -54,12 +56,10 @@ can execute a model.
 
 ### Audit one request
 
-Use the [two local Boltz profiles](public_api_design.md#check-a-request-and-run-it-once)
-to show a caller which facts change when selecting a different implementation.
-Then select the [inert files](assets.md#try-the-example) for the Community
-profile. Check them twice, changing only a temporary copy of one file
-between checks. Use the public API and the [existing identity tests](../tests/test_requests.py)
-to build a runnable example for a caller.
+[ModelMT #11](https://git.uibcdf.org/MolI/modelmt/issues/11) added a
+[runnable audit](requests.md#audit-one-request-across-four-checks) of
+two local Boltz profiles and the pinned inert file set. The [consumer
+test](evidence/test_consumer.py) checks the public observations together.
 
 - Switching profiles preserves the request ID and changes the resolution ID.
 - Changing the local bytes under the same pinned selection preserves both
@@ -68,8 +68,10 @@ to build a runnable example for a caller.
   a failed file check, unknown rights and unavailable execution. It
   triggers no download, provider substitution or inference.
 
-Record which findings the caller had to assemble. Use that evidence to
-decide whether a shared audit report would remove repeated work.
+The caller selects fields from `CheckedRequest`, its resolution and
+capabilities, then compares the observations. The existing operations
+supply all four checks. Keep the presentation in the example until
+another caller needs the same comparison.
 
 ### Decisions that need other owners
 

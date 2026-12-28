@@ -153,7 +153,9 @@ Keep the subject, evidence, scope and reasons for each finding. Local
 observations also need the environment and time. Preserve unknowns
 separately from failed checks. A future audit report could collect
 these [independent findings](model_lifecycle.md#inspect-support-before-loading-anything).
-The experimental API has no `inspect_model` or `audit_model` call.
+The [runnable audit](requests.md#audit-one-request-across-four-checks)
+assembles four observations from the public request checks. The
+experimental API has no `inspect_model` or `audit_model` call.
 
 ## Check a request and run it once
 

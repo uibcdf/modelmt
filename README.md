@@ -54,6 +54,8 @@ or public release. See the [starter license notice](LICENSE).
 - [How can I find a model profile for my task?](devguide/model_catalogue.md)
 - [How can I check a local copy of model assets?](devguide/assets.md)
 - [What would prevent a particular request from running?](devguide/requests.md)
+- [How can I audit a change of implementation or local files?](devguide/requests.md#audit-one-request-across-four-checks)
+- [How do I check a candidate reference after moving an archive?](devguide/implementation_plan.md#check-a-saved-sample-reference)
 - [How would I use ModelMT from Python or another component?](devguide/public_api_design.md)
 - [How would ModelMT identify, run and inspect a model?](devguide/architecture.md)
 - [What happens when the weights change?](devguide/architecture_cases.md#changing-the-weights)

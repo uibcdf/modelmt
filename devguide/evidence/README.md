@@ -51,15 +51,15 @@ The [standalone consumer](#standalone-consumer) adds four more to the
 same option. The original six checks remain independent of the ModelMT
 implementation.
 
-The [saved reference check](#saved-sample-references) joined the
-`--with-modelmt` selection on 28 December 2026.
+The [saved reference check](#saved-sample-references) and [request audit](#request-audit)
+joined the `--with-modelmt` selection on 28 December 2026.
 
 | Options | Required cases |
 | --- | ---: |
 | Default | 6 |
 | `--with-model-cases` | 9 |
-| `--with-modelmt` | 14 |
-| Both | 17 |
+| `--with-modelmt` | 15 |
+| Both | 18 |
 
 **Separate architecture exercise, 27 December 2026.** Ordinary pytest also
 checks the [invented histories](lifecycle.json) from the [worked examples](../architecture_cases.md).
@@ -94,6 +94,23 @@ manifest rows and pinning the new bytes retained the sample ID, files
 and pTM. The receiver rejected the old result ID before requesting
 confidence. The three imports called the reader once each. The local
 pins test identity under change and establish no producer provenance.
+
+## Request audit
+
+On 28 December 2026 [ModelMT #11](https://git.uibcdf.org/MolI/modelmt/issues/11)
+added `test_audit_request_in_fresh_process` to the [consumer controls](test_consumer.py).
+The child receives [the program](audit_request.py), [offline diagnostics](offline_support.py)
+and the [pinned registry](assets/registry.json) with its two text files.
+It uses no molecular inputs. The [four observations](../requests.md#audit-one-request-across-four-checks)
+have one request ID and three resolution IDs. The fourth observation
+detects a different SHA-256 at unchanged size. The test checks the expected
+bytes of both copies, preservation of the originals and temporary cleanup.
+
+The child allows discovery of the `boltz` import name so the public
+provider check can use `find_spec`. It checks for a loaded Boltz module
+before and after the audit, watches Python import and command events and
+uses the existing socket and other engine checks. These diagnostics apply
+to the example process. The parent replay retains its original restrictions.
 
 ## Standalone consumer
 

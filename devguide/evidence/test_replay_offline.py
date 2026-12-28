@@ -40,6 +40,7 @@ def test_reduced_selection_cannot_certify_the_original_file_study(tmp_path, opti
     for case in (
         "test_modelmt_receives_empty_archive",
         "test_saved_reference_rejects_another_import",
+        "test_audit_request_in_fresh_process",
         "test_receive_deposit_in_fresh_process",
     ):
         assert (case in check.stderr) == ("--with-modelmt" in options)
