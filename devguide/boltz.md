@@ -4,7 +4,11 @@
 
 The [Python 3.14 compatibility study](evidence/boltz_python.md) covers
 all official releases through 2.2.1 and the separate community distribution
-2.16.2. Neither is an execution dependency of the archive reader.
+2.16.2. The [isolated CPU checks](evidence/boltz_python.md#isolated-cpu-checks)
+verified the community package alongside the ModelMT wheel with Torch
+2.15.0 and 2.16.0. The community package runs a hook at interpreter
+startup. Keep it in a separate environment. The archive reader requires
+neither distribution.
 Both use the [same default checkpoint locations](evidence/boltz_python.md#are-these-different-models).
 Record the implementation separately from the model and its weights.
 An archive marked `Boltz-2` alone does not identify its producer.

@@ -1,12 +1,13 @@
 # Which Boltz distribution can use Python 3.14?
 
-[Boltz review](../boltz.md) · Packaging evidence, 27 December 2026
+[Boltz review](../boltz.md) · Packaging and CPU checks, 27 December 2026
 
 **Keep Python 3.14 for ModelMT.** The [official distribution](https://pypi.org/project/boltz/2.2.1/)
 excludes this interpreter. [boltz-community 2.16.2](https://pypi.org/project/boltz-community/2.16.2/)
-is a separately maintained implementation with Python 3.14 test evidence.
-Its base requirements resolved locally in a simulation. Neither distribution
-is required for [reading a saved result](../offline.md).
+is a separately maintained implementation. It installed alongside ModelMT
+on CPython 3.14.10 in [two isolated CPU environments](#isolated-cpu-checks).
+Neither distribution is required for [reading a saved result](../offline.md).
+No Boltz model was loaded or run.
 
 ## Are these different models?
 
@@ -138,6 +139,110 @@ scikit-learn==1.9.1
 pip selected 101 distributions including Torch 2.16.0, Hydra 1.3.8
 and OmegaConf 2.3.1. Torch differs from the two Python 3.14 CPU jobs.
 The simulation covered the base distribution in isolation from other
-environment constraints. Local imports, the CUDA extra, checkpoint
-compatibility, memory fit and numerical agreement remain untested.
-Retain the official Python 3.12 comparison as a separate candidate.
+environment constraints. The following experiment tested the CPU packages
+selected explicitly for the two installations. The official Python 3.12
+comparison remains a separate candidate.
+
+## Isolated CPU checks
+
+**Observed on Linux x86-64, 27 December 2026.** Both CPU installations
+passed the package checks below. They used CPython 3.14.10, pip 26.2.2
+and the [ModelMT c36182d source](https://git.uibcdf.org/MolI/modelmt/commit/c36182dd374ee4353d26036626a65c54f2190d43).
+The ModelMT wheel version was `0.1.0+8.gc36182d`. Each temporary venv
+started with zero distributions and excluded system site packages.
+
+| Installation | Distributions | `pip check` | ModelMT tests | Provider and caller imports |
+| --- | ---: | --- | --- | --- |
+| ModelMT with its test extra | 18 | Passed | 24 passed, 9 skipped | Provider absent |
+| Add `boltz-community==2.16.2` and `torch==2.15.0+cpu` | 96 | Passed | 24 passed, 9 skipped | Both orders passed |
+| ModelMT, `boltz-community==2.16.2` and `torch==2.16.0+cpu` together | 96 | Passed | 24 passed, 9 skipped | Both orders passed |
+
+Adding the community distribution retained all 18 original versions.
+Between the two CPU installations, only the Torch wheel differed.
+The [wheel inventory](boltz_community_cpu.tsv) records filenames and
+SHA-256 digests checked against the local installation reports. Each
+CPU environment uses the 18 `base` rows, 77 `both` rows and one corresponding
+Torch row. Locally built wheels can differ on rebuild.
+
+### Inputs and controls
+
+* Built wheels without network access from the ModelMT revision above
+  and four tagged sources at the [manifest](../../pyproject.toml) minima.
+  These were [ArgDigest 0.17.1](https://git.uibcdf.org/MolI/argdigest/commit/c9c9ee623dab5331fdfa4227bd784dd38620e18b),
+  [DepDigest 0.15.2](https://git.uibcdf.org/MolI/depdigest/commit/028f8dd8fdcdbaae4d52897deabb690383379195),
+  [PyUnitWizard 0.29.5](https://git.uibcdf.org/MolI/pyunitwizard/commit/1783fab011a99567f26e988479ee7dd74c494c6f)
+  and [SMonitor 0.22.1](https://git.uibcdf.org/MolI/smonitor/commit/2147c7c641b7cba8a974b193207f686ee3ebe855).
+  The build used Setuptools 84.2.1, versioningit 3.3.0 and wheel 0.48.0.
+* Kept the ten constraints and ANTLR source from the [resolver experiment](#resolver-experiment).
+  Verified both CPython 3.14 Linux wheels against the [Torch CPU index](https://download.pytorch.org/whl/cpu/torch/).
+  Fetched third-party wheels from PyPI. Both installs used local wheels
+  with `--no-index`. The original `boltz` distribution was absent.
+  The first environment added the provider to `modelmt[test]`. The
+  second resolved `modelmt[test]` and the provider together.
+* Ran `python -I -B -m pytest --receptor=llm` from an export containing
+  the tests and guides without the source package. JUnit case names
+  and skip decisions matched across all three runs. The nine cases
+  require the [optional study inputs](../development.md#working-on-this-repository).
+  MolSysMT was absent. A read request raised `MissingReaderError`.
+  The [earlier reader and assessment checks](https://git.uibcdf.org/MolI/modelmt/issues/1#issuecomment-17949)
+  used a different environment.
+
+To repeat the installation, stage the inventoried wheels in a private
+directory (`WHEELS`), save the ten constraints above as `PINS` and use a
+new venv (`ENV`) created with `python -I -B -m venv --without-pip`.
+Use absolute paths. Run pip from the build interpreter. For example,
+the combined installation takes this form.
+
+```bash
+python -I -B -m pip --python "$ENV/bin/python" --isolated --disable-pip-version-check \
+  --no-cache-dir install --no-index --no-compile --only-binary=:all: \
+  --find-links "$WHEELS" --constraint "$PINS" --report "$ENV/install.json" \
+  'modelmt[test]==0.1.0+8.gc36182d' boltz-community==2.16.2 torch==2.16.0+cpu
+python -I -B -m pip --python "$ENV/bin/python" --isolated check
+```
+
+For the other environment install the same ModelMT requirement first,
+then add the community package and `torch==2.15.0+cpu`. Keep separate
+reports. After each install, compare the selected files and hashes with
+the inventory, run `pip check` and run the tests with the venv interpreter.
+
+### What the import check proves
+
+The community wheel installs `boltz2_opt_autoload.pth`. With no
+`BOLTZ2_OPT*` variables set, `boltz2_opt` and `boltz2_opt._autoload`
+were already present at Python startup. Importing `modelmt.experimental`
+first left `boltz` and `torch` unloaded. Keep the provider in a dedicated
+environment and distinguish the startup hook from a model invocation.
+
+Run [the import check](check_boltz_community.py) in fresh interpreters
+with the selected environment active. The test uses Linux paths and
+the exact community release above. For the observed run, systemd
+restricted address families to `AF_UNIX` during installation and checks.
+The parent and child probes both rejected IPv4 socket creation. One
+CPU was available, with native threads limited to one and GPUs hidden.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 WANDB_MODE=disabled
+python -I -B devguide/evidence/check_boltz_community.py caller-first
+python -I -B devguide/evidence/check_boltz_community.py provider-first
+boltz --version
+boltz --help
+boltz predict --help
+```
+
+The check matched the command, startup hook and imported Boltz files
+to the community distribution's `RECORD`. Both model modules imported
+without constructing a model. A small integer calculation exercised
+Torch on CPU. The four processes observed zero Python socket events of
+the monitored kinds after the audit hook was installed. The CLI version
+and both help texts were byte-identical between environments. Only help
+and version requests were issued. The unit running the four import
+checks serially took 68.154 s and peaked at 344.9 MiB of memory.
+
+**Scope.** ModelMT and the community distribution can coexist for these
+checks. ModelMT has no live Boltz adapter. No model checkpoints, remote
+services, GPU execution or predictions were used. Import memory does
+not establish inference capacity. Numerical equivalence with the original
+implementation and scientific validity remain untested.

@@ -13,8 +13,8 @@ MolSysSuite [registered ModelMT](https://git.uibcdf.org/MolI/MolSysSuite/src/com
 as an active, incubating primary scientific component on 27 December 2026.
 The common guide matches the registered source. The [reporting tools](reporting_protocol.md#local-reports)
 are the first part of the official starter adopted here. The [scope decision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#modelmt)
-keeps the existing MolSysMT reader available. The first root manifest is
-under [dependency review](#package-adoption) with MolSysSuite.
+keeps the existing MolSysMT reader available. MolSysSuite has
+[registered the first root manifest](#package-adoption).
 
 Keep the charter and proposed interfaces consistent with owner decisions.
 Distinguish an executable test from an illustrative Python sketch. Before
@@ -73,10 +73,10 @@ timeout 90s /usr/bin/time -f 'elapsed=%e seconds, maximum RSS=%M KiB, exit=%x' \
 **Local inference needs its own evaluation.** The development interpreter
 had Python 3.14.10 and NumPy 2.5.5. Its distribution metadata listed
 neither Torch nor Boltz. The [MolSysMT review of Boltz 2.2.1](https://git.uibcdf.org/MolI/molsysmt/src/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1/devguide/scientific_models/execution.md#local-feasibility)
-records Python below 3.13 and NumPy below 2. The [distribution review](evidence/boltz_python.md)
-found a Python 3.14 candidate in `boltz-community`. Evaluate that distribution
-in isolation and keep the official Python 3.12 reference separate. Check
-the calling library alongside each provider. Compatibility of the full set is open.
+records Python below 3.13 and NumPy below 2. In [two clean CPU environments](evidence/boltz_python.md#isolated-cpu-checks),
+`boltz-community` 2.16.2 and ModelMT passed installation, import and
+package checks on Python 3.14.10. Both environments excluded MolSysMT.
+The official Python 3.12 comparison and execution with weights remain open.
 [ViableMT's ADMET-AI measurements](https://git.uibcdf.org/MolI/viablemt/src/commit/2138441eac76d0208d05c05ae90b7e551b7af562/devguide/M6_BATCH_RECEIVING.md)
 show one use of this GPU type under a different environment and workload.
 
@@ -113,10 +113,9 @@ See the [first root manifest](https://git.uibcdf.org/MolI/modelmt/src/commit/b20
 the [current manifest](../pyproject.toml) and the [dependency review](optional_engine_review.md).
 The [first manifest comparison](https://git.uibcdf.org/MolI/MolSysSuite/issues/146#issuecomment-17834)
 identified four required suite libraries and one test tool to register.
-MolSysSuite tracks the review of the committed manifest, the optional
-MolSysMT route and removal of the temporary missing-manifest exception
-by 31 January 2027. Review dependency floors and the shared environment
-separately. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
+MolSysSuite [registered those dependencies](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/df34b21f796c1abdc5a69736b7c9393fd2ffd08b/devguide/rollouts/component_admissions_20261227.md#first-modelmt-manifest)
+and the optional MolSysMT integration, then removed ModelMT's temporary
+missing-manifest exception. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
 tracks verification of the source and installation.
 
 On 27 December 2026 the [central checker](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/77f67433c066895cfd35003777624856ca6762e4/devtools/scripts/check_repository.py)

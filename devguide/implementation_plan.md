@@ -48,8 +48,8 @@ with an independent consumer and check the separate identity-proposal case.
 Keep the structural milestones below independently reviewable.
 
 The [package foundation](development.md#package-adoption) uses the
-official starter. The [suite dependency review](https://git.uibcdf.org/MolI/MolSysSuite/issues/146#issuecomment-17834)
-tracks the first manifest and removal of its temporary exception.
+official starter. The [suite dependency review](development.md#package-adoption)
+registered the first manifest and removed its temporary exception.
 Use the central guide synchronizer for adopted relationships. Verify
 the import, test tools, dependency metadata and packaged artifacts in
 the supported profile before claiming a runnable package.
@@ -60,8 +60,8 @@ the supported profile before claiming a runnable package.
 single-candidate projection, readback and a mapped distance assessment.
 The [integration cases](evidence/test_profiles.py) exercise both through
 the reviewed MolSysMT checkout. An original provider export, independent
-consumer validation and installation with a clean dependency closure
-are still required.
+consumer validation and a clean installation including the MolSysMT
+reader are still required.
 
 Consume an existing single-chain manifest through the public MolSysMT
 reader. Preserve the manifest and digest. Build candidate records through
@@ -124,6 +124,8 @@ with at least one affected result and one unaffected sibling.
 ## 4. Qualify a first local engine separately
 
 Review [Boltz](boltz.md) first. Start from the [local environment check](development.md#what-can-we-develop-on-ixtlilton).
+The [community CPU checks](evidence/boltz_python.md#isolated-cpu-checks)
+cover installation and imports. Execution remains unverified.
 Establish the environment, assets, rights, offline behavior, site
 allocation and time limits. Use a recording substitute to compare the
 effective requests through common and specialist APIs before a live run.

@@ -5,7 +5,7 @@
 The [suite decision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#modelmt)
 accepts two offline operations for development. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
 tracks local review and [MolSysSuite #146](https://git.uibcdf.org/MolI/MolSysSuite/issues/146)
-tracks first-manifest review. See the [optional engine contract](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/e0685579f48ba90cfea17d23f1df297fd62957cc/devguide/optional_engine_integration.md).
+records the [first manifest review](development.md#package-adoption). See the [optional engine contract](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/e0685579f48ba90cfea17d23f1df297fd62957cc/devguide/optional_engine_integration.md).
 
 | Experimental operation | Provider and access | Evidence |
 | --- | --- | --- |
@@ -31,16 +31,19 @@ executable, acquisition step or service call.
 * In a separate local check, removing the reader attribute temporarily
   raised `MissingReaderError`. The [integration checks](evidence/test_profiles.py)
   preserve MolSysMT's own format errors on a digest mismatch or payload
-  change. A clean installed absence test and broken installation test remain open.
+  change. The [clean wheel check](evidence/boltz_python.md#isolated-cpu-checks)
+  also raised `MissingReaderError` with MolSysMT absent. A broken
+  installation test remains open.
 * With `return_recorda=True` on the four-slot fixture, MolSysMT recorded
   `offline_read`, the supplied digest, external verification, two valid
   entries, one missing and one invalid. ModelMT returns this operation
   directly. It has no separate Recorda or Ackredit integration. Keep
   [dataset credit](evidence/README.md#source-and-provenance) with the evidence.
 * Python 3.14.10 source tests used development versions of ArgDigest,
-  DepDigest, PyUnitWizard and SMonitor. They do not establish the minimum
-  supported dependencies. The checked out MolSysMT revision identifies
-  the reader more precisely than its editable package version.
+  DepDigest, PyUnitWizard and SMonitor. The separate wheel checks used all
+  four declared minima together without MolSysMT. The MolSysMT source
+  revision identifies the reader more precisely than its editable package
+  version.
 * In the existing `MolI_dev@3.14` environment, `python -m pip check`
   returned 1 for three OpenFF Toolkit requirements, matching the second
   installation report in [MolI #103](https://git.uibcdf.org/MolI/MolI/issues/103).
@@ -51,6 +54,6 @@ executable, acquisition step or service call.
 The starter [CI workflow](../.github/workflows/ci.yml) targets the base
 installation. It has no provider qualification job. Follow the [required
 replay](offline.md#reproduce-the-controls) for the source integrations.
-An original export, clean installed tests and independent receiving
-evidence remain open. The [Boltz comparison](evidence/boltz_python.md)
-covers distributed code, dependency resolution and upstream tests.
+An original export, a clean installation with the reader and independent
+receiving evidence remain open. The [Boltz comparison](evidence/boltz_python.md)
+covers dependency resolution, CPU imports, CLI help and upstream tests.
