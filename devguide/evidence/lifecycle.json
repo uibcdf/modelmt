@@ -1,0 +1,61 @@
+{
+  "description": "Invented records for the architecture cases. All identities and observations are fictional.",
+  "profiles": {
+    "F1": {"model": "example/fold", "revision": 1, "code": "C7", "assets": {"weights": "W1", "config": "K"}},
+    "F2": {"model": "example/fold", "revision": 2, "code": "C7", "assets": {"weights": "W2", "config": "K"}},
+    "G1": {"model": "other/fold", "revision": 1, "code": "D1", "assets": {"weights": "W3", "config": "L"}}
+  },
+  "catalogues": {
+    "early": {"recommended": ["F1", "G1"]},
+    "late": {"recommended": ["G1", "F2"]}
+  },
+  "request": {"id": "Q", "model": "example/fold", "label": "recommended", "slots": [0, 1]},
+  "resolutions": {
+    "A": {
+      "request": "Q", "catalogue": "early", "profile": "F1",
+      "model": "example/fold", "revision": 1, "code": "C7",
+      "assets": {"weights": "W1", "config": "K"}, "effective_input": "S"
+    },
+    "B": {
+      "request": "Q", "catalogue": "late", "profile": "F2",
+      "model": "example/fold", "revision": 2, "code": "C7",
+      "assets": {"weights": "W2", "config": "K"}, "effective_input": "S"
+    }
+  },
+  "runs": {
+    "R1": {
+      "resolution": "A",
+      "outcomes": {
+        "o1": {"attempt": 1, "slot": 0, "status": "available", "candidate": "c0"},
+        "o2": {"attempt": 1, "slot": 1, "status": "failed", "candidate": null},
+        "o3": {"attempt": 2, "slot": 1, "status": "available", "candidate": "c1"}
+      }
+    },
+    "R2": {
+      "resolution": "B",
+      "outcomes": {
+        "o1": {"attempt": 1, "slot": 0, "status": "available", "candidate": "c0"},
+        "o2": {"attempt": 1, "slot": 1, "status": "available", "candidate": "c1"}
+      }
+    }
+  },
+  "predictions": {
+    "P1a": {"run": "R1", "outcomes": ["o1", "o2"]},
+    "P1": {"run": "R1", "predecessor": "P1a", "outcomes": ["o1", "o2", "o3"]},
+    "P2": {"run": "R2", "outcomes": ["o1", "o2"]}
+  },
+  "batch": {
+    "inputs": ["i0", "i1", "i2"],
+    "plan": [["i0", "i1"], ["i2"]],
+    "attempts": [
+      {"id": 1, "instance": "L1", "subset": 0, "rows": ["i0", "i1"], "status": "complete"},
+      {"id": 2, "instance": "L1", "subset": 1, "rows": [], "status": "interrupted"},
+      {"id": 3, "instance": "L1", "subset": 1, "rows": ["i2"], "status": "complete", "retry_of": 2}
+    ]
+  },
+  "outputs": [
+    {"result": "A1", "id": "score", "consumed": ["sequence-1"], "complete": true},
+    {"result": "A1", "id": "score2", "consumed": ["sequence-1", "contacts-1"], "complete": true},
+    {"result": "A2", "id": "score", "consumed": ["sequence-1"], "complete": false}
+  ]
+}

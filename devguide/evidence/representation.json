@@ -1,0 +1,15 @@
+{
+  "source": "Invented token features for a coverage check. No model was run.",
+  "occurrence": "input-0",
+  "requested_positions": [0, 1, 2],
+  "omissions": [{"position": 2, "reason": "truncated"}],
+  "tokens": [
+    {"token": 0, "position": null, "role": "special"},
+    {"token": 1, "position": 0, "role": "residue"},
+    {"token": 2, "position": 1, "role": "residue"}
+  ],
+  "layers": {
+    "L": [[9, 9], [2, 0], [4, 2]],
+    "M": [[9, 9], [4, 2], [2, 0]]
+  }
+}

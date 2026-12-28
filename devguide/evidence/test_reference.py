@@ -91,7 +91,11 @@ def test_preserve_provider_discrepancy_and_pae_direction(originals):
 
     tile, pae, entries, _, _ = originals
     (entry,) = [row for row in entries if row["entryId"] == "AF-P52270-F1"]
+    # The database entry revision and the reported pipeline have separate labels.
     assert entry["latestVersion"] == 6
+    assert entry["toolUsed"] == "AlphaFold Monomer v2.0 pipeline"
+    assert entry["uniprotAccession"] == "P52270"
+    assert (entry["sequenceStart"], entry["sequenceEnd"]) == (1, 251)
     assert entry["globalMetricValue"] == 97.31
     assert tile.fields["global_confidence"]["value"]["mean_plddt"] == 97.32
     for i, j, expected in [(1, 5, 11), (5, 1, 6)]:
