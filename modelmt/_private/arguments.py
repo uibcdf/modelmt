@@ -4,6 +4,8 @@ import os
 import re
 from pathlib import Path
 
+from packaging.utils import InvalidName, canonicalize_name
+
 from ..exceptions import EvidenceError
 
 
@@ -28,6 +30,15 @@ def digest_flag(value):
     if type(value) is not bool:
         raise EvidenceError(rule="boolean")
     return value
+
+
+def digest_distribution(distribution):
+    if not isinstance(distribution, str) or distribution != distribution.strip():
+        raise EvidenceError(rule="distribution")
+    try:
+        return canonicalize_name(distribution, validate=True)
+    except InvalidName as error:
+        raise EvidenceError(rule="distribution") from error
 
 
 def digest_id(value):
@@ -56,6 +67,7 @@ def molecular_input(value):
 
 
 ARGUMENT_DIGESTERS = {
+    "distribution": digest_distribution,
     "manifest": digest_manifest,
     "manifest_sha256": digest_manifest_sha256,
     "model": molecular_input,

@@ -37,6 +37,7 @@ This is development source. There is no stable API, qualified predictor
 or public release. See the [starter license notice](LICENSE).
 
 - [How can I run the offline examples?](devguide/offline.md)
+- [Which Boltz distribution does my Python environment see?](devguide/providers.md)
 - [Which Boltz implementations support Python 3.14?](devguide/evidence/boltz_python.md)
 - [What would ModelMT do?](devguide/charter.md)
 - [Which models are under consideration, and why Boltz-2 and AlphaFold first?](devguide/engine_inventory.md)

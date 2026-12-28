@@ -27,6 +27,7 @@ CODES = {
 }
 SIGNALS = {}
 REASONS = {
+    "distribution": "Choose a Python distribution by name, either boltz or boltz-community.",
     "path": "Supply a local manifest path.",
     "digest": "Supply the independently retained SHA-256 of the manifest.",
     "boolean": "Flags must be booleans.",

@@ -25,6 +25,7 @@ and representation data. No live provider has been qualified.
 | I want to… | Start here | Then inspect |
 | --- | --- | --- |
 | Run the experimental package | [Offline examples](offline.md) | [Integration checks](evidence/test_profiles.py) and [development](development.md) |
+| Identify a local Boltz distribution without importing it | [Provider inspection](providers.md) | [Identity controls](../tests/test_providers.py) and [wheel comparison](evidence/boltz_python.md#distribution-inspection) |
 | Evaluate Boltz on Python 3.14 | [Version and dependency review](evidence/boltz_python.md) | [Isolated CPU checks](evidence/boltz_python.md#isolated-cpu-checks) and [Boltz profiles](boltz.md) |
 | Evaluate the proposal critically | [Design review](design_review.md) | [Consequences for MolI](moli_integration.md) |
 | Compare Boltz-2, AlphaFold DB, a representation and ADMET-AI | [What survives reopening](evidence/model_cases.md) | [Reproduction](evidence/model_cases.md#reproduction) and [case tests](evidence/test_model_cases.py) |

@@ -246,3 +246,35 @@ checks. ModelMT has no live Boltz adapter. No model checkpoints, remote
 services, GPU execution or predictions were used. Import memory does
 not establish inference capacity. Numerical equivalence with the original
 implementation and scientific validity remain untested.
+
+## Distribution inspection
+
+**27 December 2026, Linux x86-64, CPython 3.14.10.** The later
+[ModelMT inspection](../providers.md) was checked separately against
+selected files from the [two wheels above](#community-implementation).
+We verified their recorded SHA-256 values and used the
+[packaging 23.2 wheel](https://pypi.org/project/packaging/23.2/#files)
+with SHA-256 `8c491190033a9af7e1d931d0b5dacc2ef47509b34dd0de67ed209b5203fc88c7`
+to check the minimum dependency.
+
+For each wheel, preserve the relative paths of `boltz/__init__.py`,
+`boltz/main.py` and the corresponding `.dist-info` files `METADATA`,
+`RECORD` and `top_level.txt` in a separate temporary directory.
+In a Python process containing ModelMT and neither provider, prepend
+the desired directories to `sys.path` and call `inspect_provider`.
+Use a fresh process per case or clear DepDigest's discovery cache between
+test layouts. No startup hook or other package files are needed.
+
+| Directories visible | Requested distribution | Status | Attributed version |
+| --- | --- | --- | --- |
+| Neither | `boltz` | `absent` | None |
+| Community | `boltz-community` | `identified` | 2.16.2 |
+| Original | `boltz` | `incompatible_python` | 2.2.1 |
+| Community | `boltz` | `different_distribution` | None |
+| Community and original | `boltz-community` | `ambiguous` | None |
+
+The Python audit hook observed no Boltz, Torch or MolSysMT imports,
+socket events or process launches during these checks. This comparison
+tests distribution identity and the declared Python range only. The
+[regression tests](../../tests/test_providers.py) use artificial layouts
+and require neither wheel.

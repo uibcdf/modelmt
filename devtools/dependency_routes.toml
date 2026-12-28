@@ -1,0 +1,27 @@
+schema = "molsyssuite.dependency-routes@1"
+reason = "Compare the ModelMT runtime requirements with the environment used by CI."
+source_routes = []
+source_reason = "The test environment declares all required libraries through Conda."
+
+[[environments]]
+path = "devtools/conda-envs/development_env.yaml"
+kind = "runtime"
+python_minor = "3.14"
+channel_priority = "strict"
+reason = "Local development selects the Python 3.14 interpreter within the package range."
+
+[[environments]]
+path = "devtools/conda-envs/test_env.yaml"
+kind = "runtime"
+channel_priority = "strict"
+reason = "The CI jobs select Python from the supported range and install ModelMT without resolving dependencies again."
+
+[[workflows]]
+path = ".github/workflows/ci.yml"
+sha256 = "1f6329ede7323d799aac79b474d51f49ebaeec175a6b7a8d04bfc944ff71fba4"
+reason = "The quality job uses Ruff alone. Both test jobs use the Conda environment with strict priority."
+
+[[workflows]]
+path = ".github/workflows/molsyssuite-policy.yml"
+sha256 = "2ddb4e6f07a67f5c87c44827e43a86ba0fdd867d842e6e870da283ec87f581c8"
+reason = "The shared policy job audits the repository without installing a predictor."

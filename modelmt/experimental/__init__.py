@@ -2,6 +2,7 @@
 
 from .assessment import Assessment, SiteMatch, assess
 from .prediction import Candidate, ConfidenceField, Outcome, Prediction, open_prediction
+from .providers import ProviderInspection, inspect_provider
 
 __all__ = [
     "Assessment",
@@ -9,7 +10,9 @@ __all__ = [
     "ConfidenceField",
     "Outcome",
     "Prediction",
+    "ProviderInspection",
     "SiteMatch",
     "assess",
+    "inspect_provider",
     "open_prediction",
 ]

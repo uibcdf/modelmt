@@ -1,4 +1,4 @@
-# Optional dependencies in the first offline operations
+# Optional dependencies and Python provider inspection
 
 [Development](development.md#package-adoption) · Source review, 27 December 2026
 
@@ -11,13 +11,23 @@ records the [first manifest review](development.md#package-adoption). See the [o
 | --- | --- | --- |
 | `open_prediction` and `Prediction.to_molsys` | [MolSysMT Python reader](https://git.uibcdf.org/MolI/molsysmt/src/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1/molsysmt/build/load_structure_prediction.py) for a local manifest, then `molsysmt.copy` for a selected view | [Direct read](evidence/test_model_cases.py) and [ModelMT read](evidence/test_profiles.py) of artificial input, with missing slots, changed bytes and index checks |
 | `assess` | ModelMT assessment using `molsysmt.get` and `molsysmt.structure.get_distances` for two single-frame native systems | [Reference control](evidence/test_reference.py) and [mapped comparison](offline.md#compare-explicitly-mapped-sites) with explicit quantities and support |
+| `inspect_provider` | DepDigest discovery of the `boltz` import and ModelMT checks of the selected Python distribution | [Identity controls](../tests/test_providers.py) and [static wheel comparison](evidence/boltz_python.md#distribution-inspection) |
 
-Both use the [reviewed source environment](evidence/model_cases.md#reproduction).
+The reader and assessment use the [reviewed source environment](evidence/model_cases.md#reproduction).
 DepDigest guards the optional MolSysMT import. [Installation hints](../modelmt/_depdigest.py)
 are disabled for both pip and Conda pending verification of a released
 reader in a clean environment. The [manifest](../pyproject.toml) defines
 only a test extra. There is no automatic provider switch, predictor
 executable, acquisition step or service call.
+
+The [provider check](providers.md) uses `depdigest.is_installed` on the
+shared top-level import. It checks the import origin and local distribution
+records separately. Both installer hints are disabled for `boltz` because
+the import alone cannot select a distribution. ArgDigest normalizes the
+request, SMonitor supplies selection diagnostics and the report carries
+ordinary discovery outcomes. This route uses no molecular reader,
+quantities or scientific attribution. Review execution guards and
+attribution again before adding any provider invocation.
 
 ## Checks and limits
 

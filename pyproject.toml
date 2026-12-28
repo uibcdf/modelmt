@@ -14,6 +14,7 @@ dependencies = [
   "argdigest>=0.17.1",
   "depdigest>=0.15.2",
   "numpy>=1.26",
+  "packaging>=23.2",
   "pyunitwizard>=0.29.5",
   "smonitor>=0.22.1",
 ]

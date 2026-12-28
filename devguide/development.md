@@ -30,6 +30,13 @@ python -m pytest --receptor=llm tests
 python -m pytest --receptor=llm devguide/evidence
 ```
 
+For changes to dependencies, environments or workflows, review the
+[route inventory](../devtools/dependency_routes.toml) and run
+`python -B ../MolSysSuite/devtools/scripts/dependency_routes.py --root .`
+in a sibling workspace. The [suite check](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/df34b21f796c1abdc5a69736b7c9393fd2ffd08b/devguide/dependency_route_preflight.md)
+compares declarations and reviewed workflow hashes. It does not solve
+the environments.
+
 The [study replay](evidence/README.md) requires six reference checks
 under the import and socket diagnostic. The [model cases](evidence/model_cases.md#reproduction)
 and [experimental package](offline.md#reproduce-the-controls) each add
@@ -117,6 +124,12 @@ MolSysSuite [registered those dependencies](https://git.uibcdf.org/MolI/MolSysSu
 and the optional MolSysMT integration, then removed ModelMT's temporary
 missing-manifest exception. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
 tracks verification of the source and installation.
+
+The subsequent [provider inspection](providers.md) adds `packaging>=23.2`
+as a direct external requirement for distribution name validation,
+version parsing and Python specifiers. See the [23.2 change](https://packaging.pypa.io/en/stable/changelog.html)
+and the [check of the minimum](evidence/boltz_python.md#distribution-inspection).
+The review of the first manifest predates this addition.
 
 On 27 December 2026 the [central checker](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/77f67433c066895cfd35003777624856ca6762e4/devtools/scripts/check_repository.py)
 checked the source against published `policy-v1.6.0` (commit `698fbdfd`)

@@ -4,7 +4,8 @@
 [optional engine contract](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/e0685579f48ba90cfea17d23f1df297fd62957cc/devguide/optional_engine_integration.md)
 
 See the [source integration review](optional_engine_review.md) for the
-current offline operations and their tested dependencies.
+current offline operations and their tested dependencies. The experimental
+[provider inspection](providers.md) covers local Python package identity.
 
 ## Capability is a set of facts
 

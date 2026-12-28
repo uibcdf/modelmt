@@ -8,8 +8,9 @@ suitable model and check the cost and prerequisites. A domain component
 can take either path and pass on an exact reference to its evidence.
 
 The Python below illustrates the **proposed** public interface. See
-[the working subset](offline.md) for the current `modelmt.experimental`
-namespace and its narrower signatures. The [four offline cases](evidence/model_cases.md) used existing
+[offline operations](offline.md) and [provider inspection](providers.md)
+for the current `modelmt.experimental` namespace and its narrower
+signatures. The [four offline cases](evidence/model_cases.md) used existing
 tools and invented records. The [implementation plan](implementation_plan.md)
 starts with a structural reader and independent assessment. The broader
 operations below are questions for that design review.

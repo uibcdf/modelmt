@@ -125,7 +125,9 @@ with at least one affected result and one unaffected sibling.
 
 Review [Boltz](boltz.md) first. Start from the [local environment check](development.md#what-can-we-develop-on-ixtlilton).
 The [community CPU checks](evidence/boltz_python.md#isolated-cpu-checks)
-cover installation and imports. Execution remains unverified.
+cover installation and imports. [Provider inspection](providers.md) checks
+the selected implementation without an engine import. Execution remains
+unverified.
 Establish the environment, assets, rights, offline behavior, site
 allocation and time limits. Use a recording substitute to compare the
 effective requests through common and specialist APIs before a live run.

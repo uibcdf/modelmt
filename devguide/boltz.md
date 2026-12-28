@@ -9,6 +9,9 @@ verified the community package alongside the ModelMT wheel with Torch
 2.15.0 and 2.16.0. The community package runs a hook at interpreter
 startup. Keep it in a separate environment. The archive reader requires
 neither distribution.
+Use [`inspect_provider`](providers.md) to check which implementation
+the active interpreter can see without loading the engine.
+
 Both use the [same default checkpoint locations](evidence/boltz_python.md#are-these-different-models).
 Record the implementation separately from the model and its weights.
 An archive marked `Boltz-2` alone does not identify its producer.
