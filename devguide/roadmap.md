@@ -6,8 +6,10 @@
 
 MolSysSuite has admitted ModelMT as an incubating scientific component.
 The first [experimental operations](offline.md) build on the independent
-[offline study](evidence/README.md). The [implementation plan](implementation_plan.md)
-lists the remaining evidence before qualifying either profile.
+[offline study](evidence/README.md). The [implementation plan](implementation_plan.md#order-of-work)
+sets priorities and lists the evidence needed for each delivery. See the
+[current API and its limits](implementation_plan.md#what-callers-can-use-today)
+before relying on an operation.
 The [scientific vision](scientific_vision.md) describes the questions
 that motivate these milestones.
 

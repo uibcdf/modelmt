@@ -19,8 +19,9 @@ result with a partial history. Record the reason for each unknown fact.
 
 | Record | Minimum information |
 | --- | --- |
-| Request | Identity, task, ordered occurrences, supplied evidence and hashes, declared chemistry, requested outputs, sample slots where relevant, selected model or constraints, options and limits. |
-| Resolution | Resolution ID, request reference, [profile and model revisions](model_catalogue.md#what-to-keep-for-a-profile), selection rule and alias evidence, implementation and route, [asset identities](model_lifecycle.md#resolve-and-verify-the-assets), effective inputs and settings, transformations, permission and resource checks, unresolved requirements. |
+| Request | Identity, task, representation, route, ordered occurrences, supplied evidence and hashes, declared chemistry, requested outputs, sample slots where relevant and options. |
+| Resolution | Resolution ID, request reference, requested profile, [resolved profile and model revisions](model_catalogue.md#what-to-keep-for-a-profile), selection rule and alias evidence, implementation, [asset identities](model_lifecycle.md#resolve-and-verify-the-assets), limits, effective inputs and settings, transformations and unresolved requirements. |
+| Request check | Time, request, resolution, local observations, permission and resource checks, alternatives, reasons and readiness. A later observation can change readiness under the same selection. |
 | Run | Run ID, resolution, observed implementation and assets, execution conditions, planned subsets, attempts, failures and any deviation from the resolved request. |
 | Attempt | Run reference, attempt ID within the run, subset, ordered occurrences or slots, reason and predecessor for a retry, status and links to outcomes. |
 | Import | Import ID, reader revision, source declarations, artifact references, checks performed and limits of historical knowledge. |

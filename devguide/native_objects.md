@@ -8,12 +8,12 @@ coordinates should obtain an ordinary MolSys. The following Python
 names make a proposal testable. They do not commit the project to a class
 for every concept or a particular serialization.
 
-In the [conceptual architecture](architecture.md), `Prediction` plays the
-role of a structural task result. `PredictionRequest` would keep the
-scientist's request and its resolution separately identifiable. A
-`Candidate` identifies one structural output within the prediction.
-These relationships imply no shared Python superclass or mandatory
-structural fields for other tasks.
+In the [conceptual architecture](architecture.md), `Prediction` is a
+structural task result. A `Candidate` identifies one structural output
+within it. Use the [experimental request records](requests.md) for the
+shared part of a request. A structural profile can check its own inputs
+without introducing a parallel request type. Other tasks can define
+their own outputs independently of coordinates.
 
 ## What the Python examples share
 
@@ -28,10 +28,11 @@ loaded model alive.
 | `result.result_id` | Immutable identity of this result. `task`, versioned `definition`, `origin`, `outcomes` and `limitations` describe what it contains. |
 | `result.outputs[output_id]` | One named output with its local ID, definition, subject, scope, status, association evidence and value or artifact reference. Unknown IDs fail. |
 
-In a structural result `prediction_id` is the same identity as `result_id`.
-Each candidate links to its corresponding output through `output_id`.
-Use the candidate ID for molecular selection and the [output reference](records.md#referring-to-an-exact-result)
-for interchange. A request-level field can be an output with no candidate.
+The [current archive reader](offline.md#inspect-a-saved-single-chain-archive)
+uses `(prediction.result_id, candidate_id)`. Here `prediction_id` and
+`result_id` identify the same import. The proposed [output reference](records.md#referring-to-an-exact-result)
+would add `output_id` for interchange across tasks, including fields
+without a structural candidate.
 
 ## Public objects
 
@@ -55,7 +56,9 @@ may stay with the owning operation.
 
 | Record | Required meaning |
 | --- | --- |
-| `PredictionRequest` | Validated task, identities, input evidence, slot inventory, requested and resolved profile, options, limits and unresolved requirements. Preflight cannot grant permission to execute. |
+| `ModelRequest` | Declared task, representation, route, ordered input references, outputs, evidence and options. |
+| `RequestResolution` | Requested and resolved profile, observed provider version when known, asset selection and limits for this request. |
+| `CheckedRequest` | Request, resolution, local observations when available, alternatives, readiness and reasons at check time. Preflight cannot grant permission to execute. |
 | `Outcome` | Unique row ID, source row ID when supplied, optional slot and attempt, observed status, reasons and optional candidate link. One failed attempt remains visible after a retry. |
 | `ArtifactRef` | Logical role, scoped identity, media or encoding, size, locator, expected digest and verification scope. A verified manifest and a verified payload are different assertions. |
 | `MolecularMapping` | Source and destination identities, occurrences, named axes, mapping cardinality, unresolved assignments and independent witnesses where available. |

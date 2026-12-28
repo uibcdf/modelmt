@@ -1,6 +1,6 @@
 # How ModelMT would work with molecular AI models
 
-[Guide](README.md) · Conceptual design for review · 27 December 2026
+[Guide](README.md) · Conceptual design for review · Updated 28 December 2026
 
 **A model describes a learned method. A run records what happened.
 A result describes what the method produced for particular inputs.**
@@ -23,10 +23,11 @@ Python types, serialization and package layout open.
 | Concept | What it represents | What can change independently |
 | --- | --- | --- |
 | `Model` | A named family and variant of a learned method, with an explicit revision when selected. It can be described without loading weights. | Several implementations can realize a revision. A provider can publish additional parameter sets. |
-| `ModelCapabilities` | Evidence about a particular task, version, representation and access route. | A saved format may be readable while local inference is unavailable. Suitability for a study requires its own evidence. |
+| `ProfileCapabilities` | Evidence about a particular task, version, representation and access route. | A saved format may be readable while local inference is unavailable. Suitability for a study requires its own evidence. |
 | `ModelAssets` | The identified weights and supporting resources required for one use, with roles and verification evidence. | The files can move. Access to one copy can expire. |
-| `ModelRequest` | The caller's task, ordered input occurrences, supplied evidence, requested outputs, model choice and constraints. | A request can be checked, declined, repeated or fulfilled from an explicitly accepted prior result. |
-| Resolved request | An immutable account of the chosen profile, implementation, asset identities, effective inputs, options, limits and outstanding requirements. | A change of defaults or assets may require a new resolution of the same request. |
+| `ModelRequest` | The caller's task, representation, route, ordered input occurrences, supplied evidence, requested outputs and options. | The same declaration can be checked against different compatible profiles. |
+| `RequestResolution` | The selection so far, including the chosen profile, implementation, asset identities and limits. Execution would also require effective inputs and settings. | A change of defaults or assets may require a new resolution of the same request. |
+| `CheckedRequest` | The request, its resolution, observations and reasons at check time. | A file can become unavailable while the selection remains the same. |
 | `ModelRun` | One logical invocation with a fixed resolution, its planned subsets, attempts, outcomes and the implementation actually observed. | One load can serve several dispatches. Retrying an interrupted subset preserves the run. |
 | Import | A reader's examination of supplied artifacts, with their original declarations and the checks performed now. | A new reader can interpret the same bytes differently. |
 | `ModelResult` | One immutable task-specific result linked to its origin, subjects, outcomes, native artifacts and limitations. | A run may yield a partial result and a later revision. Each has its own ID. |
@@ -131,9 +132,18 @@ profiles reveal the actual common work.
 
 ## Common and specialist calls
 
-The [Python proposal](public_api_design.md) shows how a direct user or
-another component could inspect a saved result, check a request or own
-the lifetime of a loaded instance.
+The [Python proposal](public_api_design.md#which-api-should-a-caller-use)
+shows how a direct user or another component could inspect a saved result,
+check a request or own the lifetime of a loaded instance.
+
+The [Rosetta Commons comparison](engine_inventory.md#adjacent-technologies)
+suggests three design checks. Following the AtomWorks example, account
+for transformations and losses between a MolSysMT representation and
+the provider's input. Foundry illustrates how one distribution can
+contain several tools with different outputs and assets. For a job
+delegated to a workflow such as Chaperone, retain external step and
+attempt references. Praxis owns protocol decisions. All three projects
+serve as design references and introduce no required dependencies.
 
 Equivalent common and technology-specific calls should resolve to the
 same implementation and effective settings. Delegation within a call
