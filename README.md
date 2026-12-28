@@ -25,7 +25,10 @@ three outcomes and explain why the answer changes with the question.
 The [experimental Python package](devguide/offline.md) reopens pinned
 single-chain archives through MolSysMT, preserves failed attempts and
 compares explicitly matched sites in two structures. These operations
-work without a predictor or model weights. The [scope review](devguide/scope_review.md)
+work without a predictor or model weights. The [experimental catalogue](devguide/model_catalogue.md)
+lets callers find five profiles by task, representation, route or output.
+It records evidence for saved results separately from observations of
+the two Boltz Python distributions. The [scope review](devguide/scope_review.md)
 explores how other model outputs could share this infrastructure.
 
 **Project definition and offline evidence.** This repository contains the
@@ -42,7 +45,7 @@ or public release. See the [starter license notice](LICENSE).
 - [What would ModelMT do?](devguide/charter.md)
 - [Which models are under consideration, and why Boltz-2 and AlphaFold first?](devguide/engine_inventory.md)
 - [How can eight saved results share four identifiers?](devguide/evidence/model_cases.md#reading-outputs-without-coordinates)
-- [How would I find a model for my task?](devguide/model_catalogue.md)
+- [How can I find a model profile for my task?](devguide/model_catalogue.md)
 - [How would I use ModelMT from Python or another component?](devguide/public_api_design.md)
 - [How would ModelMT identify, run and inspect a model?](devguide/architecture.md)
 - [What happens when the weights change?](devguide/architecture_cases.md#changing-the-weights)

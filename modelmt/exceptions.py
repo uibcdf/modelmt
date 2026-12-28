@@ -25,6 +25,34 @@ class EvidenceError(CatalogException, ValueError):
         )
 
 
+class ProfileLookupError(CatalogException, LookupError):
+    """An exact catalogue profile could not be selected."""
+
+    catalog_key = "ProfileLookupError"
+
+    def __init__(
+        self, message=None, *, rule="unknown_profile", alternatives=(), mismatches=()
+    ):
+        self.rule = rule
+        self.alternatives = tuple(alternatives)
+        self.mismatches = tuple(mismatches)
+        choices = ""
+        if self.alternatives:
+            choices = " Choices include " + ", ".join(self.alternatives) + "."
+        if self.mismatches:
+            choices += " Check " + ", ".join(self.mismatches) + "."
+        super().__init__(
+            message,
+            catalog=CATALOG,
+            meta=META,
+            extra=context_extra(
+                provider="modelmt",
+                operation="get_profile",
+                extra={"rule": rule, "reason": REASONS[rule], "choices": choices},
+            ),
+        )
+
+
 class MissingReaderError(CatalogException, ImportError):
     """The selected operation needs an unavailable MolSysMT capability."""
 

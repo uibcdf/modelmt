@@ -1,6 +1,6 @@
 # Finding a model for a task
 
-[Guide](README.md) · [Technology inventory](engine_inventory.md) · Proposed behavior, 27 December 2026
+[Guide](README.md) · [Technology inventory](engine_inventory.md) · Experimental catalogue, 27 December 2026
 
 A researcher with a saved Boltz-2 result and a researcher who wants to
 run Boltz-2 can start with the same name. They need different answers.
@@ -8,14 +8,90 @@ The first needs a reader for a particular format. The second needs an
 implementation that accepts the intended inputs, compatible resources
 and permission to use them.
 
+## Browse and select a profile
+
 The [inventory](engine_inventory.md) records technologies to investigate.
-This page describes how a future catalogue would answer questions about
-specific **profiles**. ModelMT has no installed catalogue or qualified
-profile today.
+The [catalogue](../modelmt/experimental/profiles.py) includes only profiles
+with a recorded observation. Each profile describes one task, representation
+and route. For example, to find saved results that may contain predicted
+aligned error (PAE) and select the MolSysMT archive reader, use
+
+```python
+import modelmt.experimental as mmt
+
+choices = mmt.list_profiles(
+    task="structure_prediction", route="saved_result", output="pae"
+)
+for choice in choices:
+    print(choice.ref, choice.format, choice.reader, choice.evidence)
+
+profile = mmt.get_profile(
+    "modelmt/boltz-2-archive@1", route="saved_result", output="pae"
+)
+support = mmt.get_capabilities(profile)
+print(support.reader_discoverable, support.readable, support.reasons)
+```
+
+The search returns the Boltz-2 archive and AlphaFold DB profiles. Only
+the last call to ModelMT checks the local environment. Neither a search
+match nor a discoverable reader guarantees that a file contains PAE.
+
+| Exact reference | What was checked | What the caller can learn |
+| --- | --- | --- |
+| `modelmt/boltz-2-archive@1` | [Synthetic readback](offline.md#reproduce-the-controls) | `open_prediction` reads the single-chain MolSysMT archive format. The producing software remains unknown. |
+| `modelmt/alphafold-db@1` | [Sabueso readback](evidence/model_cases.md#reading-the-structural-records) | Entry `AF-P52270-F1` revision 6 reports a pipeline label. The entry revision identifies the deposit. |
+| `modelmt/admet-ai-profile@1` | [ViableMT readback](evidence/model_cases.md#reading-outputs-without-coordinates) | Eight retained profiles report ADMET-AI 2.0.1. ViableMT owns their interpretation. |
+| `modelmt/boltz-2-original@1` | [Wheel metadata](evidence/boltz_python.md#distribution-inspection) | The original `boltz` distribution was reviewed at 2.2.1. |
+| `modelmt/boltz-2-community@1` | [Isolated CPU imports](evidence/boltz_python.md#isolated-cpu-checks) | The `boltz-community` distribution was checked at 2.16.2. |
+
+`list_profiles()` returns an immutable tuple and applies all supplied
+filters together. Task, representation, route and output use exact keys.
+Model, family and variant ignore case. Distribution names follow Python
+package normalization. No matches give an empty tuple. Each profile links
+to its evidence in `source` and states its `limitations`. The `outputs`
+and `asset_roles` describe scope, including optional fields and expected
+materials. They carry no guarantees of file contents or asset availability.
+
+Save `profile.ref` with the caller's selection. The suffix `@1` identifies
+the profile revision. None of these records establishes a specific
+`model_revision` or checkpoint. `get_profile` requires the full reference
+and can recheck `task`, `representation`, `route` and `output` together.
+For example, `get_profile("Boltz-2")` raises
+`modelmt.exceptions.ProfileLookupError` with three `alternatives`.
+Inspect `rule` to distinguish an ambiguous name from an unknown revision
+or an incompatible request. For a mismatch, `mismatches` names every
+failed constraint. Lookup never substitutes another revision.
+
+## Check the selected route
+
+`get_capabilities` accepts a profile or its exact reference. The observation
+records the interpreter, prefix, UTC time and reasons. `None` means the
+check has no conclusion. All five return `executable=False` because
+ModelMT has no prediction adapter. Asset availability, permission and
+scientific evaluation remain unknown.
+
+- For the archive, DepDigest checks whether Python can find MolSysMT.
+  An absent reader gives `readable=False`. A discoverable reader leaves
+  `readable=None`. Use the [actual reader](offline.md) to check a file.
+  An unsafe probe gives `reader_unverified`, a failed probe gives
+  `reader_probe_failed` and disagreement with a fresh lookup gives
+  `reader_discovery_changed`. In all three cases, discoverability and
+  readability stay unknown. Use a fresh process after installation changes.
+- The two other saved results give `external_reader`. Their `reader`
+  fields identify the operations used in the studies. ModelMT neither
+  imports those components nor opens their files during the check.
+- For `local_python`, `provider` contains the selected
+  [distribution inspection](providers.md). Compare its observed version
+  with `profile.reviewed_version`. A different version adds
+  `unreviewed_version`. Identification alone cannot establish usability.
+
+See [ModelMT #6](https://git.uibcdf.org/MolI/modelmt/issues/6) and the
+[catalogue tests](../tests/test_catalogue.py). The remaining sections
+describe the wider design, including checks beyond this experimental API.
 
 ## What a lookup should return
 
-The [Python sketch](public_api_design.md#find-and-select-a-model) separates
+The [Python example](public_api_design.md#find-and-select-a-model) separates
 listing profiles from retrieving the revision a caller selected.
 Search by task, molecular representation, required output and access
 route, optionally restricting the issuer, family, variant or revision.

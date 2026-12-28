@@ -4,7 +4,8 @@
 
 The user should be able to ask a question without choosing an archive
 layout or installing an unrelated engine. The [model catalogue](model_catalogue.md)
-would help a user choose a profile. A user with a saved result or a
+supports offline discovery, exact selection and a limited check of the
+selected route in `modelmt.experimental`. A user with a saved result or a
 structure to assess can start directly with that evidence. The
 [Python proposal](public_api_design.md) shows both routes.
 

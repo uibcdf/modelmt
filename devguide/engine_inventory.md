@@ -1,6 +1,6 @@
 # Technology inventory and selection
 
-[Guide](README.md) · [Proposed model catalogue](model_catalogue.md) · Review updated 27 December 2026
+[Guide](README.md) · [Experimental model catalogue](model_catalogue.md) · Review updated 27 December 2026
 
 Use the [taxonomy](model_taxonomy.md) to distinguish scientific methods,
 software implementations, model parameters and structural candidates.

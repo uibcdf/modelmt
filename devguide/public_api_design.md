@@ -7,7 +7,8 @@ inspect it directly. Someone planning a calculation can first find a
 suitable model and check the cost and prerequisites. A domain component
 can take either path and pass on an exact reference to its evidence.
 
-The Python below illustrates the **proposed** public interface. See
+The Python below illustrates the **proposed** public interface except for
+the [runnable catalogue example](#find-and-select-a-model). See also
 [offline operations](offline.md) and [provider inspection](providers.md)
 for the current `modelmt.experimental` namespace and its narrower
 signatures. The [four offline cases](evidence/model_cases.md) used existing
@@ -65,41 +66,44 @@ why. Neither operation needs a predictor.
 
 ## Find and select a model
 
-Suppose a scientist wants a local method for a supplied protein sequence.
-The proposed [catalogue](model_catalogue.md) lists profiles because a
-model can have several tasks, implementations and readers.
+Suppose a scientist wants to compare the software evidence for two
+implementations of the same model. This example uses the
+[experimental catalogue](model_catalogue.md).
 
 ```python
-choices = mmt.list_profiles(
+import modelmt.experimental as catalogue
+
+choices = catalogue.list_profiles(
     task="structure_prediction",
     representation="protein_sequence",
     route="local_python",
 )
 for choice in choices:
-    print(choice.ref, choice.model, choice.outputs, choice.limitations)
+    print(choice.ref, choice.model, choice.distribution, choice.evidence)
 ```
 
-Listing reads reviewed descriptions offline. It can return an empty
-sequence. A model name can narrow a search, for example
-`model="example/fold"` from the [invented history](architecture_cases.md#changing-the-weights).
-Each `ref` includes the profile owner, ID and revision. The caller or
-Praxis chooses one. A stored reference lets another caller use the same
-profile without searching or depending on listing order.
+This returns the `boltz` and `boltz-community` profiles without probing
+either installation. Each `ref` includes the profile owner, ID and revision.
+Another caller can retrieve the same profile without depending on listing
+order and can require the same task and route.
 
 ```python
-profile = mmt.get_profile(chosen_ref)
-support = mmt.get_capabilities(profile)
+chosen_ref = "modelmt/boltz-2-community@1"
+profile = catalogue.get_profile(
+    chosen_ref, task="structure_prediction", route="local_python"
+)
+support = catalogue.get_capabilities(profile)
 print(profile.model, profile.task, profile.route)
 print(support.readable, support.executable, support.reasons)
 ```
 
-`get_profile` requires one exact reference. Give a diagnostic for an
-unknown or ambiguous choice, with the alternatives when available.
-`get_capabilities` checks only the requested route. Report description,
-readability, execution, permission and validation [separately](model_lifecycle.md#inspect-support-before-loading-anything).
-An unchecked condition stays unknown. A positive reader check says
-nothing about the availability of the producer. Neither call initializes
-a model, fetches assets or submits data.
+`get_profile` requires one exact reference. A `ProfileLookupError` gives
+the alternatives when available. `get_capabilities` checks only the
+requested route. Here `support.provider` reports the local observation
+and `support.executable` stays false. Permission and validation remain
+[separate questions](model_lifecycle.md#inspect-support-before-loading-anything).
+Neither call initializes a model, fetches assets or submits data.
+The remaining examples return to the proposed interface.
 
 ## Check a request and run it once
 

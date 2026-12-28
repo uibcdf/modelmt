@@ -4,6 +4,7 @@ import os
 import re
 from pathlib import Path
 
+from argdigest.core.caller import caller_matches
 from packaging.utils import InvalidName, canonicalize_name
 
 from ..exceptions import EvidenceError
@@ -32,13 +33,43 @@ def digest_flag(value):
     return value
 
 
-def digest_distribution(distribution):
+def digest_distribution(distribution, caller=None):
+    filtering = caller_matches(caller, ".list_profiles")
+    if distribution is None and filtering:
+        return None
+    rule = "profile_distribution" if filtering else "distribution"
     if not isinstance(distribution, str) or distribution != distribution.strip():
-        raise EvidenceError(rule="distribution")
+        raise EvidenceError(rule=rule)
     try:
         return canonicalize_name(distribution, validate=True)
     except InvalidName as error:
-        raise EvidenceError(rule="distribution") from error
+        raise EvidenceError(rule=rule) from error
+
+
+def digest_filter(value):
+    if value is not None and (
+        not isinstance(value, str) or not value or value.strip() != value
+    ):
+        raise EvidenceError(rule="profile_filter")
+    return value
+
+
+def digest_model(model, caller=None):
+    if caller_matches(caller, ".list_profiles"):
+        return digest_filter(model)
+    return molecular_input(model)
+
+
+def digest_ref(ref):
+    if not isinstance(ref, str) or not ref or ref != ref.strip():
+        raise EvidenceError(rule="profile_ref")
+    return ref
+
+
+def digest_profile(profile):
+    from ..experimental.profiles import ModelProfile
+
+    return profile if isinstance(profile, ModelProfile) else digest_ref(profile)
 
 
 def digest_id(value):
@@ -70,7 +101,15 @@ ARGUMENT_DIGESTERS = {
     "distribution": digest_distribution,
     "manifest": digest_manifest,
     "manifest_sha256": digest_manifest_sha256,
-    "model": molecular_input,
+    "model": digest_model,
+    "family": digest_filter,
+    "variant": digest_filter,
+    "task": digest_filter,
+    "route": digest_filter,
+    "representation": digest_filter,
+    "output": digest_filter,
+    "ref": digest_ref,
+    "profile": digest_profile,
     "reference": molecular_input,
     "model_id": digest_id,
     "reference_id": digest_id,

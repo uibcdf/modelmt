@@ -17,9 +17,16 @@ CATALOG = {
             "category": "dependency",
             "level": "ERROR",
         },
+        "ProfileLookupError": {
+            "code": "MMT-PROFILE-001",
+            "source": "modelmt",
+            "category": "validation",
+            "level": "ERROR",
+        },
     }
 }
 CODES = {
+    "MMT-PROFILE-001": {"user_message": "{reason}{choices}"},
     "MMT-EVIDENCE-001": {"user_message": "Invalid evidence or selection. {reason}"},
     "MMT-READER-001": {
         "user_message": "This operation requires the reviewed MolSysMT source with {operation}. See devguide/offline.md."
@@ -27,6 +34,15 @@ CODES = {
 }
 SIGNALS = {}
 REASONS = {
+    "profile_filter": "Use a nonempty text filter without surrounding whitespace.",
+    "profile_distribution": "Filter by Python distribution name without a version constraint.",
+    "profile_ref": "Supply an exact profile reference from list_profiles().",
+    "unknown_profile": "Unknown profile reference. Consult list_profiles().",
+    "unknown_revision": "That profile revision is absent from this catalogue.",
+    "ambiguous_profile": "Several profiles match. Choose an exact reference.",
+    "inexact_profile": "Use the complete profile reference and revision.",
+    "changed_profile": "The supplied profile differs from its catalogue revision.",
+    "profile_mismatch": "The selected profile does not meet the requested constraints.",
     "distribution": "Choose a Python distribution by name, either boltz or boltz-community.",
     "path": "Supply a local manifest path.",
     "digest": "Supply the independently retained SHA-256 of the manifest.",

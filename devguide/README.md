@@ -2,14 +2,14 @@
 
 **Status on 27 December 2026.** Model Multi-Toolkit is an active,
 incubating member of MolSysSuite. Try the [offline operations](offline.md)
-for the first two experimental profiles. For the wider proposal see the
+for the first two experimental operations. For the wider proposal see the
 [charter](charter.md), [scope review](scope_review.md) and
 [division of responsibilities](boundaries.md). The [repository overview](../README.md)
 links the local and central reviews.
 
 The [inventory](engine_inventory.md) explains the choice of Boltz-2
-and AlphaFold for the first review. The [proposed catalogue](model_catalogue.md)
-describes how a user would find a model for a task. The
+and AlphaFold for the first review. The [experimental catalogue](model_catalogue.md)
+lets callers find a model profile and inspect the evidence for its route. The
 [architecture](architecture.md) follows that choice through to a result
 that other components can inspect. Its [worked cases](architecture_cases.md)
 use invented data with [selected checks](evidence/test_lifecycle.py). The
@@ -32,7 +32,7 @@ and representation data. No live provider has been qualified.
 | Understand why this component could exist | [Scientific charter](charter.md) | [Long-term scientific vision](scientific_vision.md) |
 | Decide where a model integration belongs | [Evidence from neighbouring components](scope_review.md) | [Responsibilities and handoffs](boundaries.md) |
 | Understand the concepts and execution paths | [Architecture](architecture.md) | [Worked cases](architecture_cases.md) and [scientific identities](conceptual_data_model.md) |
-| Find a model by task, representation or route | [Proposed catalogue](model_catalogue.md) | [Priority models](engine_inventory.md) and [cases beyond structures](engine_inventory.md#cases-for-the-wider-proposal) |
+| Find a model by task, representation or route | [Experimental catalogue](model_catalogue.md) | [Priority models](engine_inventory.md) and [cases beyond structures](engine_inventory.md#cases-for-the-wider-proposal) |
 | Identify which code and weights produced a result | [Model life cycle](model_lifecycle.md) | [Engine checks](engine_integration.md) and [provenance](provenance.md) |
 | Understand a batch, retry or revised result | [Worked histories](architecture_cases.md#reopening-a-partial-result) | [Output references](records.md#referring-to-an-exact-result) and [reuse](model_lifecycle.md#what-can-be-reused) |
 | Define a modelling problem | [Comparative, conditional, joint and integrative tasks](modelling_tasks.md) | [Questions and operations](operations.md) |

@@ -32,7 +32,7 @@ Python types, serialization and package layout open.
 | `ModelResult` | One immutable task-specific result linked to its origin, subjects, outcomes, native artifacts and limitations. | A run may yield a partial result and a later revision. Each has its own ID. |
 
 The [technology inventory](engine_inventory.md) records leads and their
-sources. A [catalogue](model_catalogue.md) would expose reviewed
+sources. The [experimental catalogue](model_catalogue.md) exposes reviewed
 [profiles](model_taxonomy.md#independent-dimensions) with their task,
 representation, implementation or readable format, route and limits.
 Resolving a request binds the selected profile revision to specific

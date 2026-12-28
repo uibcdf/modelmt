@@ -112,6 +112,15 @@ def _check_files(dist, module, filenames, origin, metadata_path):
     return None
 
 
+def _safe_to_probe(module):
+    # Attribute access on a lazy module can execute its body.
+    loaded = sys.modules.get(module)
+    return loaded is None or (
+        type(loaded) is ModuleType
+        and isinstance(vars(loaded).get("__spec__"), ModuleSpec)
+    )
+
+
 @signal(tags=["modelmt", "provider"])
 @arg_digest()
 def inspect_provider(distribution, *, skip_digestion=False):
@@ -139,13 +148,9 @@ def inspect_provider(distribution, *, skip_digestion=False):
             requires_python=requires_python,
         )
 
-    loaded = sys.modules.get(module)
-    # Attribute access on a lazy module can execute its body.
-    if loaded is not None and (
-        type(loaded) is not ModuleType
-        or not isinstance(vars(loaded).get("__spec__"), ModuleSpec)
-    ):
+    if not _safe_to_probe(module):
         return report("unverified")
+    loaded = sys.modules.get(module)
 
     # DepDigest caches availability. Recheck the origin without clearing
     # the application's cache or treating stale discovery as identity.

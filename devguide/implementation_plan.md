@@ -20,12 +20,13 @@ Record the agreed division of work for joint predictions with
 [BindingMT #55](https://git.uibcdf.org/MolI/bindingmt/issues/55).
 Existing consumers must remain usable during review.
 
-Start with the [priorities and their sources](engine_inventory.md#where-the-priorities-come-from).
-Describe the Boltz-2 archive and the AlphaFold DB entry using the same
-[catalogue questions](model_catalogue.md#what-a-lookup-should-return).
-Keep the original export, a deposited entry, an existing reader and a
-proposed executor distinct. Explain any unknowns. Check that a user
-can find the relevant evidence without invoking a runtime.
+The [experimental catalogue](model_catalogue.md) covers the Boltz-2
+archive, an AlphaFold DB deposit, saved ADMET-AI results and two Boltz
+distributions. [ModelMT #6](https://git.uibcdf.org/MolI/modelmt/issues/6)
+tracks discovery, exact choice and the limited local checks. The
+[priorities and their sources](engine_inventory.md#where-the-priorities-come-from)
+still require separate review of original exports, input compatibility,
+asset identity and any proposed executor.
 
 Use the [scope exercise](scope_review.md#the-next-review-exercise) to
 compare a saved prediction for a supplied identity, a proposal of a new
