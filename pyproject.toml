@@ -51,7 +51,14 @@ testpaths = ["tests", "devguide/evidence"]
 
 [tool.ruff]
 target-version = "py311"
-extend-exclude = ["MOLSYSSUITE_GUIDE.md"]
+extend-exclude = [
+  "MOLSYSSUITE_GUIDE.md",
+  "ARGDIGEST_GUIDE.md",
+  "DEPDIGEST_GUIDE.md",
+  "PYTEST_RECEPTOR_GUIDE.md",
+  "PYUNITWIZARD_GUIDE.md",
+  "SMONITOR_GUIDE.md",
+]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
