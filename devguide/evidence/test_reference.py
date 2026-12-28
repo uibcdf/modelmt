@@ -2,25 +2,11 @@
 
 import json
 import os
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
 import pytest
-
-PINS = {
-    "AF-P52270-F1-model_v6.cif": "5f33a9bc769eed6f07d4e775431d714137fbc7f5a0d1bfcf1609c79683d66c41",
-    "AF-P52270-F1-predicted_aligned_error_v6.json": "ac8e81cf534efe8a4baa8377d4577779daabf01bcb50b3a77b3ab912876874e8",
-    "AF-P52270-F1-prediction-api.json": "f4a42682a479b14597601351fa5cec6402ee8287c7edb86f30f1100deb193917",
-    "1tcd.pdb": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
-}
-
-
-def _pin(path):
-    digest = sha256(path.read_bytes()).hexdigest()
-    if digest != PINS[path.name]:
-        raise ValueError(f"Input mismatch for {path.name}")
-    return {"path": path, "sha256": digest}
+from offline_support import pin
 
 
 def _neighbors(distances):
@@ -50,7 +36,7 @@ def test_reject_changed_bytes_before_parsing(tmp_path):
     artifact = tmp_path / "AF-P52270-F1-model_v6.cif"
     artifact.write_bytes(b"substituted")
     with pytest.raises(ValueError, match="Input mismatch"):
-        _pin(artifact)
+        pin(artifact)
 
 
 @pytest.fixture(scope="module")
@@ -64,10 +50,10 @@ def originals():
     import sabueso as sab
 
     root = Path(root)
-    cif = _pin(root / "AF-P52270-F1-model_v6.cif")
-    pae = _pin(root / "AF-P52270-F1-predicted_aligned_error_v6.json")
-    entry = _pin(root / "AF-P52270-F1-prediction-api.json")
-    crystal = _pin(Path(msm.systems["TcTIM"]["1tcd.pdb"]))
+    cif = pin(root / "AF-P52270-F1-model_v6.cif")
+    pae = pin(root / "AF-P52270-F1-predicted_aligned_error_v6.json")
+    entry = pin(root / "AF-P52270-F1-prediction-api.json")
+    crystal = pin(Path(msm.systems["TcTIM"]["1tcd.pdb"]))
     tile = sab.get_prediction_confidence(
         {
             "provider": "AlphaFold DB",

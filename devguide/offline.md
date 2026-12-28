@@ -95,6 +95,42 @@ interval on this route. PAE is a length quantity in Å with ordered axes
 `alignment_token` and `evaluated_token`. An unavailable field has
 `value=None`. A reported zero remains available.
 
+## Verify a deposit from a separate program
+
+The [standalone consumer](evidence/receive_deposit.py) answers a question
+about one original AlphaFold DB deposit. If a caller receives the comparisons
+in different site orders, can it still identify the positions where the
+choice of reference matters?
+
+Set `MODELMT_SAMPLE` and the [thread limits](evidence/README.md#reproduce-from-the-repository-root)
+in the [reviewed environment](evidence/model_cases.md#reproduction). From
+the repository root run
+
+```bash
+python -B -m devguide.evidence.receive_deposit
+```
+
+To use an installed ModelMT from another directory, copy
+[receive_deposit.py](evidence/receive_deposit.py) and
+[offline_support.py](evidence/offline_support.py) together and run
+`python -B receive_deposit.py` there. The example needs the original
+three files, Sabueso and MolSysMT with its 1TCD reference. It writes a
+JSON summary to standard output. It stops on changed inputs, conflicting
+evidence or a blocked import or socket attempt.
+
+The program selects `modelmt/alphafold-db@1`. Sabueso reads the deposited
+confidence, MolSysMT supplies molecular views and ModelMT assesses each
+copy. The summary preserves the original hashes, profile, entry revision,
+pipeline label, two global claims and both directions of a PAE example.
+The shared Cα positions run from 4 to 251. The caller submits them in
+ascending order for A and descending order for B, then matches scores
+by position. The [independent checks](evidence/README.md#standalone-consumer)
+recover the same 30 positions with differences above five points.
+
+This example reads the deposit again and recomputes the assessments.
+It provides no general assessment file format. The Boltz-2 archive reader
+above accepts a different input.
+
 ## Reproduce the controls
 
 Set `MODELMT_SAMPLE` and the [thread limits](evidence/README.md#reproduce-from-the-repository-root)
@@ -107,9 +143,11 @@ export MODELMT_MOLSYSMT=../molsysmt
 python -B -m devguide.evidence.replay_offline --with-modelmt
 ```
 
-This checks six reference observations and [three source integrations](evidence/test_profiles.py).
-Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all twelve.
-On Python 3.14.10 the combined run passed with zero blocked attempts.
+This checks six reference observations, [three source integrations](evidence/test_profiles.py)
+and [four consumer controls](evidence/test_consumer.py).
+Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all sixteen.
+See [ModelMT #9](https://git.uibcdf.org/MolI/modelmt/issues/9) for the
+validation record.
 
 * A reordered synthetic archive preserved two valid candidates, one
   missing and one invalid outcome. A second archive retained all four
@@ -120,6 +158,6 @@ On Python 3.14.10 the combined run passed with zero blocked attempts.
 * After a controlled displacement, agreement remained 100% on 5,144
   within-region pairs and fell to 24.208861% on 1,580 between-region pairs.
 
-The archive fixtures are invented. No provider ran. Original provider
-files, independent consumer review and an installation with independently
-resolved dependencies remain open.
+The Boltz-2 archive fixtures are invented. No predictor ran. An original
+Boltz-2 export, review by a separately maintained component and an
+installation with independently resolved dependencies remain open.

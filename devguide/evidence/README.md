@@ -46,9 +46,17 @@ numerical methods and tolerances are unchanged.
 
 **Experimental package, 27 December 2026.** To check the new reader and
 assessment against this study, use [the module command](../offline.md#reproduce-the-controls)
-with `--with-modelmt`. This adds [three checks](test_profiles.py).
-Both extensions together require twelve successful cases. The original
-six checks remain independent of the ModelMT implementation.
+with `--with-modelmt`. This initially added [three checks](test_profiles.py).
+The [standalone consumer](#standalone-consumer) adds four more to the
+same option. The original six checks remain independent of the ModelMT
+implementation.
+
+| Options | Required cases |
+| --- | ---: |
+| Default | 6 |
+| `--with-model-cases` | 9 |
+| `--with-modelmt` | 13 |
+| Both | 16 |
 
 **Separate architecture exercise, 27 December 2026.** Ordinary pytest also
 checks the [invented histories](lifecycle.json) from the [worked examples](../architecture_cases.md).
@@ -66,6 +74,51 @@ receipt remains valid. Under [ModelMT #2](https://git.uibcdf.org/MolI/modelmt/is
 the dedicated command additionally requires one successful setup, call and
 teardown per reviewed case. A reduced run can no longer certify the study.
 Keep the launcher's required cases in sync with changes to this study.
+
+## Standalone consumer
+
+**27 December 2026.** The [receiving test](test_consumer.py) runs a
+[separate program](../offline.md#verify-a-deposit-from-a-separate-program)
+in a fresh interpreter and temporary directory. Only the program and
+[input receipts and offline diagnostics](offline_support.py) travel
+together. The child installs its own import and socket checks. The
+original study's file digests, numerical method and thresholds are unchanged.
+
+The consumer uses the public catalogue, Sabueso, MolSysMT and
+`modelmt.experimental.assess`. Under a picometre session policy it
+requests lengths in Å. It checks all 63,001 PAE values against the
+pinned JSON, including both labelled axes, and preserves the two global
+assertions [below](#method-and-observations).
+
+For each reference the consumer verifies the returned site IDs and atom
+indices against the selected Cα atoms. It computes Euclidean distances
+directly from the coordinates using NumPy, independently of the distance
+operation in `assess`. It checks every eligible pair and its threshold
+count, both distances within 10⁻⁹ Å, each site's denominator and score,
+and both pair-weighted summaries. The two readers share MolSysMT's
+coordinate conversion. The check cannot detect a common conversion error.
+
+The artificial split at positions 127 and 128 is the same as in the
+[displacement control](#two-blind-spots-in-the-distance-comparison).
+Here both structures retain their original coordinates. Each pair gives
+four threshold tests. The percentages below weight each pair once.
+
+| 1TCD copy | Within pairs | Within hits | Within agreement | Between pairs | Between hits | Between agreement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 5,076 | 20,217 | 99.57% | 1,536 | 6,122 | 99.64% |
+| B | 5,016 | 19,442 | 96.90% | 1,532 | 6,062 | 98.92% |
+
+The [reference calculation](test_reference.py), run without ModelMT in
+ascending site order, reproduced these counts and the same 30 positions
+whose local scores differ by over five points. The consumer deliberately
+reverses the order for B. Negative controls reject a substituted file,
+a transposed matrix, a wrong length unit, missing or switched maps and a
+changed denominator even when the displayed score stays the same.
+
+[ModelMT #9](https://git.uibcdf.org/MolI/modelmt/issues/9) records the
+software revisions and validation scope. This consumer lives in ModelMT.
+Receiving by another component and an original Boltz-2 export remain
+open. The check supplies no evidence of predictive accuracy.
 
 ## Source and provenance
 

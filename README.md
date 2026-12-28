@@ -45,6 +45,7 @@ This is development source. There is no stable API, qualified predictor
 or public release. See the [starter license notice](LICENSE).
 
 - [How can I run the offline examples?](devguide/offline.md)
+- [Can a separate program verify the deposited model and both comparisons?](devguide/offline.md#verify-a-deposit-from-a-separate-program)
 - [Which Boltz distribution does my Python environment see?](devguide/providers.md)
 - [Which Boltz implementations support Python 3.14?](devguide/evidence/boltz_python.md)
 - [What would ModelMT do?](devguide/charter.md)

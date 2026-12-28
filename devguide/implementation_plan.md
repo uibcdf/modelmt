@@ -65,9 +65,12 @@ the supported profile before claiming a runnable package.
 **In progress.** The [source implementation](offline.md) supports
 single-candidate projection, readback and a mapped distance assessment.
 The [integration cases](evidence/test_profiles.py) exercise both through
-the reviewed MolSysMT checkout. An original provider export, independent
-consumer validation and a clean installation including the MolSysMT
-reader are still required.
+the reviewed MolSysMT checkout. The [standalone consumer](evidence/README.md#standalone-consumer)
+checks an original AlphaFold DB deposit through Sabueso and recomputes
+both mapped assessments in a fresh process under [ModelMT #9](https://git.uibcdf.org/MolI/modelmt/issues/9).
+An original Boltz-2 export for the archive route, a check owned by another
+component and a clean installation including the MolSysMT reader are
+still required.
 
 Consume an existing single-chain manifest through the public MolSysMT
 reader. Preserve the manifest and digest. Build candidate records through

@@ -68,6 +68,9 @@ attribution again before adding any provider invocation.
 The starter [CI workflow](../.github/workflows/ci.yml) targets the base
 installation. It has no provider qualification job. Follow the [required
 replay](offline.md#reproduce-the-controls) for the source integrations.
-An original export, a clean installation with the reader and independent
-receiving evidence remain open. The [Boltz comparison](evidence/boltz_python.md)
+The [standalone consumer](evidence/README.md#standalone-consumer) reads one
+original AlphaFold DB deposit via Sabueso and checks ModelMT's assessment.
+Sabueso stays a study dependency. An original Boltz-2 export, a clean
+installation with the reader and receiving evidence from another component
+remain open. The [Boltz comparison](evidence/boltz_python.md)
 covers dependency resolution, CPU imports, CLI help and upstream tests.

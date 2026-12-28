@@ -40,3 +40,6 @@ def test_reduced_selection_cannot_certify_the_original_file_study(tmp_path, opti
     assert ("test_modelmt_receives_empty_archive" in check.stderr) == (
         "--with-modelmt" in options
     )
+    assert ("test_receive_deposit_in_fresh_process" in check.stderr) == (
+        "--with-modelmt" in options
+    )

@@ -6,8 +6,9 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from offline_support import pin
 from test_model_cases import _source, _stage_archive
-from test_reference import _axis, _changed_copy, _coordinates, _pin
+from test_reference import _axis, _changed_copy, _coordinates
 
 
 def test_modelmt_receives_reordered_archive(tmp_path, monkeypatch):
@@ -96,7 +97,7 @@ def test_modelmt_two_references_and_relative_placement():
 
     model, crystal = (
         msm.convert(
-            str(_pin(file)["path"]), to_form="molsysmt.MolSys", get_missing_bonds=False
+            str(pin(file)["path"]), to_form="molsysmt.MolSys", get_missing_bonds=False
         )
         for file in (
             source / "AF-P52270-F1-model_v6.cif",

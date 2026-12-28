@@ -23,6 +23,10 @@ position, fragment offset, reference sequence position and group index
 separate. A matching accession does not prove full sequence coverage.
 Preserve global assertions from different files if they disagree.
 
+The [standalone consumer](offline.md#verify-a-deposit-from-a-separate-program)
+uses this exact deposit to check the catalogue selection, directed errors
+and two ModelMT assessments. Sabueso remains the reader for this profile.
+
 A generic coordinate reader may expose an overloaded B-factor field. Use
 declared quality categories and source conventions to identify confidence.
 The presence of values in the expected range cannot certify their meaning.

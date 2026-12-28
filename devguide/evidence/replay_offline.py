@@ -1,15 +1,16 @@
 """Replay the reference study and optional model cases with import and socket checks."""
 
 import argparse
-import importlib.abc
 import os
 import sys
 import tempfile
 from collections import Counter
 from pathlib import Path
 
-BLOCKED = {"alphafold", "alphafold3", "boltz", "jax", "torch"}
-SOCKET_EVENTS = {"socket.connect", "socket.getaddrinfo", "socket.sendto"}
+if __package__:
+    from .offline_support import ALL_ENGINES, BLOCKED, watch_offline
+else:
+    from offline_support import ALL_ENGINES, BLOCKED, watch_offline
 
 
 REQUIRED = (
@@ -31,6 +32,13 @@ PROFILES = (
     "test_modelmt_receives_reordered_archive",
     "test_modelmt_receives_empty_archive",
     "test_modelmt_two_references_and_relative_placement",
+)
+
+CONSUMER = (
+    "test_receive_deposit_in_fresh_process",
+    "test_refuse_replacement_before_reading",
+    "test_refuse_reversed_pae",
+    "test_refuse_incorrect_assessment_associations",
 )
 
 
@@ -68,7 +76,7 @@ def main():
     parser.add_argument(
         "--with-modelmt",
         action="store_true",
-        help="Also require the experimental ModelMT reader and assessment checks.",
+        help="Also require the ModelMT reader, assessments and standalone consumer.",
     )
     args = parser.parse_args()
     suites = {"test_reference.py": REQUIRED}
@@ -82,28 +90,13 @@ def main():
             if not os.environ.get(variable):
                 raise SystemExit(f"Set {variable} to the reviewed source checkout.")
         suites["test_model_cases.py"] = MODEL_CASES
-        blocked = blocked | {"admet_ai", "chemprop", "esm", "transformers"}
+        blocked = ALL_ENGINES
     if args.with_modelmt:
         if not os.environ.get("MODELMT_MOLSYSMT"):
             raise SystemExit("Set MODELMT_MOLSYSMT to the reviewed source checkout.")
         suites["test_profiles.py"] = PROFILES
-    if blocked.intersection(sys.modules):
-        raise SystemExit("Start a fresh interpreter without predictor runtimes.")
-    attempts = []
-
-    class CheckImports(importlib.abc.MetaPathFinder):
-        def find_spec(self, fullname, path=None, target=None):
-            if fullname.partition(".")[0] in blocked:
-                attempts.append(fullname)
-                raise ModuleNotFoundError(fullname, name=fullname)
-
-    def check_socket(event, args):
-        if event in SOCKET_EVENTS:
-            attempts.append(event)
-            raise RuntimeError("Network attempt during offline study")
-
-    sys.meta_path.insert(0, CheckImports())
-    sys.addaudithook(check_socket)
+        suites["test_consumer.py"] = CONSUMER
+    attempts = watch_offline(blocked)
     import pytest
 
     checks = RequiredChecks(suites)
