@@ -34,6 +34,15 @@ CODES = {
 }
 SIGNALS = {}
 REASONS = {
+    "asset_pin": "The registry bytes do not match the supplied SHA-256.",
+    "asset_manifest": "Supply an unambiguous modelmt.asset_registry@1 JSON document.",
+    "asset_manifest_file": "Supply a regular local registry file of at most 1 MiB.",
+    "asset_conflict": "Each asset revision and each filename within a revision must be unique.",
+    "asset_file": "Check the file role, basename, byte count and SHA-256.",
+    "asset_selection": "Supply a pinned registry, an exact asset reference and one local root together.",
+    "asset_ref": "Choose an exact owner/name@revision from this asset registry.",
+    "asset_profile": "The selected assets must belong to this exact local Python profile.",
+    "asset_roles": "The file roles must match the selected profile's asset roles.",
     "profile_filter": "Use a nonempty text filter without surrounding whitespace.",
     "profile_distribution": "Filter by Python distribution name without a version constraint.",
     "profile_ref": "Supply an exact profile reference from list_profiles().",

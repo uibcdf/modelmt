@@ -1,0 +1,26 @@
+{
+  "schema": "modelmt.asset_registry@1",
+  "entries": [
+    {
+      "asset_id": "example/inert",
+      "revision": 1,
+      "profile_ref": "modelmt/boltz-2-community@1",
+      "source": "ModelMT synthetic file verification exercise",
+      "permitted_use": "Test only. These files contain plain text and no weights.",
+      "files": [
+        {
+          "role": "model_weights",
+          "filename": "first.txt",
+          "size_bytes": 13,
+          "sha256": "e637bd19f82316b4c4619c1e956ad5d7725927ec375a001e29d7232c76dd254f"
+        },
+        {
+          "role": "model_weights",
+          "filename": "second.txt",
+          "size_bytes": 13,
+          "sha256": "fc251218193b1472a65a35e751fb179bf3ad2711a00dd00e0f694ec822cf281d"
+        }
+      ]
+    }
+  ]
+}

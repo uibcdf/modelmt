@@ -13,7 +13,8 @@ records the [first manifest review](development.md#package-adoption). See the [o
 | `assess` | ModelMT assessment using `molsysmt.get` and `molsysmt.structure.get_distances` for two single-frame native systems | [Reference control](evidence/test_reference.py) and [mapped comparison](offline.md#compare-explicitly-mapped-sites) with explicit quantities and support |
 | `inspect_provider` | DepDigest discovery of the `boltz` import and ModelMT checks of the selected Python distribution | [Identity controls](../tests/test_providers.py) and [static wheel comparison](evidence/boltz_python.md#distribution-inspection) |
 | `list_profiles` and `get_profile` | Built-in records only | [Offline browsing and exact selection](../tests/test_catalogue.py) |
-| `get_capabilities` | Checks only the requested route via `inspect_provider` or DepDigest discovery of `molsysmt`. Sabueso and ViableMT remain references to previous studies. | [Limits of the observation](model_catalogue.md#check-the-selected-route) and [isolation tests](../tests/test_catalogue.py) |
+| `open_asset_registry` and `verify_assets` | Standard library checks of caller-supplied files. No new engine, storage backend or result adapter. | [File roles, identity and relocation](assets.md) and [negative controls](../tests/test_assets.py) |
+| `get_capabilities` | Checks only the requested route via `inspect_provider` or DepDigest discovery of `molsysmt`. An explicit asset selection adds a local file check. Sabueso and ViableMT remain references to previous studies. | [Limits of the observation](model_catalogue.md#check-the-selected-route) and [isolation tests](../tests/test_catalogue.py) |
 
 The reader and assessment use the [reviewed source environment](evidence/model_cases.md#reproduction).
 DepDigest guards the optional MolSysMT import. [Installation hints](../modelmt/_depdigest.py)

@@ -9,7 +9,7 @@ can take either path and pass on an exact reference to its evidence.
 
 The Python below illustrates the **proposed** public interface except for
 the [runnable catalogue example](#find-and-select-a-model). See also
-[offline operations](offline.md) and [provider inspection](providers.md)
+[offline operations](offline.md), [asset verification](assets.md) and [provider inspection](providers.md)
 for the current `modelmt.experimental` namespace and its narrower
 signatures. The [four offline cases](evidence/model_cases.md) used existing
 tools and invented records. The [implementation plan](implementation_plan.md)
@@ -103,6 +103,7 @@ requested route. Here `support.provider` reports the local observation
 and `support.executable` stays false. Permission and validation remain
 [separate questions](model_lifecycle.md#inspect-support-before-loading-anything).
 Neither call initializes a model, fetches assets or submits data.
+To inspect a local copy of a file set, see the [runnable registry example](assets.md#try-the-example).
 The remaining examples return to the proposed interface.
 
 ## Check a request and run it once

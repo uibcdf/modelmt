@@ -11,6 +11,7 @@ from depdigest import is_installed
 from smonitor import signal
 
 from ..exceptions import EvidenceError, ProfileLookupError
+from .assets import AssetCheck, AssetRegistry, _verify_selected
 from .profiles import PROFILES, ModelProfile
 from .providers import ProviderInspection, _safe_to_probe, inspect_provider
 
@@ -32,6 +33,7 @@ class ProfileCapabilities:
     python_executable: str = field(default_factory=lambda: sys.executable)
     prefix: str = field(default_factory=lambda: sys.prefix)
     checked_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    asset_check: AssetCheck | None = None
 
 
 def _mismatches(profile, task, representation, route, output):
@@ -125,14 +127,37 @@ def get_profile(
     return selected
 
 
+def _check_selection(registry, asset_ref, root, profile=None):
+    if not isinstance(registry, AssetRegistry) or asset_ref is None or root is None:
+        raise EvidenceError(rule="asset_selection")
+    assets = registry.get_assets(asset_ref)
+    if profile is None:
+        profile = _resolve(assets.profile_ref)
+    return _verify_selected(profile, registry, assets, root)
+
+
+@signal(tags=["modelmt", "assets"])
+@arg_digest()
+def verify_assets(registry, asset_ref, *, root, skip_digestion=False) -> AssetCheck:
+    """Check one exact set of local files without importing or inspecting a provider.
+
+    Supply a pinned AssetRegistry, an owner/name@revision and an authorized
+    directory. Inspect each file's status before relying on this observation.
+    """
+    return _check_selection(registry, asset_ref, root)
+
+
 @signal(tags=["modelmt", "catalogue"])
 @arg_digest()
-def get_capabilities(profile, *, skip_digestion=False) -> ProfileCapabilities:
-    """Observe only the selected route, without reading data or loading an engine.
+def get_capabilities(
+    profile, *, registry=None, asset_ref=None, root=None, skip_digestion=False
+) -> ProfileCapabilities:
+    """Observe only the selected route, without loading an engine.
 
     Accept a catalogue profile or its exact reference. A discoverable reader
     still needs the required API and a verified input. ModelMT exposes no
-    live prediction adapter for any of these profiles.
+    live prediction adapter for any of these profiles. Supply registry,
+    asset_ref and root together to check selected local files on this call.
     """
     if isinstance(profile, ModelProfile):
         selected = _resolve(profile.ref)
@@ -142,6 +167,10 @@ def get_capabilities(profile, *, skip_digestion=False) -> ProfileCapabilities:
             )
     else:
         selected = _resolve(profile)
+
+    check = None
+    if any(value is not None for value in (registry, asset_ref, root)):
+        check = _check_selection(registry, asset_ref, root, selected)
 
     if selected.route == "local_python":
         provider = inspect_provider(selected.distribution)
@@ -153,8 +182,14 @@ def get_capabilities(profile, *, skip_digestion=False) -> ProfileCapabilities:
             and provider.version != selected.reviewed_version
         ):
             reasons.append("unreviewed_version")
+        if check is not None and not check.available:
+            reasons.append("assets_unverified")
         return ProfileCapabilities(
-            profile=selected, provider=provider, reasons=tuple(reasons)
+            profile=selected,
+            provider=provider,
+            reasons=tuple(reasons),
+            asset_check=check,
+            assets_available=None if check is None else check.available,
         )
 
     if selected.reader_dependency:

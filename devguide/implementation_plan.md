@@ -23,10 +23,12 @@ Existing consumers must remain usable during review.
 The [experimental catalogue](model_catalogue.md) covers the Boltz-2
 archive, an AlphaFold DB deposit, saved ADMET-AI results and two Boltz
 distributions. [ModelMT #6](https://git.uibcdf.org/MolI/modelmt/issues/6)
-tracks discovery, exact choice and the limited local checks. The
-[priorities and their sources](engine_inventory.md#where-the-priorities-come-from)
-still require separate review of original exports, input compatibility,
-asset identity and any proposed executor.
+tracks discovery, exact choice and the limited local checks.
+[ModelMT #7](https://git.uibcdf.org/MolI/modelmt/issues/7) adds an
+[asset registry](assets.md) and local byte verification with inert files.
+The [priorities and their sources](engine_inventory.md#where-the-priorities-come-from)
+still require separate review of original exports, compatible inputs,
+producer assets and any proposed executor.
 
 Use the [scope exercise](scope_review.md#the-next-review-exercise) to
 compare a saved prediction for a supplied identity, a proposal of a new

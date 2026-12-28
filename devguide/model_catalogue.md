@@ -67,8 +67,9 @@ failed constraint. Lookup never substitutes another revision.
 `get_capabilities` accepts a profile or its exact reference. The observation
 records the interpreter, prefix, UTC time and reasons. `None` means the
 check has no conclusion. All five return `executable=False` because
-ModelMT has no prediction adapter. Asset availability, permission and
-scientific evaluation remain unknown.
+ModelMT has no prediction adapter. Permission and scientific evaluation
+remain unknown. Asset availability stays unknown unless the caller
+explicitly requests a [local file check](assets.md#try-the-example).
 
 - For the archive, DepDigest checks whether Python can find MolSysMT.
   An absent reader gives `readable=False`. A discoverable reader leaves
@@ -84,6 +85,10 @@ scientific evaluation remain unknown.
   [distribution inspection](providers.md). Compare its observed version
   with `profile.reviewed_version`. A different version adds
   `unreviewed_version`. Identification alone cannot establish usability.
+  Supply `registry`, `asset_ref` and `root` together to check that exact
+  profile's files. `asset_check` retains the observation and
+  `assets_available` summarizes it. `assets_unverified` in the reasons
+  means that at least one member failed or could not be checked.
 
 See [ModelMT #6](https://git.uibcdf.org/MolI/modelmt/issues/6) and the
 [catalogue tests](../tests/test_catalogue.py). The remaining sections

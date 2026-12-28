@@ -59,9 +59,11 @@ and the [validation matrix](validation.md) for scientific claims.
 
 ## Resolve and verify the assets
 
-ModelMT would describe the assets a profile requires and verify the
-authorized resources supplied to it. The storage owner manages custody,
-distribution and retention. No global weight store is assumed.
+The [experimental asset registry](assets.md) verifies the files in one
+caller-selected set for a local Python profile. The storage owner manages
+custody, distribution and retention. There is no global weight store.
+The wider design below also covers compatibility, authorization and
+binding files to a future execution.
 
 1. **Identify each role.** Retain the source, revision, expected size,
    digest and permitted use of each checkpoint file, configuration,

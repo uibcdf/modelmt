@@ -72,6 +72,26 @@ def digest_profile(profile):
     return profile if isinstance(profile, ModelProfile) else digest_ref(profile)
 
 
+def digest_registry(registry):
+    from ..experimental.assets import AssetRegistry
+
+    if registry is not None and not isinstance(registry, AssetRegistry):
+        raise EvidenceError(rule="asset_selection")
+    return registry
+
+
+def digest_asset_ref(asset_ref):
+    if asset_ref is not None and (
+        not isinstance(asset_ref, str) or not asset_ref.strip()
+    ):
+        raise EvidenceError(rule="asset_ref")
+    return asset_ref
+
+
+def digest_root(root):
+    return None if root is None else digest_manifest(root)
+
+
 def digest_id(value):
     if not isinstance(value, str) or not value.strip():
         raise EvidenceError(rule="identity")
@@ -98,6 +118,9 @@ def molecular_input(value):
 
 
 ARGUMENT_DIGESTERS = {
+    "registry": digest_registry,
+    "asset_ref": digest_asset_ref,
+    "root": digest_root,
     "distribution": digest_distribution,
     "manifest": digest_manifest,
     "manifest_sha256": digest_manifest_sha256,
