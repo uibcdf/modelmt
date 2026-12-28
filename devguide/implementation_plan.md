@@ -2,11 +2,9 @@
 
 [Guide](README.md) · 28 December 2026 · [Source reviewed at `9199fb0`](https://git.uibcdf.org/MolI/modelmt/commit/9199fb0b9d75867a9d0ec2d560f8a1161bbe8eaf) · [Research roadmap](roadmap.md)
 
-**Start with a regression test for [saved sample references](#check-a-saved-sample-reference).**
-A consumer must reject a reference from another import even when the
-candidate ID and score match. The current synthetic archive and public
-experimental API suffice. This work needs no model weights, new module
-or GPU.
+The [saved sample regression](#check-a-saved-sample-reference) exercises
+the consumer boundary. The next independent example is an
+[audit of one request](#audit-one-request) using inert files.
 
 ## Order of work
 
@@ -16,7 +14,7 @@ team. Each row can advance as its inputs become available.
 
 | Priority | Deliverable | Current state | What it needs |
 | --- | --- | --- | --- |
-| First | [Saved sample regression](#check-a-saved-sample-reference) | Example available | Existing MolSysMT fixture and reader |
+| Completed | [Saved sample regression](#check-a-saved-sample-reference) | [Synthetic check](evidence/README.md#saved-sample-references) | Existing MolSysMT fixture and reader |
 | In parallel | [Audit of a model request](#audit-one-request) | Individual checks available | Two Boltz profiles and the inert asset registry |
 | In parallel | [Original Boltz-2 sample audit](#check-an-original-boltz-export) | Awaiting files | Authorized export and independent sample records |
 | In parallel | [Installed offline operations](#verify-an-installed-reader) | Source integration tested | Clean installation with a compatible MolSysMT reader |
@@ -87,10 +85,11 @@ A consumer retains its domain decisions.
 
 ### Check a saved sample reference
 
-Extend the [archive controls](evidence/test_profiles.py) with a receiver
-based on the [public API example](public_api_design.md#technology-modules-and-diagnostics).
-Use the [four-slot fixture](evidence/model_cases.md#reading-the-structural-records).
-Run the two baseline checks from the repository root with the
+[ModelMT #10](https://git.uibcdf.org/MolI/modelmt/issues/10) added a
+[receiver](public_api_design.md#technology-modules-and-diagnostics) to
+the [archive controls](evidence/test_profiles.py). Reproduce the three
+checks on the [four-slot fixture](evidence/model_cases.md#reading-the-structural-records)
+from the repository root with the
 [reviewed MolSysMT checkout](evidence/model_cases.md#reproduction).
 
 ```bash
@@ -98,12 +97,13 @@ export MODELMT_MOLSYSMT=../molsysmt
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=""
 python -B -m pytest --receptor=llm \
   devguide/evidence/test_profiles.py::test_modelmt_receives_reordered_archive \
+  devguide/evidence/test_profiles.py::test_saved_reference_rejects_another_import \
   devguide/evidence/test_profiles.py::test_modelmt_receives_empty_archive
 ```
 
-Both tests should pass. They already check ordering, relocation and empty
-archives. Add the sender's reference, compare two imports and count reader
-calls. Use these expected outcomes across the existing and new checks.
+The [saved reference check](evidence/README.md#saved-sample-references)
+compares two manifest digests and counts reader calls. Retain these
+outcomes across the three checks.
 
 | Change | Expected outcome |
 | --- | --- |

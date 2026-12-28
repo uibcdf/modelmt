@@ -3,10 +3,12 @@
 import json
 from hashlib import sha256
 from pathlib import Path
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
 from offline_support import pin
+from receive_sample import inspect_archived_sample
 from test_model_cases import _source, _stage_archive
 from test_reference import _axis, _changed_copy, _coordinates
 
@@ -73,6 +75,64 @@ def test_modelmt_receives_reordered_archive(tmp_path, monkeypatch):
     (moved.parent / "confidence_example_model_1.json").write_bytes(b"{}")
     with pytest.raises(FormatError, match="changed_or_missing_confidence"):
         mmt.open_prediction(moved, manifest_sha256=pin)
+
+
+def test_saved_reference_rejects_another_import(tmp_path, monkeypatch):
+    manifest, digest = _stage_archive(tmp_path, monkeypatch)
+    import molsysmt as msm
+    import pyunitwizard as puw
+
+    import modelmt.experimental as mmt
+
+    reader = Mock(wraps=msm.build.load_structure_prediction)
+    monkeypatch.setattr(msm.build, "load_structure_prediction", reader)
+    original = mmt.open_prediction(manifest, manifest_sha256=digest)
+    refs = [(original.result_id, original.outcomes[i].candidate_id) for i in (2, 1, 2)]
+    assert len(set(refs)) == 2
+    assert reader.call_count == 1
+
+    moved = manifest.parent.rename(tmp_path / "relocated") / manifest.name
+    received = mmt.open_prediction(moved, manifest_sha256=digest)
+    samples = [inspect_archived_sample(received, ref) for ref in refs]
+    assert [s["reference"] for s in samples] == refs
+    assert [s["rank"] for s in samples] == [2, 1, 2]
+    assert [s["output_index"] for s in samples] == [1, 0, 1]
+    assert [s["ptm"].value for s in samples] == [0.65, 0, 0.65]
+    assert samples[1]["pae"].status == "unavailable"
+    assert samples[1]["pae"].value is None
+    pae = samples[0]["pae"]
+    assert pae.axes == ("alignment_token", "evaluated_token")
+    np.testing.assert_array_equal(
+        puw.get_value(pae.value, to_unit="angstrom"), [[0, 3], [7, 0]]
+    )
+    a, b = (s["artifacts"] for s in samples[:2])
+    assert a["mmcif"]["sha256"] == b["mmcif"]["sha256"]
+    assert a["confidence"]["sha256"] != b["confidence"]["sha256"]
+    for artifacts, slot in ((a, 2), (b, 1)):
+        payload = moved.parent / f"confidence_example_model_{slot}.json"
+        assert (
+            artifacts["confidence"]["sha256"]
+            == sha256(payload.read_bytes()).hexdigest()
+        )
+    assert reader.call_count == 2
+
+    # A second valid manifest retains the same local keys and scientific values.
+    data = json.loads(moved.read_bytes())
+    data["candidates"].reverse()
+    moved.write_text(json.dumps(data))
+    changed_digest = sha256(moved.read_bytes()).hexdigest()
+    other = mmt.open_prediction(moved, manifest_sha256=changed_digest)
+    assert other.result_id != received.result_id
+    key = refs[0][1]
+    current = inspect_archived_sample(other, (other.result_id, key))
+    assert current["ptm"].value == samples[0]["ptm"].value
+    assert current["artifacts"] == a
+    monkeypatch.setattr(
+        mmt.Prediction, "get_confidence", Mock(side_effect=AssertionError("stale read"))
+    )
+    with pytest.raises(ValueError, match="Unexpected result"):
+        inspect_archived_sample(other, refs[0])
+    assert reader.call_count == 3
 
 
 def test_modelmt_receives_empty_archive(tmp_path, monkeypatch):

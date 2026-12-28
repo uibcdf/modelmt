@@ -51,12 +51,15 @@ The [standalone consumer](#standalone-consumer) adds four more to the
 same option. The original six checks remain independent of the ModelMT
 implementation.
 
+The [saved reference check](#saved-sample-references) joined the
+`--with-modelmt` selection on 28 December 2026.
+
 | Options | Required cases |
 | --- | ---: |
 | Default | 6 |
 | `--with-model-cases` | 9 |
-| `--with-modelmt` | 13 |
-| Both | 16 |
+| `--with-modelmt` | 14 |
+| Both | 17 |
 
 **Separate architecture exercise, 27 December 2026.** Ordinary pytest also
 checks the [invented histories](lifecycle.json) from the [worked examples](../architecture_cases.md).
@@ -74,6 +77,23 @@ receipt remains valid. Under [ModelMT #2](https://git.uibcdf.org/MolI/modelmt/is
 the dedicated command additionally requires one successful setup, call and
 teardown per reviewed case. A reduced run can no longer certify the study.
 Keep the launcher's required cases in sync with changes to this study.
+
+## Saved sample references
+
+On 28 December 2026 [ModelMT #10](https://git.uibcdf.org/MolI/modelmt/issues/10)
+added `test_saved_reference_rejects_another_import` to the
+[archive controls](test_profiles.py). It uses the existing [invented
+files and pinned staging command](model_cases.md#reading-the-structural-records).
+The [example receiver](receive_sample.py) consumes the sender's result
+ID and candidate ID. The original study inputs and methods are unchanged.
+
+The same references selected slots `2, 1, 2` after relocation. The two
+samples shared coordinate bytes and had distinct confidence file digests.
+Both digests matched the expected source files. Reversing only the
+manifest rows and pinning the new bytes retained the sample ID, files
+and pTM. The receiver rejected the old result ID before requesting
+confidence. The three imports called the reader once each. The local
+pins test identity under change and establish no producer provenance.
 
 ## Standalone consumer
 

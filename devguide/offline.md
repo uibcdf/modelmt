@@ -143,11 +143,12 @@ export MODELMT_MOLSYSMT=../molsysmt
 python -B -m devguide.evidence.replay_offline --with-modelmt
 ```
 
-This checks six reference observations, [three source integrations](evidence/test_profiles.py)
+This checks six reference observations, [four source integrations](evidence/test_profiles.py)
 and [four consumer controls](evidence/test_consumer.py).
-Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all sixteen.
+Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all seventeen.
 See [ModelMT #9](https://git.uibcdf.org/MolI/modelmt/issues/9) for the
-validation record.
+deposit checks and [ModelMT #10](https://git.uibcdf.org/MolI/modelmt/issues/10)
+for the [saved reference check](evidence/README.md#saved-sample-references).
 
 * A reordered synthetic archive preserved two valid candidates, one
   missing and one invalid outcome. A second archive retained all four

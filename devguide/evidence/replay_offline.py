@@ -30,6 +30,7 @@ MODEL_CASES = (
 
 PROFILES = (
     "test_modelmt_receives_reordered_archive",
+    "test_saved_reference_rejects_another_import",
     "test_modelmt_receives_empty_archive",
     "test_modelmt_two_references_and_relative_placement",
 )

@@ -305,33 +305,26 @@ to this sample, and what evidence establishes the link?
 
 For the existing `molsysmt.structure_prediction@1` route, [open the
 pinned archive](offline.md#inspect-a-saved-single-chain-archive) once.
-This example is caller code. It uses the resulting `Prediction` and the
-sender's `(result_id, candidate_id)` reference. MolSysMT supplies the
-artifact roles and digests in its report.
+The [example receiver](evidence/receive_sample.py) uses the resulting
+`Prediction` and the sender's `(result_id, candidate_id)` reference.
+MolSysMT supplies the artifact roles and digests in its report. From
+the source checkout, pass the reference retained by the sender.
 
 ```python
-def inspect_archived_sample(prediction, reference):
-    result_id, key = reference
-    if prediction.result_id != result_id:
-        raise ValueError("Unexpected result")
-    candidate = prediction.candidates[key]
-    rows = prediction.report["candidates"]
-    (row,) = (item for item in rows if item["candidate_id"] == key)
-    return {
-        "reference": reference,
-        "rank": candidate.source_rank,
-        "artifacts": row["artifacts"],
-        "ptm": prediction.get_confidence(candidate_id=key, metric="ptm"),
-        "pae": prediction.get_confidence(candidate_id=key, metric="pae"),
-    }
+from devguide.evidence.receive_sample import inspect_archived_sample
+
+sample = inspect_archived_sample(prediction, reference)
+print(sample["rank"], sample["artifacts"]["confidence"]["sha256"])
+print(sample["ptm"].value, sample["pae"].status)
 ```
 
-In the [synthetic archive](evidence/model_cases.md#reading-the-structural-records),
+In the [synthetic archive test](evidence/README.md#saved-sample-references),
 two valid candidates share a coordinate digest and have different
 confidence files. Selecting by digest alone would lose that distinction.
 Reordering the manifest and pinning the changed bytes produces a different
 import even if the candidate ID and value survive. Check the result ID
-before using the local key. Neither lookup requires a second file read.
+before using the local key. The receiver performs this check before
+requesting any confidence field. Lookups use the already loaded result.
 
 ### When would Boltz need its own operation?
 
