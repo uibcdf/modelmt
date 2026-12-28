@@ -41,9 +41,19 @@ def _layout(root, name="boltz-community", version="2.16.2", requires=">=3.11"):
     return info
 
 
+@pytest.fixture(scope="module", autouse=True)
+def preserve_import_path():
+    """No provider fixture may hide dependencies from the next test module."""
+    original = sys.path.copy()
+    yield
+    assert sys.path == original
+
+
 @pytest.fixture
 def site(tmp_path, monkeypatch):
     # Isolate both Python and importlib.metadata from the developer's packages.
+    # Mutate only this list. syspath_prepend would restore its contents into
+    # the original sys.path after monkeypatch undoes the attribute replacement.
     monkeypatch.setattr(sys, "path", [str(tmp_path)])
     monkeypatch.delitem(sys.modules, "boltz", raising=False)
     depdigest.is_installed.cache_clear()
@@ -98,9 +108,9 @@ def test_shared_import_or_duplicate_install_is_ambiguous(site, other):
     )
 
 
-def test_repeated_path_to_one_installation(site, monkeypatch):
+def test_repeated_path_to_one_installation(site):
     _layout(site)
-    monkeypatch.syspath_prepend(str(site))
+    sys.path.insert(0, str(site))
     assert mmt.inspect_provider("boltz-community").status == "identified"
 
 
@@ -125,12 +135,12 @@ def test_missing_python_declaration_stays_unknown(site):
     assert report.status == "identified" and report.requires_python is None
 
 
-def test_unowned_and_shadowing_modules(site, monkeypatch):
+def test_unowned_and_shadowing_modules(site):
     shadow = site / "shadow"
     shadow.mkdir()
     source = shadow / "boltz.py"
     source.write_text("raise AssertionError('Shadow imported')\n")
-    monkeypatch.syspath_prepend(str(shadow))
+    sys.path.insert(0, str(shadow))
     assert mmt.inspect_provider("boltz-community").status == "unverified"
     _layout(site)
     report = mmt.inspect_provider("boltz-community")
@@ -152,7 +162,7 @@ def test_preloaded_module_needs_consistent_origin(site, monkeypatch):
     shadow = site / "shadow"
     shadow.mkdir()
     (shadow / "boltz.py").write_text("raise AssertionError('Imported')\n")
-    monkeypatch.syspath_prepend(str(shadow))
+    sys.path.insert(0, str(shadow))
     assert mmt.inspect_provider("boltz-community").status == "shadowed"
 
 
