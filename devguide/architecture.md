@@ -35,8 +35,10 @@ The [technology inventory](engine_inventory.md) records leads and their
 sources. The [experimental catalogue](model_catalogue.md) exposes reviewed
 [profiles](model_taxonomy.md#independent-dimensions) with their task,
 representation, implementation or readable format, route and limits.
-Resolving a request binds the selected profile revision to specific
-inputs and resources. The [model life cycle](model_lifecycle.md) explains
+The [experimental request check](requests.md) records declared input
+references, a selected profile and evidence about local resources.
+Actual molecular inputs and execution remain unverified.
+The [model life cycle](model_lifecycle.md) explains
 how a version, a checkpoint and a loaded instance relate.
 
 ## Two ways to obtain a result

@@ -14,7 +14,7 @@ structure to assess can start directly with that evidence. The
 | Which profiles fit my task and representation? | `list_profiles`, `get_profile` | List matching [descriptions](model_catalogue.md#what-to-keep-for-a-profile) or retrieve one exact revision. Leave local availability unknown until checked. |
 | Can this installation read the files or perform inference? | `get_capabilities` | Separate reader, runtime, asset, permission and validation evidence for the selected profile. Identify the environment and time of each check. |
 | Does this copy match the declared asset revision? | `open_asset_registry`, `verify_assets` | [Compare files by role, size and digest](assets.md). Keep byte verification separate from permission and model execution. |
-| Can my molecular input be represented faithfully? | `check_request` | Resolved identity, unsupported fields, effective defaults, required evidence and resource unknowns. No submission or download. |
+| Does the selected profile match my request? | `check_request` | [Declared references and constraints](requests.md), the resolution so far and reasons. Molecular fidelity and runtime estimates still need separate checks. |
 | What does the selected model produce? | `run` | One result of the declared task, with a fixed resolution per run. Recheck actual inputs, assets and limits. Release resources owned by the call. |
 | Which structures does a specified method propose? | `predict_structure` | Require a structural task and return its prediction through the same execution path. |
 | Can I share one instance across calls? | `load_model` as a context manager | Only for profiles with verified isolation, matching bindings and reliable cleanup. |

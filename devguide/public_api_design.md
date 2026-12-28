@@ -9,7 +9,8 @@ can take either path and pass on an exact reference to its evidence.
 
 The Python below illustrates the **proposed** public interface except for
 the [runnable catalogue example](#find-and-select-a-model). See also
-[offline operations](offline.md), [asset verification](assets.md) and [provider inspection](providers.md)
+[offline operations](offline.md), [asset verification](assets.md),
+[request checks](requests.md) and [provider inspection](providers.md)
 for the current `modelmt.experimental` namespace and its narrower
 signatures. The [four offline cases](evidence/model_cases.md) used existing
 tools and invented records. The [implementation plan](implementation_plan.md)
@@ -107,6 +108,12 @@ To inspect a local copy of a file set, see the [runnable registry example](asset
 The remaining examples return to the proposed interface.
 
 ## Check a request and run it once
+
+For a working example, [check a request with repeated input references](requests.md).
+The current `modelmt.experimental.check_request` accepts a `ModelRequest`,
+stores declared evidence on that request and returns `ready=False` with
+reasons. The following proposed extension would accept molecular inputs
+and execute a checked request. Neither feature is available today.
 
 ```python
 def predict(sequence, profile, *, evidence, assets, limits):

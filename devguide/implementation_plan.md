@@ -26,6 +26,9 @@ distributions. [ModelMT #6](https://git.uibcdf.org/MolI/modelmt/issues/6)
 tracks discovery, exact choice and the limited local checks.
 [ModelMT #7](https://git.uibcdf.org/MolI/modelmt/issues/7) adds an
 [asset registry](assets.md) and local byte verification with inert files.
+[ModelMT #8](https://git.uibcdf.org/MolI/modelmt/issues/8) adds an
+[offline request check](requests.md) for declared references and count
+limits. It separates selection identity from local observations.
 The [priorities and their sources](engine_inventory.md#where-the-priorities-come-from)
 still require separate review of original exports, compatible inputs,
 producer assets and any proposed executor.
@@ -129,8 +132,8 @@ with at least one affected result and one unaffected sibling.
 Review [Boltz](boltz.md) first. Start from the [local environment check](development.md#what-can-we-develop-on-ixtlilton).
 The [community CPU checks](evidence/boltz_python.md#isolated-cpu-checks)
 cover installation and imports. [Provider inspection](providers.md) checks
-the selected implementation without an engine import. Execution remains
-unverified.
+the selected implementation without an engine import. The current
+[request checks](requests.md) leave every profile unavailable for execution.
 Establish the environment, assets, rights, offline behavior, site
 allocation and time limits. Use a recording substitute to compare the
 effective requests through common and specialist APIs before a live run.

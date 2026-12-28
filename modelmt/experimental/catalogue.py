@@ -147,6 +147,18 @@ def verify_assets(registry, asset_ref, *, root, skip_digestion=False) -> AssetCh
     return _check_selection(registry, asset_ref, root)
 
 
+def _selected_profile(profile):
+    """Require the current catalogue's exact record before any local probe."""
+    if isinstance(profile, ModelProfile):
+        selected = _resolve(profile.ref)
+        if selected != profile:
+            raise ProfileLookupError(
+                rule="changed_profile", alternatives=(selected.ref,)
+            )
+        return selected
+    return _resolve(profile)
+
+
 @signal(tags=["modelmt", "catalogue"])
 @arg_digest()
 def get_capabilities(
@@ -159,15 +171,7 @@ def get_capabilities(
     live prediction adapter for any of these profiles. Supply registry,
     asset_ref and root together to check selected local files on this call.
     """
-    if isinstance(profile, ModelProfile):
-        selected = _resolve(profile.ref)
-        if selected != profile:
-            raise ProfileLookupError(
-                rule="changed_profile", alternatives=(selected.ref,)
-            )
-    else:
-        selected = _resolve(profile)
-
+    selected = _selected_profile(profile)
     check = None
     if any(value is not None for value in (registry, asset_ref, root)):
         check = _check_selection(registry, asset_ref, root, selected)

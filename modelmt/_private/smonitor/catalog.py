@@ -34,6 +34,12 @@ CODES = {
 }
 SIGNALS = {}
 REASONS = {
+    "request": "Supply a ModelRequest with a task, representation and ordered input and output references.",
+    "request_outputs": "Specify each output name at most once.",
+    "request_options": "Use named options with finite scalar values.",
+    "request_evidence": "Supply evidence as named SHA-256 digests.",
+    "request_assets": "Supply an AssetSelection from a pinned asset registry.",
+    "request_limits": "Use a mapping of named limits to nonnegative integer counts.",
     "asset_pin": "The registry bytes do not match the supplied SHA-256.",
     "asset_manifest": "Supply an unambiguous modelmt.asset_registry@1 JSON document.",
     "asset_manifest_file": "Supply a regular local registry file of at most 1 MiB.",

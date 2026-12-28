@@ -286,11 +286,15 @@ def _check_files(assets, root):
     return tuple(AssetFileCheck(item, status) for item in assets.files)
 
 
-def _verify_selected(profile, registry, assets, root):
+def _check_association(profile, assets):
     if profile.route != "local_python" or profile.ref != assets.profile_ref:
         raise EvidenceError(rule="asset_profile")
     if {item.role for item in assets.files} != set(profile.asset_roles):
         raise EvidenceError(rule="asset_roles")
+
+
+def _verify_selected(profile, registry, assets, root):
+    _check_association(profile, assets)
     location = Path(root).absolute()
     return AssetCheck(
         registry.manifest_sha256, assets, location, _check_files(assets, location)

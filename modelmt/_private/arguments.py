@@ -2,7 +2,9 @@
 
 import os
 import re
+from collections.abc import Mapping
 from pathlib import Path
+from types import MappingProxyType
 
 from argdigest.core.caller import caller_matches
 from packaging.utils import InvalidName, canonicalize_name
@@ -92,6 +94,41 @@ def digest_root(root):
     return None if root is None else digest_manifest(root)
 
 
+def digest_request(request):
+    from ..experimental.requests import ModelRequest
+
+    if not isinstance(request, ModelRequest):
+        raise EvidenceError(rule="request")
+    return request
+
+
+def digest_assets(assets):
+    from ..experimental.requests import AssetSelection
+
+    if assets is not None and not isinstance(assets, AssetSelection):
+        raise EvidenceError(rule="request_assets")
+    return assets
+
+
+def digest_limits(limits):
+    if limits is None:
+        return MappingProxyType({})
+    if not isinstance(limits, Mapping):
+        raise EvidenceError(rule="request_limits")
+    values = dict(limits)
+    for key, value in values.items():
+        if (
+            type(key) is not str
+            or not key
+            or not key.isprintable()
+            or key != key.strip()
+            or type(value) is not int
+            or value < 0
+        ):
+            raise EvidenceError(rule="request_limits")
+    return MappingProxyType(values)
+
+
 def digest_id(value):
     if not isinstance(value, str) or not value.strip():
         raise EvidenceError(rule="identity")
@@ -118,6 +155,9 @@ def molecular_input(value):
 
 
 ARGUMENT_DIGESTERS = {
+    "request": digest_request,
+    "assets": digest_assets,
+    "limits": digest_limits,
     "registry": digest_registry,
     "asset_ref": digest_asset_ref,
     "root": digest_root,

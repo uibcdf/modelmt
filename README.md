@@ -30,7 +30,10 @@ lets callers find five profiles by task, representation, route or output.
 It records evidence for saved results separately from observations of
 the two Boltz Python distributions. A caller can also
 [verify a versioned set of local files](devguide/assets.md) against a
-trusted manifest without loading a model. The [scope review](devguide/scope_review.md)
+trusted manifest without loading a model. [Request checks](devguide/requests.md)
+combine these observations with the caller's task, ordered input references,
+outputs and count limits. They report why the request cannot run.
+The [scope review](devguide/scope_review.md)
 explores how other model outputs could share this infrastructure.
 
 **Project definition and offline evidence.** This repository contains the
@@ -49,6 +52,7 @@ or public release. See the [starter license notice](LICENSE).
 - [How can eight saved results share four identifiers?](devguide/evidence/model_cases.md#reading-outputs-without-coordinates)
 - [How can I find a model profile for my task?](devguide/model_catalogue.md)
 - [How can I check a local copy of model assets?](devguide/assets.md)
+- [What would prevent a particular request from running?](devguide/requests.md)
 - [How would I use ModelMT from Python or another component?](devguide/public_api_design.md)
 - [How would ModelMT identify, run and inspect a model?](devguide/architecture.md)
 - [What happens when the weights change?](devguide/architecture_cases.md#changing-the-weights)

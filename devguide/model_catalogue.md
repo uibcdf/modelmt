@@ -90,6 +90,8 @@ explicitly requests a [local file check](assets.md#try-the-example).
   `assets_available` summarizes it. `assets_unverified` in the reasons
   means that at least one member failed or could not be checked.
 
+Use [`check_request`](requests.md) to check the same selection against
+the requested task, input representation, outputs and count limits.
 See [ModelMT #6](https://git.uibcdf.org/MolI/modelmt/issues/6) and the
 [catalogue tests](../tests/test_catalogue.py). The remaining sections
 describe the wider design, including checks beyond this experimental API.

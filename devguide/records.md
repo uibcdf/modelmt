@@ -7,6 +7,10 @@ how to address it, and why a result might be unusable. The following names
 are proposed. Existing provider files and the MolSysMT archive retain
 their original field names.
 
+The current [experimental request and resolution](requests.md#which-identity-changes)
+cover declarations and selected local prerequisites. The table below
+also includes information that would require an actual execution or import.
+
 ## Common information
 
 The [conceptual model](conceptual_data_model.md) defines these identities.

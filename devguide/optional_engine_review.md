@@ -15,6 +15,7 @@ records the [first manifest review](development.md#package-adoption). See the [o
 | `list_profiles` and `get_profile` | Built-in records only | [Offline browsing and exact selection](../tests/test_catalogue.py) |
 | `open_asset_registry` and `verify_assets` | Standard library checks of caller-supplied files. No new engine, storage backend or result adapter. | [File roles, identity and relocation](assets.md) and [negative controls](../tests/test_assets.py) |
 | `get_capabilities` | Checks only the requested route via `inspect_provider` or DepDigest discovery of `molsysmt`. An explicit asset selection adds a local file check. Sabueso and ViableMT remain references to previous studies. | [Limits of the observation](model_catalogue.md#check-the-selected-route) and [isolation tests](../tests/test_catalogue.py) |
+| `check_request` | Checks declared metadata first. A compatible local request delegates to `get_capabilities`. No new provider, service, input reader or execution route. | [Scope and identities](requests.md) and [negative controls](../tests/test_requests.py) |
 
 The reader and assessment use the [reviewed source environment](evidence/model_cases.md#reproduction).
 DepDigest guards the optional MolSysMT import. [Installation hints](../modelmt/_depdigest.py)
