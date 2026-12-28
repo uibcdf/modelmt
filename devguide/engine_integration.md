@@ -3,7 +3,16 @@
 [Guide](README.md) · Proposed application of the
 [optional engine contract](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/e0685579f48ba90cfea17d23f1df297fd62957cc/devguide/optional_engine_integration.md)
 
+See the [source integration review](optional_engine_review.md) for the
+current offline operations and their tested dependencies.
+
 ## Capability is a set of facts
+
+The [catalogue](model_catalogue.md) describes a profile and its evidence.
+The [model life cycle](model_lifecycle.md) separates that description,
+the selected implementation and assets, a loaded runtime and the evidence
+of use. A profile reports the support an implementation can demonstrate.
+Praxis owns protocol selection and method applicability for a study.
 
 Distinguish the scientific method, model family and revision, implementation
 and distribution, weights or service release, access route, molecular task,

@@ -1,24 +1,29 @@
 # Candidate operations
 
-[Guide](README.md) · Design inventory, no callable ModelMT functions yet
+[Guide](README.md) · Design inventory · [Current experimental calls](offline.md)
 
 The user should be able to ask a question without choosing an archive
-layout or installing an unrelated engine. The following catalogue groups
-operations by independently useful outcomes. It is deliberately broader
-than the first delivery.
+layout or installing an unrelated engine. The [model catalogue](model_catalogue.md)
+would help a user choose a profile. A user with a saved result or a
+structure to assess can start directly with that evidence. The
+[Python proposal](public_api_design.md) shows both routes.
 
 | Question | Proposed operation | Return and decisive guard |
 | --- | --- | --- |
-| Can this installation read the files or perform inference? | `get_capabilities` | Per-profile support and reasons. Distinguish known technology, available reader, runtime, assets and tested task. |
+| Which profiles fit my task and representation? | `list_profiles`, `get_profile` | List matching [descriptions](model_catalogue.md#what-to-keep-for-a-profile) or retrieve one exact revision. Leave local availability unknown until checked. |
+| Can this installation read the files or perform inference? | `get_capabilities` | Separate reader, runtime, asset, permission and validation evidence for the selected profile. Identify the environment and time of each check. |
 | Can my molecular input be represented faithfully? | `check_request` | Resolved identity, unsupported fields, effective defaults, required evidence and resource unknowns. No submission or download. |
-| Which structures does a specified method propose? | `predict_structure` | One prediction record containing all outcomes. Fail before dispatch on an unsupported task. |
-| What did a previous run produce? | `open_prediction` | Verified result and source declarations, including failures. No inference. |
-| Can these original files be retained together? | `archive_prediction` | Relocatable verified record, original byte identities and losses. Never alter the source. |
+| What does the selected model produce? | `run` | One result of the declared task, with a fixed resolution per run. Recheck actual inputs, assets and limits. Release resources owned by the call. |
+| Which structures does a specified method propose? | `predict_structure` | Require a structural task and return its prediction through the same execution path. |
+| Can I share one instance across calls? | `load_model` as a context manager | Only for profiles with verified isolation, matching bindings and reliable cleanup. |
+| What does this structural archive contain? | `open_prediction` | Structural result and source declarations, including failures. No inference. |
+| Can I retain and reopen this exact result? | `save_result`, `open_result` | Preserve result ID, original artifacts where permitted, external references and losses. Verify the saved manifest against the caller's receipt. |
+| Which output did a study use? | `result.outputs[output_id]` | Match the result ID first, then the versioned definition, subject and scope. |
 | What became of each sample? | `prediction.outcomes` | Slot and attempt history, retained artifacts, failed, missing and unattempted outcomes. Preserve original row IDs. |
-| Which models exist? | `prediction.candidates` | Identified models, eligibility, native locators, ranking context, reasons and links back to outcomes. |
+| Which structural candidates exist? | `prediction.candidates` | Identified models, eligibility, native locators, ranking context, reasons and links back to outcomes. |
 | Which atoms and groups correspond? | `prediction.get_mapping` | Maps with original labels, source and output axes, coverage and ambiguity. Delegate molecular correspondence to MolSysMT. |
 | What confidence did the source report? | `prediction.get_confidence` | Typed field or selected block and exact axes. Missing fields require an explicit status. |
-| How can I manipulate one model? | `prediction.to_molsys` | Native MolSys with optional projection report. Verify compatibility before stacking. |
+| How can I manipulate one structure? | `prediction.to_molsys` | Native MolSys with optional projection report. Verify compatibility before stacking. |
 | What evidence supports this region? | `assess` | Independent assessment with method, scope, observations, uncertainty and exclusions. |
 | Do two references or methods agree? | `compare` | Comparable endpoints on aligned scopes, disagreement and reasons for incomparability. |
 | Which candidates meet a declared ranking objective? | `rank` | Reproducible alternatives, ties, excluded entries and sensitivity to coverage. Preserve native ranking. |

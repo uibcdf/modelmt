@@ -33,10 +33,31 @@ isolation or inspect native network activity.
 For ordinary development run `python -m pytest --receptor=llm devguide/evidence`.
 Without `MODELMT_SAMPLE`, ordinary pytest skips the original-file tests.
 With it set, missing files or failed digests fail the study. No automatic
-download is provided. Ordinary pytest also runs a [launcher regression](test_replay_offline.py)
+download is provided. Ordinary pytest also runs [launcher regressions](test_replay_offline.py)
 and the four checks of the [synthetic collection](../collective_analysis.md).
-Those five additional checks require no original files. The dedicated
-replay covers only the six reference checks.
+The default dedicated replay covers only the six reference checks.
+
+**Extended replay, 27 December 2026.** The [four-case comparison](model_cases.md)
+adds three tests around this AlphaFold DB case. Use
+[`--with-model-cases`](model_cases.md#reproduction) to require all nine.
+The database test now checks the source's pipeline label, accession and
+sequence bounds alongside the entry version. Inputs, reference maps,
+numerical methods and tolerances are unchanged.
+
+**Experimental package, 27 December 2026.** To check the new reader and
+assessment against this study, use [the module command](../offline.md#reproduce-the-controls)
+with `--with-modelmt`. This adds [three checks](test_profiles.py).
+Both extensions together require twelve successful cases. The original
+six checks remain independent of the ModelMT implementation.
+
+**Separate architecture exercise, 27 December 2026.** Ordinary pytest also
+checks the [invented histories](lifecycle.json) from the [worked examples](../architecture_cases.md).
+Run these checks alone with
+`python -m pytest --receptor=llm devguide/evidence/test_lifecycle.py`.
+They cover two issuers and a moving alias, asset roles, partial and final
+results, batch retries and the scope of a correction. They require no
+original files. These are checks on the example records. They exercise
+no installed catalogue, adapter or runtime.
 
 **Replay correction, 15 December 2026.** In [the initial revision](https://git.uibcdf.org/MolI/modelmt/commit/31cf9b5f03fb9ba594642ede30f07e951bdae9be)
 an inherited `PYTEST_ADDOPTS="-k strict_thresholds"` produced a successful

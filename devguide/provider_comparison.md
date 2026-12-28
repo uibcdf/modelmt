@@ -44,9 +44,11 @@ the file is a genuine provider product.
    preserve the ambiguity instead.
 4. Have a recording substitute for each provider return the corresponding
    artifact through the common call and through its specialist call.
-   Assert exactly one dispatch per request, zero for unsupported options,
-   and no runtime required during readback. Change one effective input
-   between calls. The resulting difference must be discoverable.
+   In this single-attempt example, assert one dispatch per supported
+   call, zero for unsupported options and no runtime required during
+   readback. Count any [retries](architecture_cases.md#changing-the-weights)
+   separately. Change one effective input between calls. The resulting
+   difference must be discoverable.
 5. Supply a different result type, such as an existing functional
    assessment. A method expecting a structure must reject it before
    molecular projection. Shared receipt fields remain inspectable.

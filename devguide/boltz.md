@@ -1,6 +1,13 @@
 # Boltz specialist module
 
-[Guide](README.md) · Proposed first technology profile
+[Guide](README.md) · [Experimental archive reader](offline.md) · Proposed live profile
+
+The [Python 3.14 compatibility study](evidence/boltz_python.md) covers
+all official releases through 2.2.1 and the separate community distribution
+2.16.2. Neither is an execution dependency of the archive reader.
+Both use the [same default checkpoint locations](evidence/boltz_python.md#are-these-different-models).
+Record the implementation separately from the model and its weights.
+An archive marked `Boltz-2` alone does not identify its producer.
 
 ## Why start here?
 

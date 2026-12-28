@@ -6,14 +6,22 @@
 
 A scientist may ask for the version of a model while pointing to a structure,
 a set of learned parameters or an entry in a database. Name the subject of
-each assertion before comparing versions. In ModelMT a **structural model**
-is a proposed representation of specified molecular matter. A **predictor**
-is a method that can produce such representations. Use **parameter set**
-or **checkpoint** when the assertion is about the learned parameters.
+each assertion before comparing versions. For an **AI model**, identify
+the task, method, implementation and **parameter set** or **checkpoint**
+where known. Identify the result separately. A **structural model** is a
+proposed representation of specified molecular matter. A **structure
+predictor** is a method that can produce such representations.
 
-The label `engine="Boltz-2"` in an API sketch expresses a caller's choice.
+The examples below concern structural prediction. Other [kinds of output](scientific_vision.md#families-of-results-to-investigate)
+have different subjects and axes. For example, an embedding might index
+tokens, while a property prediction can refer to an entire chemical state.
+Neither requires a structural candidate.
+
+The label `Boltz-2` can narrow a [catalogue search](public_api_design.md#find-and-select-a-model).
 On its own it cannot identify the software, checkpoint, input evidence,
 numerical conditions or sample that produced a particular structure.
+The [model life cycle](model_lifecycle.md) explains how to resolve the
+choice and preserve the original selection after an update.
 
 ## Independent dimensions
 
@@ -70,7 +78,7 @@ interpretation.
 | One candidate reused by two projects | Source candidate and geometry | Project roles, permitted use and interpretation |
 | Same inputs, independent invocation | Request equivalence when established | Run, attempts, output identities and dependence assumptions |
 
-A single hash cannot answer these questions. A catalogue lookup should
+A single hash cannot answer these questions. A [catalogue lookup](model_catalogue.md) should
 display the actual evidence behind each capability and a reason when
 the requested combination is unavailable. See [engine integration](engine_integration.md)
 for checks at execution time and [collections](collective_analysis.md)

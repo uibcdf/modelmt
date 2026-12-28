@@ -2,7 +2,47 @@
 
 [Guide](README.md) · Scientific direction for MolI
 
-## The outcome for a scientist
+## Which results depend on a changed input?
+
+A researcher has two predictions for the same protein. Both assign the
+same function. One used the sequence alone and the other also used a
+structure. Someone corrects the structure. Which result needs review?
+
+ModelMT should let the researcher identify the exact inputs of each
+prediction, inspect their use by each implementation and follow the
+affected outputs. ProteinMT could then reassess the functional claim.
+The [1S3P example](scope_review.md#proteins) motivates this question.
+If the input history is incomplete, the researcher should be able to
+see why the affected set remains uncertain.
+
+The same question applies when a team replaces a checkpoint, changes
+the representation of a small molecule or revises an assessment of a
+peptide. A scientist working directly and a program calling ModelMT
+should recover the same model identity, effective inputs, native output
+and limitations. Where a specialist makes a new interpretation, a
+reader should be able to trace it back to those facts.
+
+## Families of results to investigate
+
+These are candidate uses. Each row needs a specific method, a receiving
+scientist or component and a separate validation plan. One AI model can
+contribute to several rows.
+
+| Result | What a researcher should be able to inspect | A test that distinguishes the claims |
+| --- | --- | --- |
+| Learned representations, including protein language model embeddings | Which molecular entities, positions or tokens contributed, which layer was used and how values were pooled. | Request a position absent from a truncated input. A whole-sequence vector cannot supply that missing position. |
+| Structural candidates for supplied identities | Every occurrence, sample, failure, confidence field and mapping to the molecular system. | Exchange two identical copies while retaining evidence that distinguishes their atoms. Detect the contradiction. |
+| Property or function predictions | The evaluated peptide, protein or small-molecule state, native task definition, scale, uncertainty and any experimental context actually supplied. | Change an assay description that the model never saw. The original prediction stays fixed while a specialist revisits applicability. |
+| Outputs of generative models | Input conditions, the origin of each proposed identity and the link to any associated structures. | Distinguish two structures for one proposed identity from two different proposals. Preserve rejected outcomes. |
+| Conformational samples | The sampling method, conditions, related draws and any supplied weights. | Permute a set of unordered samples. Their storage order cannot establish a time axis for LandscapeMT. |
+
+To compare providers, hold the scientific question fixed and make any
+change in input information visible. To reuse one provider for different
+questions, keep the outputs distinct. For instance, a request-level
+score and a structure-specific confidence field can originate in the
+same run and have different subjects. See the [shared prediction case](boundaries.md#one-provider-two-interpretations).
+
+## Structural assessment as the first application
 
 A team receives several proposed structures. A colleague challenges a
 conclusion six months later, after a new observation and a correction to
@@ -11,12 +51,8 @@ recover the competing explanations, revise the comparisons that depended
 on the earlier evidence and show which conclusions remain supported.
 This should work even if the original predictor is no longer available.
 
-The defining unit of progress is an independently checkable answer to
-a structural question. Count supported tasks, their verified scope and
-the ability to detect a wrong answer. The number of installed engines
-measures a different property.
-
-## Five scientific capabilities worth building toward
+Measure progress by the questions that can be answered independently,
+the scope verified for each one and the ability to detect a wrong answer.
 
 | Capability | What the end user receives | A demonstration that could fail |
 | --- | --- | --- |

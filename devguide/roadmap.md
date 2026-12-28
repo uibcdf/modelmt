@@ -4,13 +4,18 @@
 
 ## What exists now
 
-The private repository contains a proposed charter, a comparison of
-provider evidence and an executed [offline study](evidence/README.md).
-The [first implementation plan](implementation_plan.md) describes a
-possible transition to an admitted scientific component. A decision to
-defer admission would leave the records and tests usable by existing owners.
+MolSysSuite has admitted ModelMT as an incubating scientific component.
+The first [experimental operations](offline.md) build on the independent
+[offline study](evidence/README.md). The [implementation plan](implementation_plan.md)
+lists the remaining evidence before qualifying either profile.
 The [scientific vision](scientific_vision.md) describes the questions
 that motivate these milestones.
+
+In parallel with the structural proposal, the [scope review](scope_review.md)
+asks which model operations could also serve peptide, protein and
+small-molecule specialists. The proposed comparison uses saved results
+with different scientific meanings. Each additional capability would need
+its own owner, users and evidence.
 
 ## What progress would look like
 

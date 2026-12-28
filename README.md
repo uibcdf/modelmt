@@ -1,27 +1,50 @@
 # ModelMT
 
-**Molecular structure prediction and model assessment**
+[![MolSysSuite: Scientific Component](https://img.shields.io/badge/MolSysSuite-scientific%20component-0b7285?labelColor=24292f)](https://github.com/uibcdf/molsyssuite/blob/main/devguide/repository_badges.md#scientific-component)
+
+**Model Multi-Toolkit**
+
+ModelMT is an incubating scientific component of MolSysSuite within **MolI**,
+the Molecular Intelligence platform. Its purpose is to help researchers
+and other components work with **molecular AI models** for proteins,
+peptides, small molecules and their complexes.
+
+Researchers would be able to inspect a model's capabilities and versions,
+run supported tasks, reopen saved results and compare methods on the
+same molecular question. PeptideMT, BindingMT and ProteinMT
+could use the same operations while retaining their own scientific
+decisions. Researchers could also use ModelMT directly without an agent.
+
+**First application — structural prediction and independent assessment.**
 
 A predictor returns several structures. One sample has the highest overall
 score, another agrees better with observations in the region of interest,
 and a third has no usable coordinates. A scientist needs to recover all
 three outcomes and explain why the answer changes with the question.
 
-ModelMT is a proposed scientific component of MolSysSuite within **MolI**,
-the Molecular Intelligence platform. Its two proposed responsibilities are
-generating structural candidates for supplied molecular identities and
-assessing structural models from any source. Researchers should be able to
-use either capability directly, including without Moli, the optional agent.
+The [experimental Python package](devguide/offline.md) reopens pinned
+single-chain archives through MolSysMT, preserves failed attempts and
+compares explicitly matched sites in two structures. These operations
+work without a predictor or model weights. The [scope review](devguide/scope_review.md)
+explores how other model outputs could share this infrastructure.
 
 **Project definition and offline evidence.** This repository contains the
-[developer guide](devguide/README.md), a
+[developer guide](devguide/README.md),
+[four offline cases](devguide/evidence/model_cases.md), a
 [comparison against two reference copies](devguide/evidence/README.md)
 and a [worked example of related samples](devguide/collective_analysis.md).
-There is no installable ModelMT package, qualified predictor, public API
-or release.
-The specialist modules discussed here are proposals. No weights are included.
+This is development source. There is no stable API, qualified predictor
+or public release. See the [starter license notice](LICENSE).
 
+- [How can I run the offline examples?](devguide/offline.md)
+- [Which Boltz implementations support Python 3.14?](devguide/evidence/boltz_python.md)
 - [What would ModelMT do?](devguide/charter.md)
+- [Which models are under consideration, and why Boltz-2 and AlphaFold first?](devguide/engine_inventory.md)
+- [How can eight saved results share four identifiers?](devguide/evidence/model_cases.md#reading-outputs-without-coordinates)
+- [How would I find a model for my task?](devguide/model_catalogue.md)
+- [How would I use ModelMT from Python or another component?](devguide/public_api_design.md)
+- [How would ModelMT identify, run and inspect a model?](devguide/architecture.md)
+- [What happens when the weights change?](devguide/architecture_cases.md#changing-the-weights)
 - [What should a mature ModelMT enable within MolI?](devguide/scientific_vision.md)
 - [Which conclusions survive a change in evidence?](devguide/design_review.md)
 - [How could a scientist challenge a result in MolI?](devguide/moli_integration.md)
@@ -31,6 +54,6 @@ The specialist modules discussed here are proposals. No weights are included.
 - [Where does implementation start?](devguide/implementation_plan.md)
 
 Follow [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1) for
-local review and [MolSysSuite #146](https://git.uibcdf.org/MolI/MolSysSuite/issues/146)
-for scope and admission. This repository records a proposal independently of
-the central membership decision.
+local review. The [suite decision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#modelmt)
+accepts the first two offline profiles for development. The broader model
+management proposal remains under review.

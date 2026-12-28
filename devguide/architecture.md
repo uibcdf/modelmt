@@ -1,25 +1,114 @@
-# Proposed architecture
+# How ModelMT would work with molecular AI models
 
-[Guide](README.md) · Engineering decisions for review
+[Guide](README.md) · Conceptual design for review · 27 December 2026
+
+**A model describes a learned method. A run records what happened.
+A result describes what the method produced for particular inputs.**
+A scientist should be able to inspect each independently. For example,
+the [deposited prediction](evidence/README.md) has identifiable outputs
+even though the original weights and execution history are unknown.
+
+ModelMT would let a researcher examine a model, check a proposed use,
+request an execution where supported, or open an existing result. A
+specialist component could use the same operations. Every task would
+declare what its outputs mean and how to check them. The first proposed
+task is structural prediction, with independent assessment available
+even for structures produced elsewhere.
+
+## What the concepts represent
+
+The names in this table are working vocabulary. The design leaves the
+Python types, serialization and package layout open.
+
+| Concept | What it represents | What can change independently |
+| --- | --- | --- |
+| `Model` | A named family and variant of a learned method, with an explicit revision when selected. It can be described without loading weights. | Several implementations can realize a revision. A provider can publish additional parameter sets. |
+| `ModelCapabilities` | Evidence about a particular task, version, representation and access route. | A saved format may be readable while local inference is unavailable. Suitability for a study requires its own evidence. |
+| `ModelAssets` | The identified weights and supporting resources required for one use, with roles and verification evidence. | The files can move. Access to one copy can expire. |
+| `ModelRequest` | The caller's task, ordered input occurrences, supplied evidence, requested outputs, model choice and constraints. | A request can be checked, declined, repeated or fulfilled from an explicitly accepted prior result. |
+| Resolved request | An immutable account of the chosen profile, implementation, asset identities, effective inputs, options, limits and outstanding requirements. | A change of defaults or assets may require a new resolution of the same request. |
+| `ModelRun` | One logical invocation with a fixed resolution, its planned subsets, attempts, outcomes and the implementation actually observed. | One load can serve several dispatches. Retrying an interrupted subset preserves the run. |
+| Import | A reader's examination of supplied artifacts, with their original declarations and the checks performed now. | A new reader can interpret the same bytes differently. |
+| `ModelResult` | One immutable task-specific result linked to its origin, subjects, outcomes, native artifacts and limitations. | A run may yield a partial result and a later revision. Each has its own ID. |
+
+The [technology inventory](engine_inventory.md) records leads and their
+sources. A [catalogue](model_catalogue.md) would expose reviewed
+[profiles](model_taxonomy.md#independent-dimensions) with their task,
+representation, implementation or readable format, route and limits.
+Resolving a request binds the selected profile revision to specific
+inputs and resources. The [model life cycle](model_lifecycle.md) explains
+how a version, a checkpoint and a loaded instance relate.
+
+## Two ways to obtain a result
+
+```text
+Caller or specialist                       Existing evidence
+        |                                          |
+  request + chosen profile                 supplied files + source claims
+        |                                          |
+  resolve inputs, code and assets          verify with a versioned reader
+        |                                          |
+  authorized run and attempts              import and verification report
+        |                                          |
+        +------------ outcomes and artifacts ------+
+                              |
+                  task-specific result
+                     /               \
+           direct inspection     specialist analysis
+```
+
+Execution records which inputs the implementation actually received.
+Import preserves what the source said about its inputs and what the reader
+could verify. An imported result can cite a historical run. The reader
+must leave missing history unknown. Reopening a previously verified result
+adds a read observation and preserves the result's identity. A separate
+assessment can also begin with an ordinary molecular system. It needs
+neither a prediction record nor a known AI model.
+
+### What consumers receive
+
+Each result identifies its task and result definition, the input or
+output occurrences it describes, its origin and the support for each
+association. A consumer first checks that the task, representation and
+scope fit its question. It can then request the relevant evidence by
+identity. A successful read alone cannot establish scientific suitability.
+
+| Result | Information specific to this task | Example of a consumer check |
+| --- | --- | --- |
+| Structural prediction | Requested samples, candidates, maps, coordinates and scoped confidence. | BindingMT checks the declared partner occurrences before interpreting an interface. |
+| Learned representation | Model layer, token or molecular axes, masks and any pooling operation. | ProteinMT could check that a vector refers to the requested sequence positions. |
+| Identity proposal | Parent if present, proposed identity, declared constraints and links to any structural samples. | PeptideMT can distinguish two structures of one proposal from two proposals. |
+| Property prediction | Evaluated chemical state, endpoint definition, scale or unit, value and missingness per occurrence. | ViableMT can decide whether the endpoint applies to its assay context. |
+
+These are proposed exchanges under the [ownership map](boundaries.md).
+The structural [`Prediction` and `Candidate`](native_objects.md) illustrate
+one result type. An assessment identifies its own inputs and method.
+Neither a property value nor a learned representation needs a dummy
+candidate or coordinates. See the [worked cases](architecture_cases.md).
 
 ## Dependency direction
 
 ```text
-Direct callers     Praxis     Domain consumers such as BindingMT
-        \             |            /
-               ModelMT operations
-                  |            \
-         Shared records     Technology modules
-          and assessment     |             |
-                  |     Saved files    Optional runtime
-             MolSysMT
+Direct callers       Praxis       Domain specialists
+        \               |                /
+                 ModelMT operations
+                 /        |        \
+     Public molecular   Result     Technology modules
+     tools in MolSysMT  records      /           \
+                             File readers     Optional runtimes
 ```
 
-ModelMT would consume public MolSysMT tools. Provider adapters also use
-those tools for molecular projections. A consumer may pass a result object
-or durable reference. Keep ModelMT independent of the consumer's analysis
+ModelMT would use public MolSysMT tools for molecular correspondence,
+projection and measurement. A consumer may pass a result object or
+durable reference. Keep ModelMT independent of the consumer's analysis
 modules. External evidence may arrive through Sabueso or an authorized
 file import. A reader must not start a discovery request.
+
+Praxis can select an implementation for a protocol. A direct caller can
+make the same choice explicitly. ModelMT checks what the selected route
+can deliver. Recorda can observe the actual operation. Nextia retains
+the project's interpretation. None of those services is required to
+inspect a self-contained local result.
 
 ## Internal responsibilities
 
@@ -27,7 +116,7 @@ file import. A reader must not start a discovery request.
 | --- | --- | --- |
 | Common operations | Request normalization, explicit task and provider selection, shared semantics | Unsupported option rejected without dispatch. Equivalent inputs resolve consistently. |
 | Technology module | Native configuration, versioned format interpretation, invocation, specialist outputs | Original files, conflicting metadata, unsupported versions, missing runtime and unexpected artifacts. |
-| Scientific records | Identity, maps, statuses, confidence, immutable evidence and projections | Reorder, duplication, failed slots, mismatch and reload without the engine. |
+| Scientific records | Identity, input and output associations, statuses, typed values and evidence | Reorder, duplication, failed slots, mismatch and reload without the engine. |
 | Assessment | Method-specific comparisons, eligibility, coverage, uncertainty and limitations | Synthetic oracles, reference changes, independent comparison, dependence and missing data. |
 | Molecular boundary | Calls into MolSysMT and verifies returned indices and units | Repeated chains, reordered structures, chemistry mismatch, extraction and round trip. |
 | Persistence | Integrity, relocation, selective loading, version migration and loss accounting | Swapped files, unknown extensions, corrupt manifest and partial write. |
@@ -38,18 +127,24 @@ independently usable. Place reusable scientific operations with their
 owners. Introduce internal abstractions only after the first two technology
 profiles reveal the actual common work.
 
-## One execution path
+## Common and specialist calls
 
-Resolve the requested profile and required input facts. Validate representability,
-resources, dependencies and permission. Freeze requested and effective
-inputs, then invoke the selected implementation once. Associate outputs
-with source identities, check files and maps, retain all outcomes and
-seal the record. Project, display or analyse only on request.
+The [Python proposal](public_api_design.md) shows how a direct user or
+another component could inspect a saved result, check a request or own
+the lifetime of a loaded instance.
 
-Readback starts at verification. It must skip request execution and engine
-initialization. A file importer records supplied declarations separately
-from events observed by this process. Changes to a parsing rule create a
-new interpretation with lineage to the same raw files.
+Equivalent common and technology-specific calls should resolve to the
+same implementation and effective settings. Delegation within a call
+must not duplicate work. Compare the actual dispatches to the
+[planned batch and retries](architecture_cases.md#one-load-and-two-batches).
+Inspection, preflight, rejected requests and reading saved results
+invoke no predictor.
+
+Use the [existing single-chain reader](molecular_interchange.md#current-entry-point)
+within its supported scope. Preserve an owner's native result when
+integrating an existing operation. Require a demonstrated common use
+and review the [cost of sharing](scope_review.md#the-next-review-exercise)
+before moving any implementation or defining a common base class.
 
 ## Scalability and cancellation
 

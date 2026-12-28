@@ -1,40 +1,66 @@
-# Scientific objects and identities
+# Requests, outcomes and scientific identities
 
 [Guide](README.md) · Proposed concepts, independent of serialization
 
-For the proposed Python representation and a worked projection, see
-[native objects](native_objects.md). The [taxonomy](model_taxonomy.md)
-distinguishes structural candidates from methods, distributions and weights.
+The [architecture](architecture.md) describes the model and its uses.
+This page follows the identities needed to explain a particular result.
+The [native objects](native_objects.md) illustrate the structural case.
 
-## What changes when an experiment is repeated?
+## From an input occurrence to an output
 
-A **subject** describes the supplied molecular identities. A **request**
-declares the scientific task, occurrences of those subjects, evidence and
-requested outputs. A **run** is one invocation under a resolved configuration.
-An **attempt** records a concrete effort within that run. A **slot** identifies
-an expected sample in the request, even before dispatch. An **outcome**
-links a slot to the observed attempt, diagnostic or supplied artifact.
+A **subject** describes the supplied molecular identity or identities.
+An **occurrence** identifies one use of a subject, including its role
+and context. An input can appear twice in a batch or several times in
+one complex. Equal molecular content cannot distinguish those occurrences.
+
+A **request** declares the task, ordered occurrences, evidence, requested
+outputs and constraints. A **resolution** records the selected model,
+implementation, assets and effective inputs for that request. A **run**
+is one logical invocation under a fixed resolution. An **attempt** records
+one dispatch for all or part of that run. An **import** records the examination
+of existing outputs, even if the request and run are unknown.
+
+An **outcome** records what happened, including an explicit failure or
+an unmet request. Link each outcome to the relevant occurrences, attempt,
+expected sample and supplied artifacts wherever known. A **result**
+preserves an immutable view of those outcomes and their task-specific
+meaning. Use [output references](records.md#referring-to-an-exact-result)
+to follow each dependency across result revisions. For instance,
+a scalar may concern the whole request, a particular occurrence or one
+output sample. Preserve the scope given by the source.
+
+| To find | Follow | Why the distinction matters |
+| --- | --- | --- |
+| The weights behind a value | Output → origin → run and resolution, or the import's source evidence | A current default cannot establish a past selection. |
+| Which input received a value | Output → occurrence → original and evaluated subject | A batch can repeat the same molecule in separate contexts. |
+| Which structures belong to a proposal | Proposal → child identity → structural candidates | Several conformations can describe one child. |
+| Why no value is available | Requested output → outcomes and diagnostics | A failed attempt, unsupported field and unavailable artifact call for different responses. |
+
+See the [worked cases](architecture_cases.md) for concrete counts and
+counterexamples. Keep a project's decision to consider a result separate
+from the scientific record. Nextia owns that project role.
+
+## Structural predictions
+
+A **slot** identifies an expected structural sample before dispatch.
 A **structural candidate** identifies an actual proposed model. It can be
 unusable or ineligible for a particular calculation. A **projection** binds
 a candidate to one view of its molecular data. An **assessment** makes a
-specific claim about one or more models on a declared scope. A project's
-decision to consider a model is a separate role owned by Nextia.
+specific claim about one or more models on a declared scope.
 
 ```text
-subject → occurrence → request → slot
-                          ↓        ↓
-                         run     outcome ← imported evidence (optional)
-                          ↓        ↑
-                        attempt ───┘
-                                   ↓
-                    candidate when a model exists
-                         ↙                 ↘
-              molecular view          assessment ← reference(s)
+subject → occurrence → request → resolution → run → attempt
+                          ↓                            ↓
+                         slot ────────────────────→ outcome ← import
+                                                       ↓
+                                    candidate when a structure exists
+                                         ↙                      ↘
+                                 molecular view            assessment ← reference(s)
 ```
 
 One attempt may produce outcomes for several slots. A slot can receive
-several attempts. Preserve each relationship and which output, if any,
-fulfilled the request. Two locators for the same verified sample can be
+several attempts. Preserve which output, if any, fulfilled each slot
+within each run. Two locators for the same verified sample can be
 aliases. Two independent runs yielding identical bytes still have distinct
 origins. Without evidence of a shared origin retain the uncertainty.
 
@@ -46,7 +72,7 @@ and diagnostic without claiming a model.
 | Change | Preserve | Create or record |
 | --- | --- | --- |
 | Move a verified archive | Candidate, artifact digest and known origin | New location and read observation |
-| Retry a failed worker | Request and requested slot | Attempt and reason, retaining the failure |
+| Retry a failed worker under the same resolution | Request, run, slot and any published partial result | Attempt and reason, retaining the failure. Give an updated result its own ID. |
 | Repeat a calculation independently | Subject and equivalent request if applicable | Run, attempts and candidate identities |
 | Display the same candidate twice | Original candidate | Two occurrences in a projection |
 | Permute atoms | Candidate origin | A checked new atom mapping |

@@ -20,6 +20,31 @@ test leaves the installed package open. A library may support reading one
 technology without being able to run it. The [local study](evidence/README.md)
 is an executed software and scientific-sensitivity check only.
 
+## Checks for the proposed model architecture
+
+The [four-case comparison](evidence/model_cases.md) covers specific
+archive and profile reads and a synthetic coverage example.
+The [worked cases](architecture_cases.md) supply expected relationships.
+The [synthetic checks](evidence/test_lifecycle.py) examine selected links
+and counts in invented records. The following checks on implementations
+remain pending. Use independent source evidence wherever possible.
+Matching counts alone can hide swapped data.
+
+| Change one fact | Expected result |
+| --- | --- |
+| Register two issuers with the same short name | A search can show both. An ambiguous execution choice stops before dispatch. Inspecting metadata loads no weights. |
+| Make only one of two compatible parameter sets available | Report that availability. Require an explicit choice or agreed rule. Installation order cannot select the model. |
+| Move the default alias after a completed run | Reopen the original result with its original resolution and no runtime. An explicit new resolution can select different weights. |
+| Replace a required asset after preflight | Prevent use of the replacement under the original identity. Report the affected role. No fallback invocation. |
+| Change device, load settings or permission with a resident instance | Decline incompatible reuse. Verify ownership and cleanup on cancellation and failed initialization. |
+| Dispatch two subsets and retry the second | Distinguish the planned second call from a retry. Recover each input index and attempt. Respect a provider that fails the whole batch. |
+| Retry after a partial result was shared | Reopen both immutable results. Preserve the failure, count the shared sample once and report conflicting completions without guessing. |
+| Correct one input or the interpretation of one axis | Locate dependent outputs, retain unaffected siblings and flag incomplete histories. Verify the original interpretation remains identifiable. |
+| Exchange a proposed child and a supplied subject | Detect the wrong parent or a fixed-identity violation under the relevant task. |
+| Include a special token and truncate a position | Verify the [mapped mean](architecture_cases.md#a-representation-with-partial-coverage), exclusions and coverage. Keep the missing position unavailable. |
+| Exchange two equal-valued rows for repeated inputs | Use independent occurrence evidence to reject the swap or report an unverified association. |
+| Give a structural consumer a valid property result | Leave the source result inspectable. Reject structural projection without trying an engine. |
+
 ## What a consumer should be able to discover
 
 Expose the evidence for a specific operation, task, implementation and

@@ -2,6 +2,10 @@
 
 [Guide](README.md) · Proposed boundaries for Recorda and related tools
 
+The [experimental reader](offline.md#inspect-a-saved-single-chain-archive)
+can return the MolSysMT record of an offline read. The [source review](optional_engine_review.md)
+describes the captured facts. Other capture points below remain proposals.
+
 ## Three records with different lifetimes
 
 The prediction preserves scientific evidence. An assessment records a
@@ -23,8 +27,9 @@ embedding its large arrays, input sequences or private data.
 
 Exercise capture enabled and disabled on the same inputs. Compare the
 scientific outputs independently of generated journal IDs. When a common
-entry point delegates to a technology module, verify one actual invocation.
-Distinguish preparatory checks, retries and loading a retained result. A
+entry point delegates to a technology module, verify a single logical
+run and account for every [batch dispatch and retry](architecture_cases.md#one-load-and-two-batches).
+Distinguish preparatory checks and loading a retained result. A
 cached result must cite its origin and its reuse, with no duplicate claim
 of execution. Preserve failure diagnostics within the requested capture
 policy. Reopen the journal in another process and resolve a linked result

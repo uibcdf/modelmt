@@ -1,0 +1,56 @@
+# Optional dependencies in the first offline operations
+
+[Development](development.md#package-adoption) · Source review, 27 December 2026
+
+The [suite decision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#modelmt)
+accepts two offline operations for development. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
+tracks local review and [MolSysSuite #146](https://git.uibcdf.org/MolI/MolSysSuite/issues/146)
+tracks first-manifest review. See the [optional engine contract](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/e0685579f48ba90cfea17d23f1df297fd62957cc/devguide/optional_engine_integration.md).
+
+| Experimental operation | Provider and access | Evidence |
+| --- | --- | --- |
+| `open_prediction` and `Prediction.to_molsys` | [MolSysMT Python reader](https://git.uibcdf.org/MolI/molsysmt/src/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1/molsysmt/build/load_structure_prediction.py) for a local manifest, then `molsysmt.copy` for a selected view | [Direct read](evidence/test_model_cases.py) and [ModelMT read](evidence/test_profiles.py) of artificial input, with missing slots, changed bytes and index checks |
+| `assess` | ModelMT assessment using `molsysmt.get` and `molsysmt.structure.get_distances` for two single-frame native systems | [Reference control](evidence/test_reference.py) and [mapped comparison](offline.md#compare-explicitly-mapped-sites) with explicit quantities and support |
+
+Both use the [reviewed source environment](evidence/model_cases.md#reproduction).
+DepDigest guards the optional MolSysMT import. [Installation hints](../modelmt/_depdigest.py)
+are disabled for both pip and Conda pending verification of a released
+reader in a clean environment. The [manifest](../pyproject.toml) defines
+only a test extra. There is no automatic provider switch, predictor
+executable, acquisition step or service call.
+
+## Checks and limits
+
+* [Small tests](../tests/test_offline.py) verify package import without
+  loading a molecular reader, exercise a missing dependency in a subprocess
+  and check argument errors, output indices and numerical boundaries.
+  A substitute provider checks that a missing reader, an internal import
+  failure and a returned Recorda record remain distinguishable.
+  ArgDigest handles operation arguments. SMonitor supplies typed diagnostics.
+  PyUnitWizard carries PAE and converts the distances to Å.
+* In a separate local check, removing the reader attribute temporarily
+  raised `MissingReaderError`. The [integration checks](evidence/test_profiles.py)
+  preserve MolSysMT's own format errors on a digest mismatch or payload
+  change. A clean installed absence test and broken installation test remain open.
+* With `return_recorda=True` on the four-slot fixture, MolSysMT recorded
+  `offline_read`, the supplied digest, external verification, two valid
+  entries, one missing and one invalid. ModelMT returns this operation
+  directly. It has no separate Recorda or Ackredit integration. Keep
+  [dataset credit](evidence/README.md#source-and-provenance) with the evidence.
+* Python 3.14.10 source tests used development versions of ArgDigest,
+  DepDigest, PyUnitWizard and SMonitor. They do not establish the minimum
+  supported dependencies. The checked out MolSysMT revision identifies
+  the reader more precisely than its editable package version.
+* In the existing `MolI_dev@3.14` environment, `python -m pip check`
+  returned 1 for three OpenFF Toolkit requirements, matching the second
+  installation report in [MolI #103](https://git.uibcdf.org/MolI/MolI/issues/103).
+  Conda lists `openff-forcefields` as a data package. Python reports
+  that distribution, `openff-nagl` and `openff-nagl-models` missing.
+  Neither offline operation requests an OpenFF conversion.
+
+The starter [CI workflow](../.github/workflows/ci.yml) targets the base
+installation. It has no provider qualification job. Follow the [required
+replay](offline.md#reproduce-the-controls) for the source integrations.
+An original export, clean installed tests and independent receiving
+evidence remain open. The [Boltz comparison](evidence/boltz_python.md)
+covers distributed code, dependency resolution and upstream tests.

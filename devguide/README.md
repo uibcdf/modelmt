@@ -1,25 +1,48 @@
 # ModelMT developer guide
 
-**Status on 15 December 2026.** Private project definition, proposed
-interfaces, one offline assessment study and a synthetic collection example.
-ModelMT has no installable library or live provider. Start with
-[the charter](charter.md) and the [scientific responsibilities](boundaries.md). The
-[repo overview](../README.md) links the local and central reviews.
+**Status on 27 December 2026.** Model Multi-Toolkit is an active,
+incubating member of MolSysSuite. Try the [offline operations](offline.md)
+for the first two experimental profiles. For the wider proposal see the
+[charter](charter.md), [scope review](scope_review.md) and
+[division of responsibilities](boundaries.md). The [repository overview](../README.md)
+links the local and central reviews.
+
+The [inventory](engine_inventory.md) explains the choice of Boltz-2
+and AlphaFold for the first review. The [proposed catalogue](model_catalogue.md)
+describes how a user would find a model for a task. The
+[architecture](architecture.md) follows that choice through to a result
+that other components can inspect. Its [worked cases](architecture_cases.md)
+use invented data with [selected checks](evidence/test_lifecycle.py). The
+[Python proposal](public_api_design.md) covers direct use and calls from
+other components. Structural prediction and assessment come first.
+The [offline study](evidence/README.md) and [synthetic collection](collective_analysis.md)
+from 15 December examine structural assessment. The [four-case comparison](evidence/model_cases.md)
+uses saved AlphaFold DB and ViableMT results alongside invented structural
+and representation data. No live provider has been qualified.
 
 ## Choose a route
 
 | I want to… | Start here | Then inspect |
 | --- | --- | --- |
+| Run the experimental package | [Offline examples](offline.md) | [Integration checks](evidence/test_profiles.py) and [development](development.md) |
+| Evaluate Boltz on Python 3.14 | [Version and dependency review](evidence/boltz_python.md) | [Boltz profiles](boltz.md) |
 | Evaluate the proposal critically | [Design review](design_review.md) | [Consequences for MolI](moli_integration.md) |
+| Compare Boltz-2, AlphaFold DB, a representation and ADMET-AI | [What survives reopening](evidence/model_cases.md) | [Reproduction](evidence/model_cases.md#reproduction) and [case tests](evidence/test_model_cases.py) |
 | Understand why this component could exist | [Scientific charter](charter.md) | [Long-term scientific vision](scientific_vision.md) |
+| Decide where a model integration belongs | [Evidence from neighbouring components](scope_review.md) | [Responsibilities and handoffs](boundaries.md) |
+| Understand the concepts and execution paths | [Architecture](architecture.md) | [Worked cases](architecture_cases.md) and [scientific identities](conceptual_data_model.md) |
+| Find a model by task, representation or route | [Proposed catalogue](model_catalogue.md) | [Priority models](engine_inventory.md) and [cases beyond structures](engine_inventory.md#cases-for-the-wider-proposal) |
+| Identify which code and weights produced a result | [Model life cycle](model_lifecycle.md) | [Engine checks](engine_integration.md) and [provenance](provenance.md) |
+| Understand a batch, retry or revised result | [Worked histories](architecture_cases.md#reopening-a-partial-result) | [Output references](records.md#referring-to-an-exact-result) and [reuse](model_lifecycle.md#what-can-be-reused) |
 | Define a modelling problem | [Comparative, conditional, joint and integrative tasks](modelling_tasks.md) | [Questions and operations](operations.md) |
 | Know what can be concluded about part of a model | [Regions, relations and observations](structural_evidence.md) | [Two blind spots in distance scores](evidence/README.md#two-blind-spots-in-the-distance-comparison) |
 | Compare many results | [Diversity, grouping and consensus](collective_analysis.md) | [Executable arithmetic checks](evidence/test_collection.py) |
 | Substitute a provider | [Interchange and collection controls](provider_comparison.md) | [What a consumer can verify](validation.md#what-a-consumer-should-be-able-to-discover) |
-| Inspect a saved prediction | [Conceptual model](conceptual_data_model.md) | [Records](records.md) and [portable archives](archives.md) |
+| Inspect a saved prediction | [Structural predictions](conceptual_data_model.md#structural-predictions) | [Records](records.md) and [portable archives](archives.md) |
 | Work with a molecular system | [Molecular interchange](molecular_interchange.md) | [Confidence and scope](confidence.md) |
 | Compare a model with observations | [Assessment](assessment.md) | [Reproduce the 1TCD study](evidence/README.md) |
-| Understand the proposed Python interface | [Native objects and worked trace](native_objects.md) | [API design](public_api_design.md), [architecture](architecture.md) and [provenance](provenance.md) |
+| Use ModelMT from Python or another component | [Proposed Python interface](public_api_design.md) | [Native objects and worked trace](native_objects.md) and [provenance](provenance.md) |
+| Decide what fits on the current hardware | [Local development check](development.md#what-can-we-develop-on-ixtlilton) | [Engine requirements](engine_integration.md) |
 | Identify a method or model revision | [Model taxonomy](model_taxonomy.md) | [Capability evidence](validation.md) |
 | Find a technology named by Tamarind Bio | [Two-article inventory](tamarind_inventory.md) | [Responsibilities across MolI](boundaries.md) |
 | Evaluate a technology | [Provider inventory](engine_inventory.md) | [Integration policy](engine_integration.md), [Boltz](boltz.md) and [AlphaFold](alphafold.md) |
@@ -28,16 +51,19 @@ ModelMT has no installable library or live provider. Start with
 | Plan implementation | [First milestones](implementation_plan.md) | [Longer-term roadmap](roadmap.md) |
 | Contribute | [Development](development.md) | [Instructions](AGENTS.md) and [reporting](reporting_protocol.md) |
 
-## Three distinctions to carry through a review
+## Four distinctions to carry through a review
 
-1. **A prediction and a molecular system.** A prediction can contain
+1. **An AI model and its output.** One implementation can expose several
+   tasks. A structure, a learned representation and a property score each
+   need their own interpretation and validation.
+2. **A prediction and a molecular system.** A prediction can contain
    several candidates and failed slots. A native molecular view exposes
    one or several compatible structures, with an explicit correspondence.
-2. **Provider confidence and measured agreement.** The first records a
+3. **Provider confidence and measured agreement.** The first records a
    claim by the source. The second depends on an endpoint, a reference
    and the sites that were actually compared. The reference can change
    while the candidate stays fixed.
-3. **Generation and use.** Specialist modules would generate or reopen
+4. **Generation and use.** Specialist modules would generate or reopen
    the result. Another component can use it to study an interface, a
    functional hypothesis or an ensemble. Each consumer owns its decision.
 

@@ -13,8 +13,8 @@ MolSysSuite [registered ModelMT](https://git.uibcdf.org/MolI/MolSysSuite/src/com
 as an active, incubating primary scientific component on 27 December 2026.
 The common guide matches the registered source. The [reporting tools](reporting_protocol.md#local-reports)
 are the first part of the official starter adopted here. The [scope decision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#modelmt)
-keeps the existing MolSysMT reader available. Review the first root manifest
-with MolSysSuite on arrival or by 31 January 2027.
+keeps the existing MolSysMT reader available. The first root manifest is
+under [dependency review](#package-adoption) with MolSysSuite.
 
 Keep the charter and proposed interfaces consistent with owner decisions.
 Distinguish an executable test from an illustrative Python sketch. Before
@@ -23,17 +23,68 @@ applicable checks from the repository root.
 
 ```bash
 git diff --check
-ruff check devguide/evidence
-ruff format --check devguide/evidence
+python devtools/devguide_index.py --check
+ruff check .
+ruff format --check .
+python -m pytest --receptor=llm tests
 python -m pytest --receptor=llm devguide/evidence
 ```
 
-The dedicated [study replay](evidence/README.md) runs six reference
-checks under the import and socket diagnostic. The ordinary pytest command
-also runs a launcher regression and four [collection checks](collective_analysis.md).
-Without `MODELMT_SAMPLE`, the original-file cases skip in ordinary pytest
-and the dedicated replay declines to certify the study. There is no
-package installation step yet.
+The [study replay](evidence/README.md) requires six reference checks
+under the import and socket diagnostic. The [model cases](evidence/model_cases.md#reproduction)
+and [experimental package](offline.md#reproduce-the-controls) each add
+three. Ordinary pytest also runs three launcher regressions,
+four [collection checks](collective_analysis.md) and five
+[synthetic life cycle checks](evidence/test_lifecycle.py).
+
+| Optional input for ordinary pytest | Checks skipped if unset |
+| --- | --- |
+| `MODELMT_SAMPLE` | Four original-file checks and one ModelMT comparison using the Sabueso capture |
+| `MODELMT_MOLSYSMT` | Three archive checks using the pinned MolSysMT staging command |
+| `MODELMT_VIABLEMT` | One batch check requiring the pinned ViableMT receipt and eight retained profiles |
+
+A configured path with missing or changed inputs fails its check. The
+dedicated replay requires the variables for the selected mode. Run the
+ModelMT profiles from the source root using `python -m`.
+
+## What can we develop on Ixtlilton?
+
+**Local check on 27 December 2026.** The current setup is sufficient to
+review the [Python interface](public_api_design.md), replay the four cases
+and develop small offline readers and comparisons. On this host Linux
+reported 20 logical CPUs and 60 GiB of RAM. The driver reported three
+RTX 2080 Ti devices with 11 GiB each. Budget each device separately.
+These observations describe installed capacity. A job still needs the
+resources allowed by the [site operator](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton).
+
+With the [extended replay inputs](evidence/model_cases.md#reproduction),
+GPU visibility disabled and native thread counts limited to one, a single
+run passed all nine checks with zero blocked attempts. GNU time reported
+5.37 s elapsed and a maximum resident set of 236884 KiB. This measures
+one small offline replay, including Python startup. It gives no estimate
+for loading weights, a large archive or a whole collection.
+
+```bash
+export NUMEXPR_NUM_THREADS=1 NUMBA_NUM_THREADS=1 RAYON_NUM_THREADS=1
+timeout 90s /usr/bin/time -f 'elapsed=%e seconds, maximum RSS=%M KiB, exit=%x' \
+  python devguide/evidence/replay_offline.py --with-model-cases
+```
+
+**Local inference needs its own evaluation.** The development interpreter
+had Python 3.14.10 and NumPy 2.5.5. Its distribution metadata listed
+neither Torch nor Boltz. The [MolSysMT review of Boltz 2.2.1](https://git.uibcdf.org/MolI/molsysmt/src/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1/devguide/scientific_models/execution.md#local-feasibility)
+records Python below 3.13 and NumPy below 2. The [distribution review](evidence/boltz_python.md)
+found a Python 3.14 candidate in `boltz-community`. Evaluate that distribution
+in isolation and keep the official Python 3.12 reference separate. Check
+the calling library alongside each provider. Compatibility of the full set is open.
+[ViableMT's ADMET-AI measurements](https://git.uibcdf.org/MolI/viablemt/src/commit/2138441eac76d0208d05c05ae90b7e551b7af562/devguide/M6_BATCH_RECEIVING.md)
+show one use of this GPU type under a different environment and workload.
+
+For a future [authorized trial](implementation_plan.md#4-qualify-a-first-local-engine-separately),
+record the chosen model and assets, input size, batch size, device and
+precision. Measure peak device and host memory, disk use and time for
+loading, execution and release. Use those measurements and the intended
+throughput to decide whether larger hardware is warranted.
 
 ## Data lifecycle
 
@@ -55,11 +106,27 @@ inputs out of Git and journals.
 
 ## Package adoption
 
-Review the package files from the starter separately. Check
-ArgDigest public validation, DepDigest optional imports, SMonitor diagnostics,
-PyUnitWizard quantities, Recorda capture, Ackredit attribution and developer
-tools against actual use. Record justified non-applicability where appropriate.
-Evaluate dependency floors and clean installed tests separately from an
-editable checkout. Review license, documentation, CI, release evidence and
-distribution before making any corresponding claim. No dependency or
-shared-environment change is part of this project definition.
+The [reporting tools](https://git.uibcdf.org/MolI/modelmt/commit/a5701a3f666179a845e4e76e9d487f60cfbff80b)
+come from [PR #3](https://git.uibcdf.org/MolI/modelmt/pulls/3).
+The package adds the starter's build configuration, MIT notice and checks.
+See the [first root manifest](https://git.uibcdf.org/MolI/modelmt/src/commit/b20bb9f58626cc5c07db5c20d422f6611d266acb/pyproject.toml),
+the [current manifest](../pyproject.toml) and the [dependency review](optional_engine_review.md).
+The [first manifest comparison](https://git.uibcdf.org/MolI/MolSysSuite/issues/146#issuecomment-17834)
+identified four required suite libraries and one test tool to register.
+MolSysSuite tracks the review of the committed manifest, the optional
+MolSysMT route and removal of the temporary missing-manifest exception
+by 31 January 2027. Review dependency floors and the shared environment
+separately. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
+tracks verification of the source and installation.
+
+On 27 December 2026 the [central checker](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/77f67433c066895cfd35003777624856ca6762e4/devtools/scripts/check_repository.py)
+checked the source against published `policy-v1.6.0` (commit `698fbdfd`)
+with the admission above. It exited with status 1 and three outstanding
+[badge findings](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/77f67433c066895cfd35003777624856ca6762e4/devguide/repository_badges.md#forgejo-admission-review).
+The README shows the registered role and links directly to the MIT notice.
+
+| Finding | Available | Still needed |
+| --- | --- | --- |
+| `POLICY_BADGE` | [Policy workflow](../.github/workflows/molsyssuite-policy.yml) | Verified hosted workflow status endpoint |
+| `PYTHON_BADGE` | [Target matrix](../.github/workflows/ci.yml) and local Python 3.14 source checks | Installed evidence across the declared range |
+| `LICENSE_BADGE` | [License](../LICENSE) | Verified public image and destination |

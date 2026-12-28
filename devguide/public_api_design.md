@@ -1,95 +1,267 @@
-# Public API design
+# Using ModelMT from Python
 
-[Guide](README.md) · Illustrative Python only. No names are published APIs.
+[Guide](README.md) · Proposed interface for review · 27 December 2026
 
-See [native objects](native_objects.md) for the expected shape, identity,
-mutability and failure behavior of each return value. Here `mmt` is an
-illustrative import alias.
+**Start with the evidence you have.** Someone with a saved result can
+inspect it directly. Someone planning a calculation can first find a
+suitable model and check the cost and prerequisites. A domain component
+can take either path and pass on an exact reference to its evidence.
 
-## Open first, inspect, then project
+The Python below illustrates the **proposed** public interface. See
+[the working subset](offline.md) for the current `modelmt.experimental`
+namespace and its narrower signatures. The [four offline cases](evidence/model_cases.md) used existing
+tools and invented records. The [implementation plan](implementation_plan.md)
+starts with a structural reader and independent assessment. The broader
+operations below are questions for that design review.
 
-A common operation returns a scientific result. The user can select a
-candidate by identity and cross the molecular boundary explicitly.
-The caller supplies a verified manifest location and its expected digest.
-The example uses the [worked ledger](conceptual_data_model.md#worked-sample-ledger).
+## Open a saved prediction
+
+In the [three-slot example](conceptual_data_model.md#worked-sample-ledger),
+one slot failed and two candidates survived. The caller supplies the
+path and an independently retained digest, then chooses a candidate by ID.
 
 ```python
 import modelmt as mmt
 
 prediction = mmt.open_prediction(manifest, manifest_sha256=expected)
-ledger = prediction.outcomes
-models = prediction.candidates
+for row in prediction.outcomes:
+    print(row.slot, row.status, row.candidate_id, row.reasons)
+
 chosen_id = "r1-c2"
+field = prediction.get_confidence(candidate_id=chosen_id, metric="plddt")
 projection = prediction.to_molsys(candidate_id=chosen_id, return_report=True)
 molecular_system = projection["molecular_system"]
 projection_report = projection["report"]
 ```
 
-The choice of `chosen_id` is made by the caller. If the request has a
-single usable candidate, the default projection can return it directly.
-For multiple compatible candidates a full projection can preserve all
-of them in initial output order. A subset or a single candidate must be
-addressable explicitly. A heterogeneous collection requires a selection
-or a diagnostic. The initial view never silently picks a winner.
+The ID above belongs only to that example. The ledger includes missing
+and invalid slots even if `prediction.candidates` is empty. A projection
+with no usable coordinates fails with reasons. Multiple compatible
+candidates can be projected in caller order, including repeats. See the
+[worked trace](native_objects.md#worked-trace). Never select a winner by
+file order or assign confidence by position in the ledger.
+
+For a `molsysmt.structure_prediction@1` archive, delegate to
+[MolSysMT's reader](molecular_interchange.md#current-entry-point) with
+`return_report=True`. Use each valid row's `output_index` for both lists.
+This route loads coordinates and confidence during import. Expose that
+cost and decline work outside the budget. Metadata-only browsing of large
+archives needs a reader that supports it.
+
+### Ask how the reference changes the answer
 
 ```python
-field = prediction.get_confidence(candidate_id=chosen_id, metric="plddt")
 first = mmt.assess(projection, reference=copy_a, method=method, scope=scope)
 second = mmt.assess(projection, reference=copy_b, method=method, scope=scope)
 comparison = mmt.compare([first, second], coverage="common")
 ```
 
-Here `projection` includes the molecular system and its checked source
-report. The operation must verify their continued agreement. If coordinates
-change between calls, an unchanged report cannot certify the new model.
-A bare molecular input does not prove its source. When provenance is
-needed the assessment should accept the candidate reference and mapping
-directly, or an explicit link to the verified projection. Check the actual
-geometry before attaching any source confidence. An assessment without a
-verified link can still report direct observations.
+Verify the actual geometry against the projection report before using a
+source association. An edited MolSys can still be assessed on its own.
+Keep the two references and original denominators visible even if there
+is no common support. The [two-copy study](evidence/README.md) illustrates
+why. Neither operation needs a predictor.
 
-## Generate from supplied identities
+## Find and select a model
+
+Suppose a scientist wants a local method for a supplied protein sequence.
+The proposed [catalogue](model_catalogue.md) lists profiles because a
+model can have several tasks, implementations and readers.
 
 ```python
-request = mmt.check_request(sequence, engine="Boltz-2", **local_options)
-prediction, journal = mmt.predict_structure(request, return_recorda=True)
+choices = mmt.list_profiles(
+    task="structure_prediction",
+    representation="protein_sequence",
+    route="local_python",
+)
+for choice in choices:
+    print(choice.ref, choice.model, choice.outputs, choice.limitations)
 ```
 
-Checking a request should expose unresolved requirements and leave the
-inputs untouched. Recheck assets and capability at execution. Accept a
-sequence supplied directly, an unambiguous sequence form, or a single FASTA
-record under the first proposed profile. A sequence needs no accession.
-A structure must specify whether coordinates are input evidence or merely
-the carrier of a sequence. Additional copies require a declared joint task.
+Listing reads reviewed descriptions offline. It can return an empty
+sequence. A model name can narrow a search, for example
+`model="example/fold"` from the [invented history](architecture_cases.md#changing-the-weights).
+Each `ref` includes the profile owner, ID and revision. The caller or
+Praxis chooses one. A stored reference lets another caller use the same
+profile without searching or depending on listing order.
 
-## Specialist entry points
+```python
+profile = mmt.get_profile(chosen_ref)
+support = mmt.get_capabilities(profile)
+print(profile.model, profile.task, profile.route)
+print(support.readable, support.executable, support.reasons)
+```
+
+`get_profile` requires one exact reference. Give a diagnostic for an
+unknown or ambiguous choice, with the alternatives when available.
+`get_capabilities` checks only the requested route. Report description,
+readability, execution, permission and validation [separately](model_lifecycle.md#inspect-support-before-loading-anything).
+An unchecked condition stays unknown. A positive reader check says
+nothing about the availability of the producer. Neither call initializes
+a model, fetches assets or submits data.
+
+## Check a request and run it once
+
+```python
+def predict(sequence, profile, *, evidence, assets, limits):
+    checked = mmt.check_request(
+        sequence, profile=profile, evidence=evidence, assets=assets, limits=limits
+    )
+    if not checked.ready:
+        raise ValueError(checked.reasons)
+    return mmt.predict_structure(checked)
+```
+
+Here the caller chooses how to handle a refusal. `check_request` keeps the
+original request, the resolution so far and structured reasons. Inspect
+`checked.resolution` for the effective inputs, versioned implementation,
+asset roles, defaults, omissions and resource estimates. The profile
+defines accepted evidence and settings. For the [initial Boltz proposal](boltz.md#proposed-first-live-boundary)
+these include a local alignment checked against the supplied sequence.
+The example supplies no model assets and asserts no live support.
+
+For a single chain, a sequence or one FASTA record needs no accession.
+When a structure carries a sequence, require the role of its coordinates.
+A second participant requires a joint profile. A batch preserves repeated
+input occurrences. Reject an empty execution request, an ambiguous choice
+of weights or an unsupported representation. A missing prerequisite gives
+`ready=False` and identifies what needs attention. Checking performs no
+acquisition or inference.
+
+`mmt.run(checked)` would execute the task defined by the selected profile.
+`predict_structure` adds a structural task check and returns a `Prediction`
+through that same operation. Recheck mutable inputs, permissions, device
+limits and [verified asset bindings](model_lifecycle.md#resolve-and-verify-the-assets)
+before use. A stale check cannot authorize execution or change the model
+by following an updated alias. A new invocation requests a new run.
+A caller seeking an earlier result opens it explicitly.
+
+### Who releases the model?
+
+By default the call owns the load and release, including a whole batch.
+A result must remain usable after release. Count each provider dispatch
+and retry within the run. Record failures and any verified partial results.
+A provider that raises for the entire batch cannot promise partial outputs.
+
+For a profile that has demonstrated safe reuse, a component could request
+an explicit lifetime. The following is a separate alternative for **two**
+compatible, independently checked requests.
+
+```python
+def run_pair(first, second):
+    with mmt.load_model(first) as instance:
+        a = mmt.run(first, instance=instance)
+        b = mmt.run(second, instance=instance)
+    return a, b
+```
+
+Entering the context acquires one verified instance. Loading alone starts
+no run. Each call borrows the instance, verifies compatibility and resets
+request-specific state. Refuse a mismatched, closed or invalidated instance
+before dispatch. Never load a replacement implicitly. The owner releases
+on success, failure or cancellation. Initialization must clean up partial
+allocations. Preserve the original failure and report any cleanup failure.
+Keep this option unavailable until [isolation and release](model_lifecycle.md#lifetime-of-a-loaded-instance)
+are demonstrated. No global model cache is required.
+
+## Save a result and recover one output
+
+The caller chooses an ID from `result.outputs`. For a structural candidate
+this could be `prediction.candidates[chosen_id].output_id`. Keep the
+result and output IDs together even when two outputs have identical
+names, subjects or values.
+
+```python
+output = result.outputs[chosen_output_id]
+reference = (result.result_id, output.output_id)
+receipt = mmt.save_result(result, destination)
+```
+
+Keep the [receipt](archives.md#integrity-and-replay) in a trusted location.
+It records `manifest`, `manifest_sha256`, `result_id` and any external dependencies.
+Saving preserves the supplied result, original artifacts where permitted
+and verification limits. A failed write leaves no completed receipt.
+The receiver gets the current path, the retained digest, the reference
+and its own requirements for this use.
+
+```python
+def receive(manifest, expected, reference, *, task, definition, subject, scope):
+    result_id, output_id = reference
+    saved = mmt.open_result(manifest, manifest_sha256=expected)
+    if saved.result_id != result_id or saved.task != task:
+        raise ValueError("Unexpected result or task")
+    output = saved.outputs[output_id]
+    observed = (output.definition, output.subject, output.scope)
+    if observed != (definition, subject, scope):
+        raise ValueError("Unexpected output definition, subject or scope")
+    return output
+```
+
+This consumer checks the saved [reference](records.md#referring-to-an-exact-result)
+before interpreting a value. `outputs` is a read-only mapping of local
+IDs to descriptors. A missing key is an error. A known but unavailable
+field has a status and reason. A zero is a value. Here `definition` is
+versioned and `scope` includes the expected occurrence when applicable.
+Check units, masks, association evidence and limitations before use.
+A descriptor can refer to a bounded read of a verified artifact.
+
+`open_result` reopens a sealed result without the original runtime,
+weights, catalogue or network. A new read preserves its ID. A completed
+retry or corrected interpretation has its own ID linked to the prior
+result. `open_prediction` requires a structural result. For an external
+archive it performs an import and records the reader's checks. Opening
+a saved ModelMT prediction preserves that earlier import. The archive
+test exercises MolSysMT's existing format. The proposed save and reopen
+operations define no new file format.
+
+### What a specialist would check
+
+| Caller | Evidence to request | Decision left to the caller |
+| --- | --- | --- |
+| PeptideMT | Parent and proposed identity, constraints and associated structures | Decide whether a proposal fits the design brief. Two structures of one child count as one proposal. |
+| BindingMT | Joint task, partner occurrences, candidate ID, atom maps and directed pair fields | Reject switched partners or retain an unresolved assignment. Interpret binding separately. |
+| ProteinMT | Model revision, layer, token map and positional coverage | Decide whether two of three positions suffice. Equal pooled vectors can hide different local values. |
+| ViableMT | Execution, input occurrence, evaluated state and native endpoint definition | Decide which fields apply. Preserve eight saved results even when their native IDs repeat. |
+
+These are [proposed exchanges](boundaries.md). The [ViableMT evidence](evidence/model_cases.md#reading-outputs-without-coordinates)
+uses its existing public reader. A caller can also pass a verified object
+in memory and check the same references without a save cycle. ModelMT
+needs no import of a caller's analysis modules.
+
+## Technology modules and diagnostics
 
 ```python
 boltz_result = mmt.boltz.open_prediction(boltz_source, profile=boltz_profile)
 af_result = mmt.alphafold.open_prediction(af_source, profile=af_profile)
 ```
 
-A specialist module can expose its own request type, capability checks,
-native evidence and an explicit `predict` operation when supported.
-A common request and its equivalent specialist request must resolve to
-the same implementation and settings. They are alternative ways to invoke
-a method. Calling both live would create two runs. Tests should observe
-dispatch through a recording substitute.
+These imports concern original files supplied with their source evidence.
+Preserve unknown history. A technology module can expose native controls
+outside the shared task. Compare common and specialist calls on equivalent
+inputs with a [recording substitute](provider_comparison.md#worked-substitution-on-paper).
+Require equal effective settings and the same planned dispatches per call.
+Calling both live would create two runs.
 
-## Return and failure conventions
+The scientific result includes outcomes and limitations without a flag.
+`return_report=True` on projection adds the mapping report.
+`return_recorda=True` on an instrumented operation would return
+`(ordinary_result, journal)`. Retain [typed diagnostics](provenance.md)
+for unsupported options, incompatible versions, verification failures and
+runtime errors. An invalid source row may be evidence in an import.
+Corruption of an already sealed artifact must fail verification.
 
-- The prediction record is the primary product. Inspecting its ledger
-  needs no report flag. The result may contain zero usable candidates.
-- The molecular projection returns a MolSys by default. A proposed
-  `return_report=True` adds the projection report. A projection with
-  no usable output must provide explicit diagnostics.
-- Optional `return_recorda=True` would return the ordinary result and
-  the actual operation record. The diagnostic report and execution
-  journal remain separate. See [provenance](provenance.md).
-- Reject corrupt archives, ambiguous identifiers and unsupported inputs
-  at the appropriate boundary. Use structured diagnostics with enough
-  context to recover. Avoid empty arrays masquerading as successful evidence.
+## Checks before publishing names
 
-Names, convenience accessors and typing are open to review. The first
-acceptance check is the path through a saved result, including the
-no-valid-candidate case, before freezing an inference signature.
+- Use the [four-slot archive](evidence/model_cases.md#reading-the-structural-records)
+  to recover slots `2, 1, 2`, the real zero and the absent field. Repeat
+  with zero usable candidates and a corrupted manifest.
+- Use [two issuers and a moving alias](architecture_cases.md#changing-the-weights)
+  to test ambiguous selection, a changed asset after checking and reopening
+  without any current catalogue. Require zero dispatches on refusal.
+- In the two-request example count one load, two successful runs and one
+  release. Repeat with cancellation, failed initialization, a changed
+  binding and a second call after release.
+- Ask an independent consumer to reject the wrong saved result even when
+  the output ID and value match. Repeat with a different task and the
+  [earlier partial result](architecture_cases.md#reopening-a-partial-result).
+  Record which operations the consumer actually needs before fixing names.

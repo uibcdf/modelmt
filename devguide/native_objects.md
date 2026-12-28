@@ -1,18 +1,43 @@
 # Proposed native objects and their contracts
 
-[Guide](README.md) · Design for review, no importable package
+[Guide](README.md) · Design for review · [Implemented subset](offline.md)
 
-The first product is a prediction that can be inspected without a runtime
-and an assessment that can be made without a prediction. A user who only
-needs coordinates should obtain an ordinary MolSys. The following Python
+The first delivery would let a user inspect a prediction without a runtime
+and assess a structure without a prediction. A user who only needs
+coordinates should obtain an ordinary MolSys. The following Python
 names make a proposal testable. They do not commit the project to a class
 for every concept or a particular serialization.
+
+In the [conceptual architecture](architecture.md), `Prediction` plays the
+role of a structural task result. `PredictionRequest` would keep the
+scientist's request and its resolution separately identifiable. A
+`Candidate` identifies one structural output within the prediction.
+These relationships imply no shared Python superclass or mandatory
+structural fields for other tasks.
+
+## What the Python examples share
+
+The [proposed calls](public_api_design.md) use a profile description, a
+checked request and a result. Each can be inspected without keeping a
+loaded model alive.
+
+| Expression | Contract |
+| --- | --- |
+| `profile.ref` | Owner, profile ID and revision. `profile.model` retains the separate model identity and any limits on what the reader can establish. |
+| `checked.request` and `checked.resolution` | Caller intent and the effective selection so far. `checked.ready` and `checked.reasons` report whether the prerequisites were met at check time. |
+| `result.result_id` | Immutable identity of this result. `task`, versioned `definition`, `origin`, `outcomes` and `limitations` describe what it contains. |
+| `result.outputs[output_id]` | One named output with its local ID, definition, subject, scope, status, association evidence and value or artifact reference. Unknown IDs fail. |
+
+In a structural result `prediction_id` is the same identity as `result_id`.
+Each candidate links to its corresponding output through `output_id`.
+Use the candidate ID for molecular selection and the [output reference](records.md#referring-to-an-exact-result)
+for interchange. A request-level field can be an output with no candidate.
 
 ## Public objects
 
 | Proposed type | What one instance represents | Essential access and invariants |
 | --- | --- | --- |
-| `Prediction` | One imported or generated structural result, including an interrupted result | `prediction_id`, `origin`, optional `request`, `outcomes`, `candidates`, `artifacts` and provider evidence. Opening must not read all coordinates or dense fields merely to list samples. |
+| `Prediction` | One imported or generated structural result, including an interrupted result | `prediction_id`, `origin`, optional `request`, `outcomes`, `candidates`, `artifacts` and provider evidence. State the cost of opening the source. |
 | `Candidate` | One identified structural proposal | `candidate_id`, `source_ids`, `geometry_ref`, `scope`, `status`, `reasons` and links to native evidence. No valid geometry is implied by a source label. |
 | `Assessment` | A method-specific interpretation of a particular geometry on a declared scope | `assessment_id`, subject and reference identities, `method`, `scope`, `coverage`, `observations`, `limitations` and consumed evidence. A different reference gives a different assessment. |
 | `Comparison` | A contrast between identified assessments | Ordered inputs, endpoint, effective common scope, original denominators, deltas, ties, incompatible entries and reasons. A missing common scope can be a useful result. |
@@ -62,7 +87,13 @@ See [records](records.md) and [archives](archives.md).
   artifacts were checked. Before using a lazy payload verify its identity
   and axes. A changed file cannot become the old measurement by keeping
   its name. Record which checks the reader can perform independently.
-- Treat source records as immutable. Editing a returned MolSys must not
+- Offer metadata-only listing where the reader supports it.
+  [Import through MolSysMT](public_api_design.md#open-a-saved-prediction)
+  currently materializes each valid candidate and its confidence. Check
+  the full cost or decline the import before decoding. Listing the
+  resulting ledger should never decode the source again.
+- Treat source records as immutable. A [later revision](architecture_cases.md#reopening-a-partial-result)
+  gets a new `prediction_id` and links to the old result. Editing a returned MolSys must not
   edit the prediction, another projection or a repeated structure. A
   caller should be able to discard that molecular view and reopen the
   same candidate with the original coordinates.

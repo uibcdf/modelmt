@@ -1,24 +1,67 @@
 # First implementation plan
 
-[Guide](README.md) · Suggested order after review
+[Guide](README.md) · Milestones and outstanding checks
+
+Milestones 1–4 cover structural prediction and assessment. The broader
+[mission](charter.md) also raises questions about models that produce
+other kinds of results. Review those questions before generalizing the
+structural interfaces.
 
 ## 0. Resolve ownership and establish the repository baseline
 
-Review [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1) and
-[MolSysSuite #146](https://git.uibcdf.org/MolI/MolSysSuite/issues/146).
-Confirm maintainers, scope, classification and guide relationships.
-Record any revised boundary for [MolSysMT #755](https://git.uibcdf.org/MolI/molsysmt/issues/755)
-and [BindingMT #55](https://git.uibcdf.org/MolI/bindingmt/issues/55).
+The [suite decision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#modelmt)
+admitted ModelMT and accepted the two offline profiles for development.
+ModelMT owns provider implementations, prediction evidence and method
+validation. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
+tracks local review.
+Resolve the [open decision on single-chain prediction](boundaries.md#open-decision-on-single-chain-prediction)
+with [MolSysMT #755](https://git.uibcdf.org/MolI/molsysmt/issues/755).
+Record the agreed division of work for joint predictions with
+[BindingMT #55](https://git.uibcdf.org/MolI/bindingmt/issues/55).
 Existing consumers must remain usable during review.
 
-After admission, generate the [official starter](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/e0685579f48ba90cfea17d23f1df297fd62957cc/devguide/new_component_starter_kit.md)
-in a clean stage against the applicable published policy and admission
-commit. Review the difference before integrating with this history.
+Start with the [priorities and their sources](engine_inventory.md#where-the-priorities-come-from).
+Describe the Boltz-2 archive and the AlphaFold DB entry using the same
+[catalogue questions](model_catalogue.md#what-a-lookup-should-return).
+Keep the original export, a deposited entry, an existing reader and a
+proposed executor distinct. Explain any unknowns. Check that a user
+can find the relevant evidence without invoking a runtime.
+
+Use the [scope exercise](scope_review.md#the-next-review-exercise) to
+compare a saved prediction for a supplied identity, a proposal of a new
+identity and a property result. The [architecture cases](architecture_cases.md)
+give expected counts and failure conditions for this review. Record
+which checks can use existing tools, which require model-specific
+knowledge and which belong to a domain specialist. For each proposed
+shared operation, name the users, the validation owner and the cost
+of maintaining the integration.
+Bring the wider scope to the suite review separately from the decision
+on the first structural delivery.
+
+The [four-case comparison](evidence/model_cases.md) recovered input
+occurrences, batch positions, native values and the specialist's subset
+from eight saved ViableMT profiles. Preserve this example as a check
+against conflating results with the same native identifier. The Boltz-2
+archive and representation cases still need original provider outputs.
+Before choosing common types, test the [proposed references](public_api_design.md#save-a-result-and-recover-one-output)
+with an independent consumer and check the separate identity-proposal case.
+Keep the structural milestones below independently reviewable.
+
+The [package foundation](development.md#package-adoption) uses the
+official starter. The [suite dependency review](https://git.uibcdf.org/MolI/MolSysSuite/issues/146#issuecomment-17834)
+tracks the first manifest and removal of its temporary exception.
 Use the central guide synchronizer for adopted relationships. Verify
 the import, test tools, dependency metadata and packaged artifacts in
 the supported profile before claiming a runnable package.
 
 ## 1. Deliver one verified offline path with a scientific comparison
+
+**In progress.** The [source implementation](offline.md) supports
+single-candidate projection, readback and a mapped distance assessment.
+The [integration cases](evidence/test_profiles.py) exercise both through
+the reviewed MolSysMT checkout. An original provider export, independent
+consumer validation and installation with a clean dependency closure
+are still required.
 
 Consume an existing single-chain manifest through the public MolSysMT
 reader. Preserve the manifest and digest. Build candidate records through
@@ -28,7 +71,9 @@ Supply an example that opens a moved archive without the engine.
 Use the [proposed objects](native_objects.md) to test selection by ID,
 repeated projections and a missing slot. Apply the [taxonomy](model_taxonomy.md)
 to separate verified provider identity from unknown training or weight
-details. Require explicit evidence for every asserted identity.
+details. Verify that [opening a saved result](architecture.md#two-ways-to-obtain-a-result)
+does not resolve a current alias or require the original checkpoint.
+Require explicit evidence for every asserted identity.
 
 In the same milestone, assess a supplied structural model without requiring
 a provider record. Contrast a local and a relational endpoint and attach
@@ -78,10 +123,13 @@ with at least one affected result and one unaffected sibling.
 
 ## 4. Qualify a first local engine separately
 
-Review [Boltz](boltz.md) first. Establish the environment, assets, rights,
-offline behavior, site allocation and time limits. Compare the effective
-requests through common and specialist APIs using a recording substitute
-before a live run. Preserve all actual outputs and failed slots. Record
+Review [Boltz](boltz.md) first. Start from the [local environment check](development.md#what-can-we-develop-on-ixtlilton).
+Establish the environment, assets, rights, offline behavior, site
+allocation and time limits. Use a recording substitute to compare the
+effective requests through common and specialist APIs before a live run.
+Test a [change of weights](architecture_cases.md#changing-the-weights)
+between preflight and execution, and a partial retry under the original
+resolution. Preserve all actual outputs and failed slots. Record
 precision and variation under repeated conditions and read back on a
 machine without the engine.
 
