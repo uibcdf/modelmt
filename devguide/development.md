@@ -45,11 +45,13 @@ adds four [integration checks](evidence/test_profiles.py) and five
 Ordinary pytest also runs three launcher regressions,
 four [collection checks](collective_analysis.md) and five
 [synthetic life cycle checks](evidence/test_lifecycle.py).
+The [optional capture comparison](optional_engine_review.md#editable-reader-check)
+runs separately from the dedicated replay and needs Recorda.
 
 | Optional input for ordinary pytest | Checks skipped if unset |
 | --- | --- |
 | `MODELMT_SAMPLE` | Four original-file checks, one ModelMT comparison and the standalone consumer using the Sabueso capture |
-| `MODELMT_MOLSYSMT` | Four archive checks using the pinned MolSysMT staging command |
+| `MODELMT_MOLSYSMT` | Four archive checks using the pinned MolSysMT staging command and one optional Recorda comparison |
 | `MODELMT_VIABLEMT` | One batch check requiring the pinned ViableMT receipt and eight retained profiles |
 
 A configured path with missing or changed inputs fails its check. The

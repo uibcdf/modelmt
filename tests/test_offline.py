@@ -15,8 +15,20 @@ from modelmt.experimental.assessment import _compare
 from modelmt.experimental.prediction import _receive
 
 
+def _check_in_fresh_process(code, *args):
+    flags = ["-P"] if sys.flags.safe_path else []
+    result = subprocess.run(
+        [sys.executable, *flags, "-B", "-c", code, *args],
+        text=True,
+        capture_output=True,
+        timeout=20,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+
 def test_optional_route_stays_off_until_requested():
-    code = """
+    _check_in_fresh_process("""
 import sys
 from modelmt import experimental as mmt
 from modelmt.exceptions import MissingReaderError
@@ -29,15 +41,39 @@ except MissingReaderError as error:
     assert 'pip install' not in str(error) and 'conda install' not in str(error)
 else:
     raise AssertionError('Expected a missing reader diagnostic')
-"""
-    result = subprocess.run(
-        [sys.executable, *(["-P"] if sys.flags.safe_path else []), "-c", code],
-        text=True,
-        capture_output=True,
-        timeout=20,
-        check=False,
+""")
+
+
+def test_discoverable_reader_preserves_missing_internal_import(tmp_path):
+    package = tmp_path / "molsysmt"
+    package.mkdir()
+    (package / "__init__.py").write_text("import molsysmt._missing_test_backend\n")
+    _check_in_fresh_process(
+        """
+import sys
+from importlib.util import find_spec
+from pathlib import Path
+import pytest
+from modelmt import experimental as mmt
+
+sys.path.insert(0, sys.argv[1])
+assert Path(find_spec("molsysmt").origin) == Path(sys.argv[1]) / "molsysmt/__init__.py"
+support = mmt.get_capabilities("modelmt/boltz-2-archive@1")
+assert support.reader_discoverable is True and support.readable is None
+assert support.reasons == ("reader_and_files_unchecked",)
+assert "molsysmt" not in sys.modules
+
+with pytest.raises(ModuleNotFoundError) as archive:
+    mmt.open_prediction("unused", manifest_sha256="a" * 64)
+with pytest.raises(ModuleNotFoundError) as assessment:
+    mmt.assess(
+        object(), reference=object(), model_id="a", reference_id="b",
+        mapping=[mmt.SiteMatch("s", 0, 0, "r")],
     )
-    assert result.returncode == 0, result.stderr
+assert archive.value.name == assessment.value.name == "molsysmt._missing_test_backend"
+""",
+        str(tmp_path),
+    )
 
 
 @pytest.fixture

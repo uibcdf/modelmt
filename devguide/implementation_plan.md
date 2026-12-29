@@ -136,11 +136,15 @@ Use that comparison to decide [what belongs in Boltz](#decide-which-family-opera
 
 ### Verify an installed reader
 
+The [editable reader check](optional_engine_review.md#editable-reader-check)
+preserved the original import error for a broken package and verified
+that optional capture left the imported result unchanged. Repeat these
+controls for the installed combination.
+
 Record the exact ModelMT wheel, dependency versions, reader revision and
 test results from a clean environment outside the source checkout.
 Exercise import, relocation, projection and assessment
-with no predictor or network. Check that optional Recorda capture leaves
-the scientific result unchanged. Distinguish an absent reader, a broken
+with no predictor or network. Distinguish an absent reader, a broken
 installation and a corrupt payload. Keep [installation claims](optional_engine_review.md#checks-and-limits)
 limited to the combinations actually tested.
 

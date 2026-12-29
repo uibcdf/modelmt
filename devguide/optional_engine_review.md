@@ -46,8 +46,9 @@ attribution again before adding any provider invocation.
   raised `MissingReaderError`. The [integration checks](evidence/test_profiles.py)
   preserve MolSysMT's own format errors on a digest mismatch or payload
   change. The [clean wheel check](evidence/boltz_python.md#isolated-cpu-checks)
-  also raised `MissingReaderError` with MolSysMT absent. A broken
-  installation test remains open.
+  also raised `MissingReaderError` with MolSysMT absent. The
+  [import failure control](#editable-reader-check) exercises a discoverable
+  Python package with a missing internal module.
 * With `return_recorda=True` on the four-slot fixture, MolSysMT recorded
   `offline_read`, the supplied digest, external verification, two valid
   entries, one missing and one invalid. ModelMT returns this operation
@@ -74,3 +75,53 @@ Sabueso stays a study dependency. An original Boltz-2 export, a clean
 installation with the reader and receiving evidence from another component
 remain open. The [Boltz comparison](evidence/boltz_python.md)
 covers dependency resolution, CPU imports, CLI help and upstream tests.
+
+## Editable reader check
+
+On 28 December 2026 the MolSysMT checkout advanced from
+[`942c8483`](https://git.uibcdf.org/MolI/molsysmt/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1)
+to [`673ea0466`](https://git.uibcdf.org/MolI/molsysmt/commit/673ea04666748dedeb780a40927e18adf67f7839).
+The editable installation in `MolI_dev@3.14` reported
+`0.23.0+1045.gbe9aadc06` both times. A fresh interpreter loaded the
+updated checkout. `Prediction.reader_version` copies MolSysMT's version
+string. Record the import location, Git revision and local changes
+separately when reproducing a development result.
+
+From the ModelMT repository root with sibling editable checkouts, use
+
+```bash
+python -I -B -c 'import molsysmt as m; print(m.__file__, m.__version__)'
+git -C ../molsysmt rev-parse HEAD
+git -C ../molsysmt status --short
+```
+
+Verify that the imported package belongs to the checkout being inspected.
+The [reader](https://git.uibcdf.org/MolI/molsysmt/src/commit/673ea04666748dedeb780a40927e18adf67f7839/molsysmt/build/load_structure_prediction.py)
+and [archive script](https://git.uibcdf.org/MolI/molsysmt/src/commit/673ea04666748dedeb780a40927e18adf67f7839/devtools/scripts/archive_structure_prediction.py)
+retained identical bytes across the update. Both were also present at
+the [0.25.0 source tag](https://git.uibcdf.org/MolI/molsysmt/src/commit/a1643f633df698094d1283d4069e87c6deb0a9e7/devguide/development_plan_0_24_0.md#source-tag-validation-decision-for-0250).
+These observations describe source files. Testing a separately installed
+reader in a clean environment remains open.
+
+Two controls exercise the public operations without a predictor.
+
+- [Discovery and import](../tests/test_offline.py) run in a fresh process
+  with a temporary `molsysmt` package whose internal import fails.
+  Discovery succeeds and readability stays unknown. Both `open_prediction`
+  and `assess` preserve the missing submodule's name in `ModuleNotFoundError`.
+- [Optional capture](evidence/test_reader_capture.py) compares the same
+  synthetic archive with and without `return_recorda=True`. With
+  [Recorda 0.3.3](https://git.uibcdf.org/MolI/recorda/commit/90017534c0d4019111f143f5b25c0301a901bb5a),
+  the operation reopened from a temporary journal. Its external pin
+  and counts matched. Both reads retained the same result ID, report,
+  mappings, coordinates, confidence fields and missing values.
+
+Run both checks with the reviewed MolSysMT checkout and Recorda available.
+Confirm that both pass. A skipped capture provides no evidence for Recorda.
+
+```bash
+export MODELMT_MOLSYSMT=../molsysmt
+python -B -m pytest --receptor=llm \
+  tests/test_offline.py::test_discoverable_reader_preserves_missing_internal_import \
+  devguide/evidence/test_reader_capture.py::test_recorda_capture_preserves_import
+```
