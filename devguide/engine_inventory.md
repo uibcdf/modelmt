@@ -1,6 +1,6 @@
 # Technology inventory and selection
 
-[Guide](README.md) · [Experimental model catalogue](model_catalogue.md) · Review updated 27 December 2026
+[Guide](README.md) · [Experimental model catalogue](model_catalogue.md) · Review updated 28 December 2026
 
 Use the [taxonomy](model_taxonomy.md) to distinguish scientific methods,
 software implementations, model parameters and structural candidates.
@@ -26,6 +26,20 @@ The [Tamarind Bio inventory](tamarind_inventory.md) preserves eight tool
 or variant names in one article and eleven production labels in another,
 plus related names. Counts describe those sources. Labels can overlap,
 refer to a workflow or leave the release unspecified.
+
+## Methods requested by PeptideMT
+
+The [15 method records](peptidemt_inventory.md) answer
+[ModelMT #12](https://git.uibcdf.org/MolI/modelmt/issues/12). ModelMT
+maintains the method references and catalogue decisions. PeptideMT
+interprets the peptide evidence. Each record links its primary source
+and identifies the evidence still needed for a particular operation.
+
+| Decision | Methods |
+| --- | --- |
+| Retain the three existing profiles | [Boltz-2](peptidemt_inventory.md#boltz-2) |
+| Defer until a specific operation has evidence | [AlphaFold 3](peptidemt_inventory.md#alphafold-3), [BoltzGen](peptidemt_inventory.md#boltzgen), [CAMP](peptidemt_inventory.md#camp), [DiffPepBuilder](peptidemt_inventory.md#diffpepbuilder), [PepFlow (Li et al., ICML 2024)](peptidemt_inventory.md#pepflow), [PepGLAD](peptidemt_inventory.md#pepglad), [PepMLM](peptidemt_inventory.md#pepmlm), [Peptriever](peptidemt_inventory.md#peptriever), [ProteinMPNN](peptidemt_inventory.md#proteinmpnn), [RFdiffusion](peptidemt_inventory.md#rfdiffusion) |
+| Keep the workflow as provenance | [BindCraft](peptidemt_inventory.md#bindcraft), [EvoBind2](peptidemt_inventory.md#evobind2), [PepPrCLIP](peptidemt_inventory.md#pepprclip), [RFpeptides](peptidemt_inventory.md#rfpeptides) |
 
 ## Structural priorities from 15 December
 

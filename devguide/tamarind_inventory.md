@@ -74,6 +74,10 @@ concern software development. They add no structural model to the table.
 
 ## How to use this list
 
+The [PeptideMT inventory](peptidemt_inventory.md) revisits the catalogue
+decisions for AlphaFold 3, BindCraft, Boltz-2, BoltzGen and RFdiffusion
+with primary sources. The counts above still describe the original articles.
+
 For any proposed integration, link the [method and implementation](model_taxonomy.md)
 to a concrete scientific question and an example with independently
 checkable evidence. Record the status in the [technology inventory](engine_inventory.md).

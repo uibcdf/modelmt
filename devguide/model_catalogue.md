@@ -11,6 +11,10 @@ and permission to use them.
 ## Browse and select a profile
 
 The [inventory](engine_inventory.md) records technologies to investigate.
+Of the [15 methods requested by PeptideMT](peptidemt_inventory.md),
+only [Boltz-2](peptidemt_inventory.md#boltz-2) has profiles here.
+An empty search for another method means the catalogue has no matching
+profile. It says nothing about the availability of software elsewhere.
 The [catalogue](../modelmt/experimental/profiles.py) includes only profiles
 with a recorded observation. Each profile describes one task, representation
 and route. For example, to find saved results that may contain predicted

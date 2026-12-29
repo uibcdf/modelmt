@@ -50,6 +50,7 @@ or public release. See the [starter license notice](LICENSE).
 - [Which Boltz implementations support Python 3.14?](devguide/evidence/boltz_python.md)
 - [What would ModelMT do?](devguide/charter.md)
 - [Which models are under consideration, and why Boltz-2 and AlphaFold first?](devguide/engine_inventory.md)
+- [Which of the 15 methods requested by PeptideMT have ModelMT profiles?](devguide/peptidemt_inventory.md)
 - [How can eight saved results share four identifiers?](devguide/evidence/model_cases.md#reading-outputs-without-coordinates)
 - [How can I find a model profile for my task?](devguide/model_catalogue.md)
 - [How can I check a local copy of model assets?](devguide/assets.md)
