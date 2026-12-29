@@ -40,7 +40,7 @@ the environments.
 The [study replay](evidence/README.md) requires six reference checks
 under the import and socket diagnostic. The [model cases](evidence/model_cases.md#reproduction)
 add three. The [experimental package](offline.md#reproduce-the-controls)
-adds four [integration checks](evidence/test_profiles.py) and five
+adds five [integration checks](evidence/test_profiles.py) and five
 [consumer controls](evidence/test_consumer.py).
 Ordinary pytest also runs three launcher regressions,
 four [collection checks](collective_analysis.md) and five
@@ -51,7 +51,7 @@ runs separately from the dedicated replay and needs Recorda.
 | Optional input for ordinary pytest | Checks skipped if unset |
 | --- | --- |
 | `MODELMT_SAMPLE` | Four original-file checks, one ModelMT comparison and the standalone consumer using the Sabueso capture |
-| `MODELMT_MOLSYSMT` | Four archive checks using the pinned MolSysMT staging command and one optional Recorda comparison |
+| `MODELMT_MOLSYSMT` | Five archive checks using the pinned MolSysMT staging command and one optional Recorda comparison |
 | `MODELMT_VIABLEMT` | One batch check requiring the pinned ViableMT receipt and eight retained profiles |
 
 A configured path with missing or changed inputs fails its check. The

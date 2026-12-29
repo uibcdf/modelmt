@@ -1,6 +1,6 @@
 # Inspect and compare saved structures
 
-[Guide](README.md) · Experimental source operations · 27 December 2026
+[Guide](README.md) · Experimental source operations · Updated 28 December 2026
 
 Run these examples from the repository root in the [reviewed development
 environment](evidence/model_cases.md#reproduction) with the
@@ -143,10 +143,10 @@ export MODELMT_MOLSYSMT=../molsysmt
 python -B -m devguide.evidence.replay_offline --with-modelmt
 ```
 
-This checks six reference observations, [four source integrations](evidence/test_profiles.py)
+This checks six reference observations, [five source integrations](evidence/test_profiles.py)
 and [five consumer controls](evidence/test_consumer.py), including the
 [offline request audit](requests.md#audit-one-request-across-four-checks).
-Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all eighteen.
+Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all nineteen.
 See [ModelMT #9](https://git.uibcdf.org/MolI/modelmt/issues/9) for the
 deposit checks and [ModelMT #10](https://git.uibcdf.org/MolI/modelmt/issues/10)
 for the [saved reference check](evidence/README.md#saved-sample-references).
@@ -154,6 +154,9 @@ for the [saved reference check](evidence/README.md#saved-sample-references).
 * A reordered synthetic archive preserved two valid candidates, one
   missing and one invalid outcome. A second archive retained all four
   missing slots. Changing the pinned manifest or a payload failed the read.
+* [Comparison with pre-archive evidence](evidence/README.md#associations-before-archiving)
+  detected swapped confidence files and a transposed PAE array even when
+  each archive passed its own integrity checks.
 * For the [same deposited model](evidence/README.md) the two 1TCD references
   supplied 6,612 and 6,548 pairs. The local score changed by over five
   points at 30 of 248 sites.

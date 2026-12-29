@@ -7,10 +7,10 @@ inspect it directly. Someone planning a calculation can first find a
 suitable model and check the cost and prerequisites. A domain component
 can take either path and pass on an exact reference to its evidence.
 
-The [catalogue](#find-and-select-a-model), [request check](#check-a-request-and-run-it-once)
-and [archive inspection](#technology-modules-and-diagnostics) examples
-use `modelmt.experimental`. The other Python examples illustrate the
-**proposed** public interface. See also
+The [saved prediction](#open-a-saved-prediction), [catalogue](#find-and-select-a-model),
+[request check](#check-a-request-and-run-it-once) and [archive inspection](#technology-modules-and-diagnostics)
+examples use `modelmt.experimental`. Examples using `mmt` below illustrate
+the **proposed** public interface. See also
 [offline operations](offline.md), [asset verification](assets.md),
 [request checks](requests.md) and [provider inspection](providers.md)
 for the current `modelmt.experimental` namespace and its narrower
@@ -48,41 +48,55 @@ that joint request.
 
 ## Open a saved prediction
 
-In the [three-slot example](conceptual_data_model.md#worked-sample-ledger),
-one slot failed and two candidates survived. The caller supplies the
-path and an independently retained digest, then chooses a candidate by ID.
+The current [single-chain reader](offline.md#inspect-a-saved-single-chain-archive)
+accepts a local `molsysmt.structure_prediction@1` archive for Boltz-2.
+Keep the manifest SHA-256 independently of the archive. The sender
+also records `(prediction.result_id, candidate_id)` for the selected
+candidate. A receiver can check that reference before using a value.
+
+```python
+import modelmt.experimental as api
+
+
+def receive_prediction(manifest, expected_sha256, reference):
+    result_id, candidate_id = reference
+    prediction = api.open_prediction(manifest, manifest_sha256=expected_sha256)
+    if prediction.result_id != result_id:
+        raise ValueError("Unexpected result")
+    for row in prediction.outcomes:
+        print(row.slot, row.source_id, row.status, row.candidate_id, row.reasons)
+    field = prediction.get_confidence(candidate_id=candidate_id, metric="plddt")
+    projection = prediction.to_molsys(candidate_id=candidate_id, return_report=True)
+    return prediction, field, projection
+```
+
+Only valid slots have a usable `row.candidate_id`. To inspect an import with no
+usable coordinates, read `prediction.outcomes` directly after opening
+it. Missing, failed and invalid slots retain their source IDs and reasons.
+[MolSysMT's reader](molecular_interchange.md#current-entry-point) loads
+all valid coordinates and confidence fields on import.
+Each projection copies one candidate into `projection["molecular_system"]`.
+Its `projection["report"]` links that geometry to the source output.
+The [multi-candidate projection](native_objects.md#worked-trace) remains
+a design example.
+
+The result ID identifies this import. Keep the reader revision and
+`prediction.report["provenance"]`, which can be `None`. Passing
+`return_recorda=True` to `open_prediction` returns the prediction and
+a [record of the read](optional_engine_review.md#editable-reader-check).
+The original model run can remain unknown. See the
+[relocation and substitution checks](evidence/README.md#saved-sample-references).
+
+### Ask how the reference changes the answer
+
+Today's [assessment](offline.md#compare-explicitly-mapped-sites) takes
+two single-frame systems, their identifiers and explicit site matches.
+The projection-based calls and shared coverage comparison below are
+**proposed**.
 
 ```python
 import modelmt as mmt
 
-prediction = mmt.open_prediction(manifest, manifest_sha256=expected)
-for row in prediction.outcomes:
-    print(row.slot, row.status, row.candidate_id, row.reasons)
-
-chosen_id = "r1-c2"
-field = prediction.get_confidence(candidate_id=chosen_id, metric="plddt")
-projection = prediction.to_molsys(candidate_id=chosen_id, return_report=True)
-molecular_system = projection["molecular_system"]
-projection_report = projection["report"]
-```
-
-The ID above belongs only to that example. The ledger includes missing
-and invalid slots even if `prediction.candidates` is empty. A projection
-with no usable coordinates fails with reasons. Multiple compatible
-candidates can be projected in caller order, including repeats. See the
-[worked trace](native_objects.md#worked-trace). Never select a winner by
-file order or assign confidence by position in the ledger.
-
-For a `molsysmt.structure_prediction@1` archive, delegate to
-[MolSysMT's reader](molecular_interchange.md#current-entry-point) with
-`return_report=True`. Use each valid row's `output_index` for both lists.
-This route loads coordinates and confidence during import. Expose that
-cost and decline work outside the budget. Metadata-only browsing of large
-archives needs a reader that supports it.
-
-### Ask how the reference changes the answer
-
-```python
 first = mmt.assess(projection, reference=copy_a, method=method, scope=scope)
 second = mmt.assess(projection, reference=copy_b, method=method, scope=scope)
 comparison = mmt.compare([first, second], coverage="common")
@@ -237,6 +251,10 @@ are demonstrated. No global model cache is required.
 
 ## Save a result and recover one output
 
+**Proposal.** Neither `save_result` nor `open_result` is available.
+Use the [experimental reader](#open-a-saved-prediction) for the supported
+structural archive. There is no generic reader for another component's report.
+
 The caller chooses an ID from `result.outputs`. For a structural candidate
 this could be `prediction.candidates[chosen_id].output_id`. Keep the
 result and output IDs together even when two outputs have identical
@@ -327,6 +345,11 @@ Reordering the manifest and pinning the changed bytes produces a different
 import even if the candidate ID and value survive. Check the result ID
 before using the local key. The receiver performs this check before
 requesting any confidence field. Lookups use the already loaded result.
+
+To detect a mistake that predates the manifest, the [source comparison](evidence/README.md#associations-before-archiving)
+uses a separate record of the expected files, maps and values. The
+comparison is specific to the example. An archive digest alone cannot
+establish the original sample associations.
 
 ### When would Boltz need its own operation?
 

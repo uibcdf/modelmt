@@ -58,6 +58,9 @@ Trace direction and representation through the pinned
 [confidence implementation](https://github.com/jwohlwend/boltz/blob/v2.2.1/src/boltz/model/loss/confidencev2.py)
 and [mmCIF writer](https://github.com/jwohlwend/boltz/blob/v2.2.1/src/boltz/data/write/mmcif.py).
 For any new revision check original files and an asymmetric example again.
+The [offline control](evidence/README.md#associations-before-archiving)
+uses invented files to test a confidence exchange and a PAE transpose
+before archiving. It leaves the original export review open.
 
 ## Proposed first live boundary
 

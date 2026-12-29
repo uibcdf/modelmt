@@ -51,15 +51,16 @@ The [standalone consumer](#standalone-consumer) adds four more to the
 same option. The original six checks remain independent of the ModelMT
 implementation.
 
-The [saved reference check](#saved-sample-references) and [request audit](#request-audit)
-joined the `--with-modelmt` selection on 28 December 2026.
+The [saved reference check](#saved-sample-references), [source comparison](#associations-before-archiving)
+and [request audit](#request-audit) joined the `--with-modelmt` selection
+on 28 December 2026.
 
 | Options | Required cases |
 | --- | ---: |
 | Default | 6 |
 | `--with-model-cases` | 9 |
-| `--with-modelmt` | 15 |
-| Both | 18 |
+| `--with-modelmt` | 16 |
+| Both | 19 |
 
 **Separate architecture exercise, 27 December 2026.** Ordinary pytest also
 checks the [invented histories](lifecycle.json) from the [worked examples](../architecture_cases.md).
@@ -94,6 +95,45 @@ manifest rows and pinning the new bytes retained the sample ID, files
 and pTM. The receiver rejected the old result ID before requesting
 confidence. The three imports called the reader once each. The local
 pins test identity under change and establish no producer provenance.
+
+## Associations before archiving
+
+An archive can preserve the wrong association perfectly. On 28 December
+2026 [ModelMT #13](https://git.uibcdf.org/MolI/modelmt/issues/13) tested
+what an independent record can reveal about changes made **before** the
+manifest exists. Run the [control](test_profiles.py) from the repository
+root with [MolSysMT 950998d1](https://git.uibcdf.org/MolI/molsysmt/src/commit/950998d1e4703c7ba29ae48ba357726a6b30ad0e/devtools/scripts/archive_structure_prediction.py)
+as the editable reader and source of the pinned staging command.
+
+```bash
+export MODELMT_MOLSYSMT=../molsysmt
+python -B -m pytest --receptor=llm devguide/evidence/test_profiles.py::test_associations_before_archiving
+```
+
+For each valid sample in the [four-slot fixture](test_model_cases.py),
+retain the input, sequence and source file digests before staging. Declare
+the expected source rank, record ID, maps and numerical values directly
+from the invented example. Both samples share the same coordinates.
+Archive each delivery separately and pass its own correct manifest digest
+to `open_prediction`. All three imports retained the same four outcomes
+in order, `missing`, `valid`, `valid`, `invalid`.
+
+| Delivery | Comparison with the retained record |
+| --- | --- |
+| Unchanged | Both samples agree. Slot 1 has pTM zero and no PAE. Slot 2 has pTM 0.65 and PAE of 3 Å and 7 Å in opposite directions. |
+| Exchange the two confidence JSON files | The confidence SHA-256 and pTM disagree for **both** samples. |
+| Transpose the PAE array for slot 2 | The PAE SHA-256 and ordered values disagree only for slot 2. Slot 1 still agrees. |
+
+The [example receiver](receive_sample.py) checks each source role and
+compares decoded values exactly on the declared axes and scales, with
+PAE converted to Å. Separate checks vary just a rank, a map, a digest or
+the expected PAE direction. With no independent record the comparison
+returns `unverified`. A recorded absence of PAE is an explicit expectation.
+Both an unexpected matrix and a missing expected matrix give `conflict`.
+
+The example lives in the study. It uses a known two-token fixture and
+does not establish producer identity, generation order or the associations
+in an [original Boltz export](../implementation_plan.md#check-an-original-boltz-export).
 
 ## Request audit
 

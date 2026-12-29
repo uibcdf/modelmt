@@ -26,13 +26,8 @@ def _verified(path, expected):
     return raw
 
 
-def _stage_archive(tmp_path, monkeypatch, *, empty=False):
-    """Stage invented inputs through the documented MolSysMT archive command."""
-    source = _source("MODELMT_MOLSYSMT")
-    script = source / "devtools/scripts/archive_structure_prediction.py"
-    _verified(
-        script, "7c818c974478660ed7ff01406b5bb9c3370f5832a22592875b8ed7df04a06322"
-    )
+def _example_inputs(tmp_path, *, empty=False):
+    """Write the invented source files before the archive step."""
     target = tmp_path / "target.txt"
     target.write_bytes(b"GG")
     files = tmp_path / "files"
@@ -49,6 +44,16 @@ def _stage_archive(tmp_path, monkeypatch, *, empty=False):
         np.savez(files / f"plddt_{stem}.npz", plddt=[0.4, 0.8])
     if not empty:
         np.savez(files / "pae_example_model_2.npz", pae=[[0, 3], [7, 0]])
+    return target, files
+
+
+def _archive_inputs(tmp_path, monkeypatch, target, files):
+    """Stage one copy through the documented MolSysMT archive command."""
+    source = _source("MODELMT_MOLSYSMT")
+    script = source / "devtools/scripts/archive_structure_prediction.py"
+    _verified(
+        script, "7c818c974478660ed7ff01406b5bb9c3370f5832a22592875b8ed7df04a06322"
+    )
     archive = tmp_path / "archive"
     args = [str(script), str(target), str(files), str(archive)]
     with monkeypatch.context() as patch:
@@ -61,6 +66,11 @@ def _stage_archive(tmp_path, monkeypatch, *, empty=False):
     pin = sha256(original.read_bytes()).hexdigest()
     manifest = archive.rename(tmp_path / "moved") / original.name
     return manifest, pin
+
+
+def _stage_archive(tmp_path, monkeypatch, *, empty=False):
+    target, files = _example_inputs(tmp_path, empty=empty)
+    return _archive_inputs(tmp_path, monkeypatch, target, files)
 
 
 def test_boltz_archive_associations(tmp_path, monkeypatch):

@@ -122,6 +122,11 @@ This check can close independently of access to original Boltz files.
 
 ### Check an original Boltz export
 
+[ModelMT #13](https://git.uibcdf.org/MolI/modelmt/issues/13) exercised
+the [association checks on invented files](evidence/README.md#associations-before-archiving).
+The example detects changes that predate the archive. An authorized
+original and its independent sample records are still needed.
+
 Compare one authorized export with its single-chain archive using an
 independent record of the [native file associations](boltz.md#artifact-associations).
 Retain the source revision, permitted file references, digests and the

@@ -1,6 +1,8 @@
 """Exercise the experimental package against the independent evidence controls."""
 
 import json
+import shutil
+from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 from unittest.mock import Mock
@@ -8,8 +10,8 @@ from unittest.mock import Mock
 import numpy as np
 import pytest
 from offline_support import pin
-from receive_sample import inspect_archived_sample
-from test_model_cases import _source, _stage_archive
+from receive_sample import SourceSample, audit_archived_sample, inspect_archived_sample
+from test_model_cases import _archive_inputs, _example_inputs, _source, _stage_archive
 from test_reference import _axis, _changed_copy, _coordinates
 
 
@@ -133,6 +135,108 @@ def test_saved_reference_rejects_another_import(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Unexpected result"):
         inspect_archived_sample(other, refs[0])
     assert reader.call_count == 3
+
+
+def _source_sample(target, files, rank):
+    """Keep the fixture's declared values and the actual pre-archive digests."""
+    stem = f"example_model_{rank}"
+
+    def digest(name):
+        return sha256((files / name).read_bytes()).hexdigest()
+
+    return SourceSample(
+        record_id="example",
+        input_sha256=sha256(target.read_bytes()).hexdigest(),
+        sequence_sha256=sha256(b"GG").hexdigest(),
+        rank=rank,
+        mapping={
+            "token_to_position": (0, 1),
+            "position_to_group_index": (0, 1),
+            "position_to_chain_index": (0, 0),
+            "label_seq_id": ("1", "2"),
+            "group_id": ("21", "23"),
+            "chain_id": "A",
+            "auth_asym_id": "A",
+        },
+        mmcif_sha256=digest(f"{stem}.cif"),
+        confidence_sha256=digest(f"confidence_{stem}.json"),
+        plddt_sha256=digest(f"plddt_{stem}.npz"),
+        pae_sha256=digest(f"pae_{stem}.npz") if rank == 2 else None,
+        ptm={1: 0.0, 2: 0.65}[rank],
+        plddt=(0.4, 0.8),
+        pae_angstrom=((0, 3), (7, 0)) if rank == 2 else None,
+    )
+
+
+def test_associations_before_archiving(tmp_path, monkeypatch):
+    import modelmt.experimental as mmt
+
+    target, files = _example_inputs(tmp_path)
+    first, second = (_source_sample(target, files, rank) for rank in (1, 2))
+    assert first.mmcif_sha256 == second.mmcif_sha256
+    assert first.confidence_sha256 != second.confidence_sha256
+
+    def receive(folder):
+        manifest, pin = _archive_inputs(folder, monkeypatch, target, folder / "files")
+        result = mmt.open_prediction(manifest, manifest_sha256=pin)
+        assert [o.status for o in result.outcomes] == [
+            "missing",
+            "valid",
+            "valid",
+            "invalid",
+        ]
+        return result
+
+    def audit(result, slot, expected):
+        ref = (result.result_id, result.outcomes[slot].candidate_id)
+        return audit_archived_sample(result, ref, expected)
+
+    original = receive(tmp_path)
+    assert audit(original, 1, first)["status"] == "consistent"
+    assert audit(original, 2, second)["status"] == "consistent"
+    assert audit(original, 2, None) == {
+        "reference": (original.result_id, original.outcomes[2].candidate_id),
+        "status": "unverified",
+        "conflicts": (),
+    }
+    unexpected = replace(second, pae_sha256=None, pae_angstrom=None)
+    assert audit(original, 2, unexpected)["conflicts"] == ("pae_sha256", "pae")
+    missing = replace(
+        first, pae_sha256=second.pae_sha256, pae_angstrom=second.pae_angstrom
+    )
+    assert audit(original, 1, missing)["conflicts"] == ("pae_sha256", "pae")
+    assert audit(original, 2, replace(second, rank=1))["conflicts"] == ("rank",)
+    wrong = replace(second, mapping={**second.mapping, "group_id": ("23", "21")})
+    assert audit(original, 2, wrong)["conflicts"] == ("mapping",)
+    # Isolate a file mismatch from a mismatch in the interpreted values.
+    wrong = replace(first, confidence_sha256=second.confidence_sha256)
+    assert audit(original, 1, wrong)["conflicts"] == ("confidence_sha256",)
+    wrong = replace(second, pae_angstrom=((0, 7), (3, 0)))
+    assert audit(original, 2, wrong)["conflicts"] == ("pae",)
+
+    # Both modified deliveries get fresh, correct archive pins. The independent
+    # records above must still reveal the changes that preceded the archive.
+    swapped = shutil.copytree(files, tmp_path / "swapped" / "files")
+    a, b = (swapped / f"confidence_example_model_{rank}.json" for rank in (1, 2))
+    one, two = a.read_bytes(), b.read_bytes()
+    a.write_bytes(two)
+    b.write_bytes(one)
+    exchanged = receive(swapped.parent)
+    for slot, expected in ((1, first), (2, second)):
+        check = audit(exchanged, slot, expected)
+        assert check["status"] == "conflict"
+        assert check["conflicts"] == ("confidence_sha256", "ptm")
+
+    transposed = shutil.copytree(files, tmp_path / "transposed" / "files")
+    np.savez(
+        transposed / "pae_example_model_2.npz", pae=np.transpose(second.pae_angstrom)
+    )
+    reversed_axes = receive(transposed.parent)
+    assert audit(reversed_axes, 1, first)["status"] == "consistent"
+    check = audit(reversed_axes, 2, second)
+    assert check["status"] == "conflict"
+    assert check["conflicts"] == ("pae_sha256", "pae")
+    assert len({x.result_id for x in (original, exchanged, reversed_axes)}) == 3
 
 
 def test_modelmt_receives_empty_archive(tmp_path, monkeypatch):
