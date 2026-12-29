@@ -32,7 +32,7 @@ software is installed. ModelMT has no model execution adapter.
 | PepPrCLIP | Read a position within a specified collection revision. | The review can cover only part of the collection. |
 | BindCraft | Identify the reported source of each output. | A shared proposal cannot establish which structure a score describes. |
 | Boltz-2 | Inspect an exact software profile or check the MolSysMT reader for a single-chain archive. | Package discovery cannot qualify a run or verify an archive. |
-| AlphaFold Monomer v2.0 pipeline | Inspect the evidence for an AlphaFold DB deposit. | Sabueso owns the reader. |
+| AlphaFold Monomer v2.0 pipeline | [Reopen a deposit](alphafold.md#alphafold-db-receiving-case), explain both confidence claims and verify directed PAE. | Only AF-P52270-F1 v6 through Sabueso. |
 | ADMET-AI | Inspect the evidence for stored ViableMT profiles. | ViableMT owns the reader and domain interpretation. |
 
 The first four rows use only `modelmt.review@1` files. Each guide includes

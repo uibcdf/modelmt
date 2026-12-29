@@ -39,11 +39,15 @@ CODES = {
     "MMT-PROFILE-001": {"user_message": "{reason}{choices}"},
     "MMT-EVIDENCE-001": {"user_message": "Invalid evidence or selection. {reason}"},
     "MMT-READER-001": {
-        "user_message": "This operation requires the reviewed MolSysMT source with {operation}. See devguide/offline.md."
+        "user_message": "This operation requires the reviewed {library} source with {operation}. See devguide/optional_engine_review.md."
     },
 }
 SIGNALS = {}
 REASONS = {
+    "deposit_file": "Supply the directory containing the three original regular files for AF-P52270-F1 v6. See devguide/alphafold.md.",
+    "deposit_pin": "A file differs from the reviewed AF-P52270-F1 v6 capture. Check the three SHA-256 digests in devguide/alphafold.md.",
+    "deposit_entry": "The saved entry does not match the reviewed model, pipeline or sequence interval.",
+    "deposit_reader": "Sabueso returned inconsistent deposit identity, evidence or directed PAE axes.",
     "technology": "Choose one name from list_technologies() or run python -m modelmt.experimental to list the choices.",
     "technology_profile": "Select a profile listed for this technology before inspecting the environment.",
     "no_inspection": "Only a review guide is available. There is no software profile to inspect.",

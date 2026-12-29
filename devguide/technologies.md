@@ -44,11 +44,11 @@ additional calls each module exposes.
 | [`pepprclip`](../modelmt/technologies/pepprclip.py) | `example`, `open_report`, `explain` | Positions in a named collection revision |
 | [`bindcraft`](../modelmt/technologies/bindcraft.py) | `example`, `open_report`, `explain` | Separate sources for structures and scores |
 | [`boltz`](../modelmt/technologies/boltz.py) | `open_prediction` | [MolSysMT archive](offline.md#inspect-a-saved-single-chain-archive) and two distinct software profiles |
-| [`alphafold`](../modelmt/technologies/alphafold.py) | None | A deposit read by Sabueso |
+| [`alphafold`](../modelmt/technologies/alphafold.py) | `open_deposit` | [AF-P52270-F1 v6](alphafold.md#alphafold-db-receiving-case) read by Sabueso |
 | [`admet_ai`](../modelmt/technologies/admet_ai.py) | None | Saved profiles read by ViableMT |
 
 The first four modules accept only [ModelMT reviews](reports.md).
-No module runs a model or reads a new native format. The modules leave
+No module runs a model. The modules leave
 scientific decisions to the caller.
 
 ## Reopen a review in another component
@@ -98,8 +98,10 @@ is selected by default. For the complete profile observation use
 `boltz.open_prediction` delegates to the same pinned archive reader as
 `modelmt.experimental.open_prediction`. It preserves the optional MolSysMT
 record when `return_recorda=True`. AlphaFold and ADMET-AI return
-`external_reader` for their exact profiles. The owning components perform
-those reads.
+`external_reader` for their exact profiles. Inspection leaves both
+installations unchecked. `alphafold.open_deposit(root)` delegates to
+`modelmt.experimental.open_alphafold_deposit(root)` for a verified
+read through Sabueso. ViableMT remains responsible for ADMET-AI files.
 
 ## Add a technology
 

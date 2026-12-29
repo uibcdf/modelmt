@@ -55,12 +55,19 @@ The [saved reference check](#saved-sample-references), [source comparison](#asso
 and [request audit](#request-audit) joined the `--with-modelmt` selection
 on 28 December 2026.
 
+**AlphaFold specialist, 29 December 2026.** The [new integration check](test_profiles.py)
+reopens the same three files with [both entry points](../alphafold.md#alphafold-db-receiving-case).
+It compares all cells with the original PAE, moves the files and replaces
+one byte in each local copy in turn. This adds one required check to
+`--with-modelmt`. The independent consumer, reference method, original
+files and numerical tolerances are unchanged.
+
 | Options | Required cases |
 | --- | ---: |
 | Default | 6 |
 | `--with-model-cases` | 9 |
-| `--with-modelmt` | 16 |
-| Both | 19 |
+| `--with-modelmt` | 17 |
+| Both | 20 |
 
 **Separate architecture exercise, 27 December 2026.** Ordinary pytest also
 checks the [invented histories](lifecycle.json) from the [worked examples](../architecture_cases.md).

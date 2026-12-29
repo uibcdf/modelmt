@@ -2,7 +2,7 @@
 
 **Status on 29 December 2026.** Model Multi-Toolkit is an active,
 incubating member of MolSysSuite. Try the [offline operations](offline.md)
-for the first two experimental operations. For the wider proposal see the
+for the available readers and comparisons. For the wider proposal see the
 [charter](charter.md), [scope review](scope_review.md) and
 [division of responsibilities](boundaries.md). The [repository overview](../README.md)
 links the local and central reviews.
@@ -29,6 +29,8 @@ and representation data. No live provider has been qualified.
 | Work with a specific technology | [Seven Python modules](technologies.md) | [Receive a saved review](technologies.md#reopen-a-review-in-another-component) and [add a technology](technologies.md#add-a-technology) |
 | Understand a saved review in plain English | [Four reports in Python or the terminal](reports.md) | [File format](reports.md#what-can-i-open) and [reader tests](../tests/test_reports.py) |
 | Verify a deposited result in a fresh process | [Standalone consumer](offline.md#verify-a-deposit-from-a-separate-program) | [Original files](evidence/README.md#source-and-provenance) and [receiving controls](evidence/test_consumer.py) |
+| Reopen one AlphaFold DB entry in Python | [AlphaFold specialist](alphafold.md#alphafold-db-receiving-case) | [Reader requirements](optional_engine_review.md#alphafold-db-deposit) and [cross-component references](alphafold.md#keep-a-reference-in-another-component) |
+| Understand the proposed BioEmu2 support | [BioEmu and BioEmu2](bioemu.md) | [Evidence needed for a reader](bioemu.md#evidence-needed-for-the-first-reader) and [collection semantics](collective_analysis.md) |
 | Identify a local Boltz distribution without importing it | [Provider inspection](providers.md) | [Identity controls](../tests/test_providers.py) and [wheel comparison](evidence/boltz_python.md#distribution-inspection) |
 | Evaluate Boltz on Python 3.14 | [Version and dependency review](evidence/boltz_python.md) | [Isolated CPU checks](evidence/boltz_python.md#isolated-cpu-checks) and [Boltz profiles](boltz.md) |
 | Evaluate the proposal critically | [Design review](design_review.md) | [Consequences for MolI](moli_integration.md) |

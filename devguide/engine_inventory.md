@@ -1,6 +1,6 @@
 # Technology inventory and selection
 
-[Guide](README.md) · [Experimental model catalogue](model_catalogue.md) · Review updated 28 December 2026
+[Guide](README.md) · [Experimental model catalogue](model_catalogue.md) · Review updated 29 December 2026
 
 Use the [taxonomy](model_taxonomy.md) to distinguish scientific methods,
 software implementations, model parameters and structural candidates.
@@ -19,7 +19,7 @@ two first. Keep three decisions separate.
 | Question | Starting evidence | Still open |
 | --- | --- | --- |
 | Can we reopen a Boltz-2 prediction? | [MolSysMT #755](https://git.uibcdf.org/MolI/molsysmt/issues/755) reports a single-chain archive reader and synthetic controls. | Receive a provider-produced archive with independent provenance. The proposed local predictor and its owner need separate review. |
-| Can we interpret another family's output? | The [AlphaFold DB study](evidence/README.md) exercises one deposited entry. | Verify an [original export](alphafold.md#alphafold-3-receiving-design) separately. Database version 6 says nothing about the producing checkpoint. |
+| Can we interpret another family's output? | The [AlphaFold DB reader](alphafold.md#alphafold-db-receiving-case) verifies the three files from the [original study](evidence/README.md). | Verify an [original export](alphafold.md#alphafold-3-receiving-design) separately. Database version 6 says nothing about the producing checkpoint. |
 | Could another component reuse the same operation? | [BindingMT #55](https://git.uibcdf.org/MolI/bindingmt/issues/55) preserves a proposal for Boltz-2 with multiple declared partners. | Agree on the [division of responsibilities](boundaries.md#open-decision-on-single-chain-prediction) and test the consumer's own checks. A single-chain report cannot settle this. |
 
 The [Tamarind Bio inventory](tamarind_inventory.md) preserves eight tool
@@ -89,9 +89,9 @@ and the suite survey remain the references for additional candidates.
 
 ## Adjacent technologies
 
-- [BioEmu2](https://github.com/microsoft/bioemu2) belongs in the LandscapeMT
-  discussion when the scientific product is a distribution. ModelMT could
-  assess a supplied individual structure without assigning population weights.
+- The [BioEmu2 review](bioemu.md) proposes that ModelMT preserve sample
+  identity and file provenance. LandscapeMT would interpret distributions
+  and time. A saved export and independent associations remain outstanding.
 - [PATCHR](https://github.com/DeepFoldProtein/patchr) already serves a local
   reconstruction question in MolSysMT. A conditional repair and a full-chain
   prediction use different evidence.

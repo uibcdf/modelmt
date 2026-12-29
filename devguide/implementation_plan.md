@@ -18,6 +18,8 @@ team. Each row can advance as its inputs become available.
 | --- | --- | --- | --- |
 | Completed | [Saved sample regression](#check-a-saved-sample-reference) | [Synthetic check](evidence/README.md#saved-sample-references) | Existing MolSysMT fixture and reader |
 | Completed | [Audit of a model request](#audit-one-request) | [Runnable example](requests.md#audit-one-request-across-four-checks) | Two Boltz profiles and the inert asset registry |
+| Completed | [AlphaFold DB readback](alphafold.md#alphafold-db-receiving-case) | Original record and two public entry points | The reviewed Sabueso reader and all three pinned files |
+| In parallel | [BioEmu2 receiving review](bioemu.md) | Source and format review only | Authorized existing export with separate evidence for sample identities and order |
 | First | [Original Boltz-2 sample audit](#check-an-original-boltz-export) | Awaiting files | Authorized export and independent sample records |
 | In parallel | [Installed offline operations](#verify-an-installed-reader) | Source integration tested | Clean installation with a compatible MolSysMT reader |
 | In parallel | [First receiving component](#verify-use-by-another-component) | ModelMT example only | A receiving team and its own public operation |
@@ -49,6 +51,7 @@ can execute a model.
 | Area | Available evidence | Remaining limit |
 | --- | --- | --- |
 | [Technology modules](technologies.md) · [#19](https://git.uibcdf.org/MolI/modelmt/issues/19) | Seven modules share one registry. Each offers `info` and `capabilities`. Four can verify and explain reviews. Boltz delegates to the archive reader. | Each module exposes only its reviewed operations. No native exports or inference. |
+| [AlphaFold](alphafold.md) · [#20](https://git.uibcdf.org/MolI/modelmt/issues/20) | `alphafold.open_deposit` and `open_alphafold_deposit` preserve reported global pLDDT values by source and verify directed PAE. | Only the original AF-P52270-F1 v6 capture. |
 | [Assistance](assistance.md) · [#18](https://git.uibcdf.org/MolI/modelmt/issues/18) | `list_technologies` and `assist` combine the guides and catalogue. `ReviewReport.explain_output` checks the selected occurrence. | Only documented operations and one explicitly selected profile per inspection. |
 | [Review reports](reports.md) · [#16](https://git.uibcdf.org/MolI/modelmt/issues/16) | `list_report_guides`, `example_report` and `open_report` expose the same evidence as the terminal. | Only ModelMT review files. No provider profiles or native exports are implied. |
 | [Providers](providers.md) · [#5](https://git.uibcdf.org/MolI/modelmt/issues/5) | `inspect_provider` checks the selected Boltz distribution without importing the engine. | The installed package cannot identify the producer of an archive. |

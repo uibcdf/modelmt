@@ -1,6 +1,7 @@
 """Offline operations under review. These signatures may change."""
 
 from .. import technologies
+from .alphafold_deposit import AlphaFoldDeposit, open_alphafold_deposit
 from .assessment import Assessment, SiteMatch, assess
 from .assets import (
     AssetCheck,
@@ -39,6 +40,7 @@ from .requests import (
 )
 
 __all__ = [
+    "AlphaFoldDeposit",
     "Assessment",
     "AssetCheck",
     "AssetFile",
@@ -73,6 +75,7 @@ __all__ = [
     "list_profiles",
     "list_report_guides",
     "list_technologies",
+    "open_alphafold_deposit",
     "open_asset_registry",
     "open_prediction",
     "open_report",

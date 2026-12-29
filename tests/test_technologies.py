@@ -43,6 +43,10 @@ def test_public_paths_share_one_inventory():
         assert module.capabilities()["operations"]
         assert not hasattr(module, "run")
         assert hasattr(module, "open_prediction") == (module is boltz)
+        assert hasattr(module, "open_deposit") == (module is mmt.alphafold)
+        assert ("open_alphafold_deposit" in info.operations) == (
+            module is mmt.alphafold
+        )
         for operation in ("example", "open_report", "explain"):
             assert hasattr(module, operation) == (info.guide is not None)
 

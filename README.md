@@ -55,7 +55,11 @@ three outcomes and explain why the answer changes with the question.
 The [experimental Python package](devguide/offline.md) reopens pinned
 single-chain archives through MolSysMT, preserves failed attempts and
 compares explicitly matched sites in two structures. These operations
-work without a predictor or model weights. The [experimental catalogue](devguide/model_catalogue.md)
+work without a predictor or model weights. The
+[AlphaFold module](devguide/alphafold.md#alphafold-db-receiving-case)
+also reopens one original AlphaFold DB deposit through Sabueso, explains
+why both reported confidence values matter and verifies the directed
+error matrix. The [experimental catalogue](devguide/model_catalogue.md)
 lets callers find five profiles by task, representation, route or output.
 It records evidence for saved results separately from observations of
 the two Boltz Python distributions. A caller can also
@@ -80,6 +84,7 @@ or public release. See the [starter license notice](LICENSE).
 - [Which Boltz implementations support Python 3.14?](devguide/evidence/boltz_python.md)
 - [What would ModelMT do?](devguide/charter.md)
 - [Which models are under consideration, and why Boltz-2 and AlphaFold first?](devguide/engine_inventory.md)
+- [What would it take to reopen a BioEmu2 ensemble?](devguide/bioemu.md)
 - [Which of the 15 methods requested by PeptideMT have ModelMT profiles?](devguide/peptidemt_inventory.md)
 - [How can eight saved results share four identifiers?](devguide/evidence/model_cases.md#reading-outputs-without-coordinates)
 - [How can I find a model profile for my task?](devguide/model_catalogue.md)

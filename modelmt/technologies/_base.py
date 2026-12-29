@@ -78,6 +78,7 @@ class Technology:
     guide: ReportGuide | None = None
     profiles: tuple[ModelProfile, ...] = ()
     provider: tuple[str, tuple[str, ...]] | None = None
+    saved_operation: str | None = None
 
     @property
     def name(self) -> str:

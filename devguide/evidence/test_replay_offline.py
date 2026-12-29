@@ -38,6 +38,7 @@ def test_reduced_selection_cannot_certify_the_original_file_study(tmp_path, opti
     ):
         assert (case in check.stderr) == ("--with-model-cases" in options)
     for case in (
+        "test_modelmt_receives_deposit",
         "test_modelmt_receives_empty_archive",
         "test_saved_reference_rejects_another_import",
         "test_associations_before_archiving",

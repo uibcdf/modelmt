@@ -1,11 +1,14 @@
 # Inspect and compare saved structures
 
-[Guide](README.md) · Experimental source operations · Updated 28 December 2026
+[Guide](README.md) · Experimental source operations · Updated 29 December 2026
 
 Run these examples from the repository root in the [reviewed development
 environment](evidence/model_cases.md#reproduction) with the
-[package dependencies](../pyproject.toml). Both operations use MolSysMT
-on demand. The reader needs `molsysmt.build.load_structure_prediction`.
+[package dependencies](../pyproject.toml). The archive and assessment use
+MolSysMT on demand. The archive needs `molsysmt.build.load_structure_prediction`.
+To read the [AlphaFold DB deposit](alphafold.md#alphafold-db-receiving-case)
+alone, use `modelmt.alphafold.open_deposit(root)` with the three originals
+and Sabueso. No crystal reference is required for this operation.
 See the [dependency review](optional_engine_review.md) for the exact scope.
 The [proposed public API](public_api_design.md) covers additional goals.
 
@@ -143,10 +146,10 @@ export MODELMT_MOLSYSMT=../molsysmt
 python -B -m devguide.evidence.replay_offline --with-modelmt
 ```
 
-This checks six reference observations, [five source integrations](evidence/test_profiles.py)
+This checks six reference observations, [six source integrations](evidence/test_profiles.py)
 and [five consumer controls](evidence/test_consumer.py), including the
 [offline request audit](requests.md#audit-one-request-across-four-checks).
-Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all nineteen.
+Adding `--with-model-cases` and `MODELMT_VIABLEMT` requires all twenty.
 See [ModelMT #9](https://git.uibcdf.org/MolI/modelmt/issues/9) for the
 deposit checks and [ModelMT #10](https://git.uibcdf.org/MolI/modelmt/issues/10)
 for the [saved reference check](evidence/README.md#saved-sample-references).

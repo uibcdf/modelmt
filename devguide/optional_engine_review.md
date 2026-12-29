@@ -1,6 +1,6 @@
 # Optional dependencies and Python provider inspection
 
-[Development](development.md#package-adoption) · Source review, 27 December 2026
+[Development](development.md#package-adoption) · Source review updated 29 December 2026
 
 The [suite decision](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#modelmt)
 accepts two offline operations for development. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
@@ -9,6 +9,7 @@ records the [first manifest review](development.md#package-adoption). See the [o
 
 | Experimental operation | Provider and access | Evidence |
 | --- | --- | --- |
+| `alphafold.open_deposit` and `open_alphafold_deposit` | [Optional Sabueso reader](#alphafold-db-deposit) for a single original capture. No AlphaFold runtime or remote request. | [Optional provider controls](../tests/test_alphafold_deposit.py) and [originals](evidence/test_profiles.py) |
 | [Technology modules](technologies.md) | Static declarations and delegation to existing public operations. Only a selected local Python route can inspect a distribution. The archive reader preserves its optional MolSysMT record. | [Module checks](../tests/test_technologies.py), [discovery checks](../tests/test_assistance.py) and [record delegation](../tests/test_offline.py) |
 | `list_technologies`, `assist` and `ReviewReport.explain_output` | Local descriptions and existing ModelMT review records. An explicit profile delegates to `get_capabilities`. No new provider, dependency or execution route. | [Assistance](assistance.md) and [selection controls](../tests/test_assistance.py) |
 | `open_prediction` and `Prediction.to_molsys` | [MolSysMT Python reader](https://git.uibcdf.org/MolI/molsysmt/src/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1/molsysmt/build/load_structure_prediction.py) for a local manifest, then `molsysmt.copy` for a selected view | [Direct read](evidence/test_model_cases.py) and [ModelMT read](evidence/test_profiles.py) of artificial input, with missing slots, changed bytes and index checks |
@@ -16,7 +17,7 @@ records the [first manifest review](development.md#package-adoption). See the [o
 | `inspect_provider` | DepDigest discovery of the `boltz` import and ModelMT checks of the selected Python distribution | [Identity controls](../tests/test_providers.py) and [static wheel comparison](evidence/boltz_python.md#distribution-inspection) |
 | `list_profiles` and `get_profile` | Built-in records only | [Offline browsing and exact selection](../tests/test_catalogue.py) |
 | `open_asset_registry` and `verify_assets` | Standard library checks of caller-supplied files. No new engine, storage backend or result adapter. | [File roles, identity and relocation](assets.md) and [negative controls](../tests/test_assets.py) |
-| `get_capabilities` | Checks only the requested route via `inspect_provider` or DepDigest discovery of `molsysmt`. An explicit asset selection adds a local file check. Sabueso and ViableMT remain references to previous studies. | [Limits of the observation](model_catalogue.md#check-the-selected-route) and [isolation tests](../tests/test_catalogue.py) |
+| `get_capabilities` | Checks only the requested route via `inspect_provider` or DepDigest discovery of `molsysmt`. An explicit asset selection adds a local file check. Sabueso and ViableMT stay unprobed during inspection. | [Limits of the observation](model_catalogue.md#check-the-selected-route) and [isolation tests](../tests/test_catalogue.py) |
 | `check_request` | Checks declared metadata first. A compatible local request delegates to `get_capabilities`. No new provider, service, input reader or execution route. | [Scope and identities](requests.md) and [negative controls](../tests/test_requests.py) |
 
 The reader and assessment use the [reviewed source environment](evidence/model_cases.md#reproduction).
@@ -34,6 +35,35 @@ request, SMonitor supplies selection diagnostics and the report carries
 ordinary discovery outcomes. This route uses no molecular reader,
 quantities or scientific attribution. Review execution guards and
 attribution again before adding any provider invocation.
+
+## AlphaFold DB deposit
+
+[ModelMT #20](https://git.uibcdf.org/MolI/modelmt/issues/20) uses the
+[Sabueso reader at c75be3c](https://git.uibcdf.org/MolI/sabueso/src/commit/c75be3c192bcb3e2682813fc16fe95f311549909/sabueso/core/prediction_confidence.py).
+The editable installation reported `0.14.0+310.gda861abc`. Retain both
+observations. The source revision identifies the implementation reviewed
+here. A public minimum version and clean acquisition route remain
+unverified. This optional integration adds no installer hints, package
+extra, executable or service. Sabueso is outside the registered
+[member dependency graph](https://github.com/uibcdf/molsyssuite/blob/main/devguide/dependency_graph_policy.md).
+The [BioEmu2 review](bioemu.md) adds no dependency or adapter.
+
+ArgDigest handles the path argument. ModelMT checks the three bounded
+regular files against its own receipt before DepDigest checks `sabueso`.
+Sabueso reads the checked bytes of the ModelCIF and PAE from a private
+temporary directory, including its second pass over the PAE. The
+directory is removed on return or failure. The route requires writable
+temporary space. No source path appears in the summary.
+
+The absent package and a missing `get_prediction_confidence` entry
+point raise `MissingReaderError`. Import and parser exceptions propagate.
+An inconsistent response raises `EvidenceError` through SMonitor.
+The [integration control](evidence/test_profiles.py) checks both public
+paths, the independent digests, the mismatch between global values,
+axis labels and all PAE cells through PyUnitWizard. The dedicated replay
+requires this check for `--with-modelmt`. The [original study](evidence/README.md#source-and-provenance)
+retains credit for the source data. No predictor, service, operation
+journal or new assessment is implied by this read.
 
 ## Checks and limits
 

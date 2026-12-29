@@ -29,6 +29,7 @@ MODEL_CASES = (
 )
 
 PROFILES = (
+    "test_modelmt_receives_deposit",
     "test_modelmt_receives_reordered_archive",
     "test_saved_reference_rejects_another_import",
     "test_associations_before_archiving",

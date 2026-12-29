@@ -90,6 +90,7 @@ class TechnologyHelp:
     guide: ReportGuide | None
     profiles: tuple[ModelProfile, ...]
     inspection: ProfileCapabilities | None = None
+    saved_operation: str | None = None
 
     @property
     def operations(self) -> tuple[str, ...]:
@@ -99,10 +100,8 @@ class TechnologyHelp:
             names.extend(("example_report", "open_report"))
         if self.profiles:
             names.extend(("get_profile", "get_capabilities"))
-        if any(
-            p.reader == "modelmt.experimental.open_prediction" for p in self.profiles
-        ):
-            names.append("open_prediction")
+        if self.saved_operation:
+            names.append(self.saved_operation)
         if any(p.route == "local_python" for p in self.profiles):
             names.extend(("inspect_provider", "check_request", "verify_assets"))
         return tuple(names)
@@ -190,6 +189,10 @@ class TechnologyHelp:
         shown = (self.inspection.profile,) if self.inspection else self.profiles
         for profile in shown:
             lines.extend(["", *_describe_profile(profile)])
+        if self.saved_operation and any(p.route == "saved_result" for p in shown):
+            lines.append(
+                f"Open saved files with modelmt.experimental.{self.saved_operation}."
+            )
         if self.inspection:
             checked = self.inspection
             lines.extend(
@@ -253,4 +256,5 @@ def assist(technology, *, inspect_profile=None, skip_digestion=False) -> Technol
         guide=entry.guide,
         profiles=entry.profiles,
         inspection=check,
+        saved_operation=entry.saved_operation,
     )

@@ -370,13 +370,12 @@ associations across original files. Preserve unknowns such as generation
 order when only rank is available. Keep the existing import usable
 without either Boltz distribution.
 
-For [AlphaFold DB](alphafold.md#alphafold-db-receiving-case), Sabueso
-already reads the deposit. A native AlphaFold operation would need its own
-use case, such as distinguishing a top-ranked copy from a new sample in
-an [AlphaFold 3 export](alphafold.md#alphafold-3-receiving-design).
-The current [Boltz and AlphaFold modules](technologies.md#choose-the-entry-point)
-expose the reviewed profiles. Boltz also delegates to the existing archive
-reader. Neither module handles original exports.
+For [AlphaFold DB](alphafold.md#alphafold-db-receiving-case), the
+[specialist](technologies.md#choose-the-entry-point) verifies three
+originals together and delegates ModelCIF and PAE interpretation to Sabueso.
+It preserves the two reported global values and their disagreement. A
+separate question remains for an [AlphaFold 3 export](alphafold.md#alphafold-3-receiving-design).
+Can the reader distinguish a top-ranked copy from a new sample?
 
 ### How to check both entry points
 

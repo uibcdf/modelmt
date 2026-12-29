@@ -9,10 +9,83 @@ from unittest.mock import Mock
 
 import numpy as np
 import pytest
-from offline_support import pin
+from offline_support import PINS, pin
 from receive_sample import SourceSample, audit_archived_sample, inspect_archived_sample
 from test_model_cases import _archive_inputs, _example_inputs, _source, _stage_archive
 from test_reference import _axis, _changed_copy, _coordinates
+
+
+def test_modelmt_receives_deposit(tmp_path):
+    """Use the study receipt, original JSON and observations independently of ModelMT."""
+    root = _source("MODELMT_SAMPLE")
+    import pyunitwizard as puw
+    import sabueso
+
+    import modelmt.experimental as mmt
+    from modelmt.exceptions import EvidenceError
+
+    expected = {name: digest for name, digest in PINS.items() if name.startswith("AF-")}
+    for name in expected:
+        shutil.copyfile(pin(root / name)["path"], tmp_path / name)
+    with puw.context(standard_units=["picometer", "fs"]):
+        saved = mmt.alphafold.open_deposit(str(root))
+        copy = mmt.open_alphafold_deposit(tmp_path)
+        receipt = saved.to_dict()
+        assert receipt == copy.to_dict()
+        assert receipt["sha256"] == expected
+        assert receipt["profile"] == "modelmt/alphafold-db@1"
+        assert receipt["reader"] == "sabueso.get_prediction_confidence"
+        assert receipt["reader_version"] == sabueso.__version__
+        assert receipt["result_id"] == (
+            "modelmt.alphafold-db@1:sha256:"
+            "f1ee95c1252609c1f2323b0ca59c2cd7366d22887ecaa4ce3b595a4a7a33bd87"
+        )
+        assert (saved.entry_id, saved.revision) == ("AF-P52270-F1", 6)
+        assert (saved.accession, saved.sequence_start, saved.sequence_end) == (
+            "P52270",
+            1,
+            251,
+        )
+        assert saved.pipeline == "AlphaFold Monomer v2.0 pipeline"
+        assert receipt["checkpoint"] is None
+        assert receipt["global_plddt"] == {"entry": 97.31, "modelcif": 97.32}
+        assert receipt["plddt_disagrees"] is True
+        assert receipt["pae"] == {
+            "axes": ["aligned_on", "predicted_position"],
+            "chain": "A",
+            "shape": [251, 251],
+            "unit": "angstrom",
+        }
+        encoded = json.dumps(receipt, allow_nan=False)
+        assert str(root) not in encoded and str(tmp_path) not in encoded
+        assert all(
+            term in saved.explain() for term in ("97.31", "97.32", "differ", "unknown")
+        )
+        (raw,) = json.loads(
+            (tmp_path / "AF-P52270-F1-predicted_aligned_error_v6.json").read_bytes()
+        )
+        original = raw["predicted_aligned_error"]
+        for record in (saved, copy):
+            values = puw.get_value(record.get_pae(), to_unit="angstrom")
+            np.testing.assert_array_equal(values, original)
+            assert (values[0, 4], values[4, 0]) == (11, 6)
+            values[0, 4] = 0
+            assert puw.get_value(record.get_pae(), to_unit="angstrom")[0, 4] == 11
+        receipt["sha256"].clear()
+        receipt["pae"]["axes"].reverse()
+        assert saved.to_dict() == copy.to_dict()
+    for name in expected:
+        path = tmp_path / name
+        original_bytes = path.read_bytes()
+        path.write_bytes(original_bytes[:-1] + bytes([original_bytes[-1] ^ 1]))
+        with pytest.raises(EvidenceError) as error:
+            mmt.alphafold.open_deposit(tmp_path)
+        assert error.value.rule == "deposit_pin"
+        assert any(name in note for note in error.value.__notes__)
+        path.write_bytes(original_bytes)
+    np.testing.assert_array_equal(
+        puw.get_value(copy.get_pae(), to_unit="angstrom"), original
+    )
 
 
 def test_modelmt_receives_reordered_archive(tmp_path, monkeypatch):

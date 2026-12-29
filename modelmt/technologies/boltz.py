@@ -65,6 +65,7 @@ _entry = Technology(
         ),
     ),
     provider=("boltz", ("__init__.py", "main.py")),
+    saved_operation="open_prediction",
 )
 
 info = _entry.info

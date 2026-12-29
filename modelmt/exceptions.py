@@ -54,7 +54,7 @@ class ProfileLookupError(CatalogException, LookupError):
 
 
 class MissingReaderError(CatalogException, ImportError):
-    """The selected operation needs an unavailable MolSysMT capability."""
+    """The selected operation needs an unavailable optional reader capability."""
 
     catalog_key = "MissingReaderError"
 

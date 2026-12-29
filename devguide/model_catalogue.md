@@ -47,7 +47,7 @@ match nor a discoverable reader guarantees that a file contains PAE.
 | Exact reference | What was checked | What the caller can learn |
 | --- | --- | --- |
 | `modelmt/boltz-2-archive@1` | [Synthetic readback](offline.md#reproduce-the-controls) | `open_prediction` reads the single-chain MolSysMT archive format. The producing software remains unknown. |
-| `modelmt/alphafold-db@1` | [Sabueso readback](evidence/model_cases.md#reading-the-structural-records) | Entry `AF-P52270-F1` revision 6 reports a pipeline label. The entry revision identifies the deposit. |
+| `modelmt/alphafold-db@1` | [Specialist readback through Sabueso](alphafold.md#alphafold-db-receiving-case) | Entry `AF-P52270-F1` revision 6 reports a pipeline label. The entry revision identifies the deposit. |
 | `modelmt/admet-ai-profile@1` | [ViableMT readback](evidence/model_cases.md#reading-outputs-without-coordinates) | Eight retained profiles report ADMET-AI 2.0.1. ViableMT owns their interpretation. |
 | `modelmt/boltz-2-original@1` | [Wheel metadata](evidence/boltz_python.md#distribution-inspection) | The original `boltz` distribution was reviewed at 2.2.1. |
 | `modelmt/boltz-2-community@1` | [Isolated CPU imports](evidence/boltz_python.md#isolated-cpu-checks) | The `boltz-community` distribution was checked at 2.16.2. |
