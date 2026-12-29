@@ -253,7 +253,9 @@ are demonstrated. No global model cache is required.
 
 **Proposal.** Neither `save_result` nor `open_result` is available.
 Use the [experimental reader](#open-a-saved-prediction) for the supported
-structural archive. There is no generic reader for another component's report.
+structural archive. The [review reader](reports.md) reopens a separate
+`modelmt.review@1` document and checks an output reference. There is no
+generic reader for another component's report.
 
 The caller chooses an ID from `result.outputs`. For a structural candidate
 this could be `prediction.candidates[chosen_id].output_id`. Keep the

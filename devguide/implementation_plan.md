@@ -1,6 +1,6 @@
 # ModelMT implementation plan
 
-[Guide](README.md) · 28 December 2026 · [Package baseline `9199fb0`](https://git.uibcdf.org/MolI/modelmt/commit/9199fb0b9d75867a9d0ec2d560f8a1161bbe8eaf) · [Research roadmap](roadmap.md)
+[Guide](README.md) · 29 December 2026 · [Package baseline `9199fb0`](https://git.uibcdf.org/MolI/modelmt/commit/9199fb0b9d75867a9d0ec2d560f8a1161bbe8eaf) · [Research roadmap](roadmap.md)
 
 The [saved sample regression](#check-a-saved-sample-reference) and the
 [request audit](#audit-one-request) now run offline. The next question
@@ -21,7 +21,7 @@ team. Each row can advance as its inputs become available.
 | First | [Original Boltz-2 sample audit](#check-an-original-boltz-export) | Awaiting files | Authorized export and independent sample records |
 | In parallel | [Installed offline operations](#verify-an-installed-reader) | Source integration tested | Clean installation with a compatible MolSysMT reader |
 | In parallel | [First receiving component](#verify-use-by-another-component) | ModelMT example only | A receiving team and its own public operation |
-| In parallel | [PeptideMT result reviews](peptide_binder_inventory.md#first-three-software-reviews) | [PepMLM source review and invented example](pepmlm.md) | Independent original records before any claim of native support |
+| In parallel | [PeptideMT result reviews](peptide_binder_inventory.md#first-three-software-reviews) | [PepMLM source review](pepmlm.md) and [four ModelMT report examples](reports.md) | Independent original records before any claim of native support |
 | Next | [Common and family APIs](#decide-which-family-operations-to-expose) | Proposed | A specific native distinction and evidence from two families for any shared behavior |
 | Next | [Assessment recovery](#recover-and-compare-assessments) | Recalculation tested | Retained assessments with mappings, references and denominators |
 | Later | [BindingMT and Praxis](#3-demonstrate-one-real-cross-component-handoff) | Proposed | Agreed partner roles, joint evidence and a protocol reference |
@@ -48,6 +48,7 @@ can execute a model.
 
 | Area | Available evidence | Remaining limit |
 | --- | --- | --- |
+| [Review reports](reports.md) · [#16](https://git.uibcdf.org/MolI/modelmt/issues/16) | `list_report_guides`, `example_report` and `open_report` expose the same evidence as the terminal. | Only ModelMT review files. No provider profiles or native exports are implied. |
 | [Providers](providers.md) · [#5](https://git.uibcdf.org/MolI/modelmt/issues/5) | `inspect_provider` checks the selected Boltz distribution without importing the engine. | The installed package cannot identify the producer of an archive. |
 | [Catalogue](model_catalogue.md) · [#6](https://git.uibcdf.org/MolI/modelmt/issues/6) | `list_profiles`, `get_profile` and `get_capabilities` distinguish five profiles. Boltz has one archive profile and two local Python profiles. | A family name leaves the implementation or format unresolved. |
 | [Assets](assets.md) · [#7](https://git.uibcdf.org/MolI/modelmt/issues/7) | `open_asset_registry` and `verify_assets` check a pinned file set using inert examples. | Actual model files, compatibility and rights remain unverified. |

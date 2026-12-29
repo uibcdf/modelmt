@@ -1,0 +1,16 @@
+{
+  "schema": "modelmt.review@1",
+  "example": true,
+  "technology": "PepPrCLIP",
+  "revision": "demo-3",
+  "run_id": "demo-positions",
+  "collection": {"ref": "demo/list@3", "size": 12},
+  "attempts": [
+    {"attempt_id": "a1", "status": "available", "proposal_id": "p1", "identity": "object-A"},
+    {"attempt_id": "a2", "status": "available", "proposal_id": "p2", "identity": "object-B"}
+  ],
+  "outputs": [
+    {"output_id": "r1", "subject": "p1", "kind": "rank", "producer": "example/reviewer@1", "definition": "example/position@1", "status": "available", "value": 4, "collection": "demo/list@3"},
+    {"output_id": "r2", "subject": "p2", "kind": "rank", "producer": "example/reviewer@1", "definition": "example/position@1", "status": "unavailable", "value": null, "reason": "not_reported", "collection": "demo/list@3"}
+  ]
+}

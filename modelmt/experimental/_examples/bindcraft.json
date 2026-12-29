@@ -1,0 +1,16 @@
+{
+  "schema": "modelmt.review@1",
+  "example": true,
+  "technology": "BindCraft",
+  "revision": "demo-4",
+  "run_id": "demo-stages",
+  "attempts": [
+    {"attempt_id": "a1", "status": "available", "proposal_id": "p1", "identity": "object-A"},
+    {"attempt_id": "a2", "status": "failed", "reason": "interrupted"}
+  ],
+  "outputs": [
+    {"output_id": "o1", "subject": "p1", "kind": "structure", "producer": "example/writer@2", "definition": "example/structure@1", "status": "available", "value": "shape-A", "mapping": null},
+    {"output_id": "s1", "subject": "p1", "kind": "score", "producer": "example/reader@3", "definition": "example/number@2", "status": "available", "value": 1.25},
+    {"output_id": "s2", "subject": "p1", "kind": "score", "producer": null, "definition": "example/number@3", "status": "unavailable", "value": null, "reason": "not_recorded"}
+  ]
+}

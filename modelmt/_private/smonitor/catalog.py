@@ -34,6 +34,15 @@ CODES = {
 }
 SIGNALS = {}
 REASONS = {
+    "report_technology": "Choose PepMLM, DiffPepBuilder, PepPrCLIP or BindCraft from list_report_guides().",
+    "report_file": "Supply one regular local review file of at most 1 MiB.",
+    "report_pin": "The report differs from the expected SHA-256. Check the original receipt.",
+    "report_schema": "Supply an unambiguous modelmt.review@1 JSON report. Native exports are unsupported.",
+    "report_attempt": "Each attempt needs a unique ID and either a distinct proposal ID with its identity or a failure reason.",
+    "report_output": "Check the output kind, definition, source and value. An unavailable output needs a reason and a null value.",
+    "report_links": "Give each output a unique ID. Each subject must name an available proposal and every proposal needs an output record.",
+    "report_collection": "Check the collection revision, size and one-based position of each reported rank.",
+    "report_reference": "Use the result ID and output ID together from the same saved review.",
     "request": "Supply a ModelRequest with a task, representation and ordered input and output references.",
     "request_outputs": "Specify each output name at most once.",
     "request_options": "Use named options with finite scalar values.",

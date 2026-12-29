@@ -11,6 +11,9 @@ and permission to use them.
 ## Browse and select a profile
 
 The [inventory](engine_inventory.md) records technologies to investigate.
+Use [report guides](reports.md) to inspect a ModelMT review of PepMLM,
+DiffPepBuilder, PepPrCLIP or BindCraft. A guide can explain a reported
+observation without a profile for the technology.
 Of the [15 methods requested by PeptideMT](peptidemt_inventory.md),
 only [Boltz-2](peptidemt_inventory.md#boltz-2) has profiles here.
 An empty search for another method means the catalogue has no matching

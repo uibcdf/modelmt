@@ -1,6 +1,6 @@
 # ModelMT developer guide
 
-**Status on 28 December 2026.** Model Multi-Toolkit is an active,
+**Status on 29 December 2026.** Model Multi-Toolkit is an active,
 incubating member of MolSysSuite. Try the [offline operations](offline.md)
 for the first two experimental operations. For the wider proposal see the
 [charter](charter.md), [scope review](scope_review.md) and
@@ -25,6 +25,7 @@ and representation data. No live provider has been qualified.
 | I want to… | Start here | Then inspect |
 | --- | --- | --- |
 | Run the experimental package | [Offline examples](offline.md) | [Integration checks](evidence/test_profiles.py) and [development](development.md) |
+| Understand a saved review in plain English | [Four reports in Python or the terminal](reports.md) | [File format](reports.md#what-can-i-open) and [reader tests](../tests/test_reports.py) |
 | Verify a deposited result in a fresh process | [Standalone consumer](offline.md#verify-a-deposit-from-a-separate-program) | [Original files](evidence/README.md#source-and-provenance) and [receiving controls](evidence/test_consumer.py) |
 | Identify a local Boltz distribution without importing it | [Provider inspection](providers.md) | [Identity controls](../tests/test_providers.py) and [wheel comparison](evidence/boltz_python.md#distribution-inspection) |
 | Evaluate Boltz on Python 3.14 | [Version and dependency review](evidence/boltz_python.md) | [Isolated CPU checks](evidence/boltz_python.md#isolated-cpu-checks) and [Boltz profiles](boltz.md) |

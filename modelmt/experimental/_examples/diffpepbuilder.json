@@ -1,0 +1,16 @@
+{
+  "schema": "modelmt.review@1",
+  "example": true,
+  "technology": "DiffPepBuilder",
+  "revision": "demo-2",
+  "run_id": "demo-structures",
+  "attempts": [
+    {"attempt_id": "a1", "status": "available", "proposal_id": "p1", "identity": "object-A"},
+    {"attempt_id": "a2", "status": "available", "proposal_id": "p2", "identity": "object-B"}
+  ],
+  "outputs": [
+    {"output_id": "o3", "subject": "p2", "kind": "structure", "producer": "example/writer@2", "definition": "example/structure@1", "status": "unavailable", "value": null, "reason": "missing_file"},
+    {"output_id": "o2", "subject": "p1", "kind": "structure", "producer": "example/writer@2", "definition": "example/structure@1", "status": "available", "value": "shape-B", "mapping": "map-B"},
+    {"output_id": "o1", "subject": "p1", "kind": "structure", "producer": "example/writer@2", "definition": "example/structure@1", "status": "available", "value": "shape-A", "mapping": "map-A"}
+  ]
+}

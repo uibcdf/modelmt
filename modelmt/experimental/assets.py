@@ -1,11 +1,8 @@
 """Pinned descriptions of model files, independent of local availability."""
 
 import hashlib
-import json
 import os
 import re
-import stat
-from contextlib import contextmanager
 from dataclasses import InitVar, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,9 +10,14 @@ from pathlib import Path
 from argdigest import arg_digest
 from smonitor import signal
 
+from .._private.manifests import (
+    _regular_file,
+    _UnsafeFile,
+    decode_manifest,
+    read_manifest,
+)
 from ..exceptions import EvidenceError
 
-_MAX_MANIFEST_BYTES = 1024 * 1024
 _NAME = r"[a-zA-Z0-9][a-zA-Z0-9_.-]*"
 _ASSET_ID = rf"{_NAME}/{_NAME}"
 _PROFILE_REF = rf"{_ASSET_ID}@[1-9][0-9]*"
@@ -45,13 +47,6 @@ class ModelAssets:
     @property
     def ref(self) -> str:
         return f"{self.asset_id}@{self.revision}"
-
-
-def _unique_object(pairs):
-    result = dict(pairs)
-    if len(result) != len(pairs):
-        raise ValueError("Duplicate field")
-    return result
 
 
 def _text(value):
@@ -118,14 +113,13 @@ class AssetRegistry:
     entries: tuple[ModelAssets, ...] = field(init=False)
 
     def __post_init__(self, raw):
-        if not isinstance(raw, bytes) or len(raw) > _MAX_MANIFEST_BYTES:
-            raise EvidenceError(rule="asset_manifest_file")
-        if hashlib.sha256(raw).hexdigest() != self.manifest_sha256:
-            raise EvidenceError(rule="asset_pin")
-        try:
-            doc = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
-        except (ValueError, RecursionError):
-            raise EvidenceError(rule="asset_manifest") from None
+        doc = decode_manifest(
+            raw,
+            self.manifest_sha256,
+            file_rule="asset_manifest_file",
+            pin_rule="asset_pin",
+            schema_rule="asset_manifest",
+        )
         if not (
             isinstance(doc, dict)
             and set(doc) == {"schema", "entries"}
@@ -154,36 +148,13 @@ class AssetRegistry:
         raise EvidenceError(rule="asset_ref")
 
 
-@contextmanager
-def _regular_file(name, *, directory=None):
-    """Open only a regular file and check its identity across the open."""
-    before = os.stat(name, dir_fd=directory, follow_symlinks=False)
-    if not stat.S_ISREG(before.st_mode):
-        raise _UnsafeFile
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-    with os.fdopen(os.open(name, flags, dir_fd=directory), "rb") as stream:
-        opened = os.fstat(stream.fileno())
-        if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(before, opened):
-            raise _UnsafeFile
-        yield stream, opened
-
-
-class _UnsafeFile(OSError):
-    """The file is special, a link or was replaced while opening it."""
-
-
 @signal(tags=["modelmt", "assets"])
 @arg_digest()
 def open_asset_registry(
     manifest, *, manifest_sha256, skip_digestion=False
 ) -> AssetRegistry:
     """Check the SHA-256 of the original bytes before parsing a local registry."""
-    path = Path(manifest)
-    try:
-        with _regular_file(path) as (stream, _):
-            raw = stream.read(_MAX_MANIFEST_BYTES + 1)
-    except OSError:
-        raise EvidenceError(rule="asset_manifest_file") from None
+    raw = read_manifest(manifest, file_rule="asset_manifest_file")
     return AssetRegistry(raw=raw, manifest_sha256=manifest_sha256)
 
 

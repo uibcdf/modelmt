@@ -187,6 +187,12 @@ to compare. Each case stands alone.
 These priorities leave the 35 records and the existing profile decisions
 unchanged. None of these three has a qualified runtime in ModelMT.
 
+On 29 December 2026 [ModelMT #16](https://git.uibcdf.org/MolI/modelmt/issues/16)
+added [four report guides](reports.md) for these three names and
+[BindCraft](peptidemt_inventory.md#bindcraft). They explain invented
+records and reopen ModelMT reviews. The questions about original files
+and independent attribution remain open.
+
 ## What ModelMT can verify today
 
 At [`36eb539`](https://git.uibcdf.org/MolI/modelmt/commit/36eb5390171fb28bb640cc11a5b163ea33ea3bb7)

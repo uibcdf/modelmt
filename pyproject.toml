@@ -47,6 +47,9 @@ test = [
 include = ["modelmt", "modelmt.*"]
 namespaces = false
 
+[tool.setuptools.package-data]
+"modelmt.experimental" = ["_examples/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests", "devguide/evidence"]
 

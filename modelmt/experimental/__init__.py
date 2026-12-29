@@ -19,6 +19,15 @@ from .catalogue import (
 from .prediction import Candidate, ConfidenceField, Outcome, Prediction, open_prediction
 from .profiles import ModelProfile
 from .providers import ProviderInspection, inspect_provider
+from .report_guides import ReportGuide, list_report_guides
+from .reports import (
+    ReportAttempt,
+    ReportOutput,
+    ReportSummary,
+    ReviewReport,
+    example_report,
+    open_report,
+)
 from .requests import (
     AssetSelection,
     CheckedRequest,
@@ -44,15 +53,23 @@ __all__ = [
     "Prediction",
     "ProfileCapabilities",
     "ProviderInspection",
+    "ReportAttempt",
+    "ReportGuide",
+    "ReportOutput",
+    "ReportSummary",
     "RequestResolution",
+    "ReviewReport",
     "SiteMatch",
     "assess",
     "check_request",
+    "example_report",
     "get_capabilities",
     "get_profile",
     "inspect_provider",
     "list_profiles",
+    "list_report_guides",
     "open_asset_registry",
     "open_prediction",
+    "open_report",
     "verify_assets",
 ]

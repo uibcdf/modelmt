@@ -15,6 +15,19 @@ same molecular question. PeptideMT, BindingMT and ProteinMT
 could use the same operations while retaining their own scientific
 decisions. Researchers could also use ModelMT directly without an agent.
 
+**Read a report in plain English.** Try an invented example from the
+repository root or an installation of this development version.
+
+```bash
+python -m modelmt.experimental --example PepMLM
+```
+
+The [four report guides](devguide/reports.md) also cover DiffPepBuilder,
+PepPrCLIP and BindCraft. They explain which attempt produced each record,
+what is missing and where an interpretation would go beyond the evidence.
+The reader accepts ModelMT review files only. It cannot open native
+exports or run these technologies.
+
 **First application — structural prediction and independent assessment.**
 
 A predictor returns several structures. One sample has the highest overall

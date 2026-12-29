@@ -56,6 +56,12 @@ def digest_filter(value):
     return value
 
 
+def digest_technology(technology):
+    if not isinstance(technology, str) or not technology.isascii() or not technology:
+        raise EvidenceError(rule="report_technology")
+    return technology
+
+
 def digest_model(model, caller=None):
     if caller_matches(caller, ".list_profiles"):
         return digest_filter(model)
@@ -155,6 +161,7 @@ def molecular_input(value):
 
 
 ARGUMENT_DIGESTERS = {
+    "technology": digest_technology,
     "request": digest_request,
     "assets": digest_assets,
     "limits": digest_limits,
