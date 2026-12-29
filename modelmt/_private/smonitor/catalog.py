@@ -2,6 +2,16 @@
 
 from pathlib import Path
 
+from ...technologies import _REGISTRY
+
+
+def _choices(names):
+    values = list(names)
+    if len(values) < 2:
+        return "".join(values)
+    return ", ".join(values[:-1]) + " or " + values[-1]
+
+
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 CATALOG = {
     "exceptions": {
@@ -39,7 +49,7 @@ REASONS = {
     "no_inspection": "Only a review guide is available. There is no software profile to inspect.",
     "technology_report": "The selected technology has no ModelMT review guide. Check its catalogue profiles.",
     "report_mismatch": "The verified report names a different technology. Check the selection and original receipt.",
-    "report_technology": "Choose PepMLM, DiffPepBuilder, PepPrCLIP or BindCraft from list_report_guides().",
+    "report_technology": f"Choose {_choices(g.technology for g in _REGISTRY.guides)} from list_report_guides().",
     "report_file": "Supply one regular local review file of at most 1 MiB.",
     "report_pin": "The report differs from the expected SHA-256. Check the original receipt.",
     "report_schema": "Supply an unambiguous modelmt.review@1 JSON report. Native exports are unsupported.",
@@ -72,7 +82,7 @@ REASONS = {
     "inexact_profile": "Use the complete profile reference and revision.",
     "changed_profile": "The supplied profile differs from its catalogue revision.",
     "profile_mismatch": "The selected profile does not meet the requested constraints.",
-    "distribution": "Choose a Python distribution by name, either boltz or boltz-community.",
+    "distribution": f"Choose a Python distribution by name, either {_choices(_REGISTRY.providers)}.",
     "path": "Supply a local manifest path.",
     "digest": "Supply the independently retained SHA-256 of the manifest.",
     "boolean": "Flags must be booleans.",

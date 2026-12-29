@@ -1,70 +1,22 @@
 """Plain-language explanations of ModelMT review records."""
 
 from collections import defaultdict
-from dataclasses import dataclass, field
 
 from smonitor import signal
 
 from ..exceptions import EvidenceError
-
-
-@dataclass(frozen=True, slots=True)
-class ReportGuide:
-    """Scope of a review. A technology label describes the subject of the report."""
-
-    technology: str
-    kind: str
-    outputs: tuple[str, ...]
-    interpretation: str
-    example_sha256: str
-    format: str = field(default="modelmt.review@1", init=False)
-    native_reader: bool = field(default=False, init=False)
-    executable: bool = field(default=False, init=False)
-
-
-_GUIDES = (
-    ReportGuide(
-        "PepMLM",
-        "model",
-        ("score",),
-        "Each score belongs to one proposal. Check which component reported it.",
-        "fe8841d5c3afd852744a22091e151adc21b675f2b36937c9b4624b5d4f54f9c3",
-    ),
-    ReportGuide(
-        "DiffPepBuilder",
-        "method",
-        ("structure",),
-        "Several structures can describe one proposal. The report only identifies "
-        "the structures and their mappings. It does not verify coordinates.",
-        "f049bb1aa7eaa706f00023021b6353eef320a79100d2091cc0eb1c9f115fc76c",
-    ),
-    ReportGuide(
-        "PepPrCLIP",
-        "workflow",
-        ("rank",),
-        "A position only has meaning within the named collection and revision. "
-        "It gives no probability of success.",
-        "30399b02b4cf3ef31051c919d2682cdd16d55e83e8d1f9f1f652f4bf0063a860",
-    ),
-    ReportGuide(
-        "BindCraft",
-        "workflow",
-        ("structure", "score"),
-        "Each output has its own source. A shared proposal does not establish "
-        "which structure a score describes.",
-        "ed32e2957bb9a136e98c3cac7ce90eeea45a1bf42563269f67f2a146371e5561",
-    ),
-)
+from ..technologies import _REGISTRY
+from ..technologies._base import ReportGuide as ReportGuide
 
 
 @signal(tags=["modelmt", "reports"])
 def list_report_guides() -> tuple[ReportGuide, ...]:
-    """List the four review guides without reading files or probing engines."""
-    return _GUIDES
+    """List the review guides without reading files or probing engines."""
+    return _REGISTRY.guides
 
 
 def _guide(name):
-    for guide in _GUIDES:
+    for guide in _REGISTRY.guides:
         if isinstance(name, str) and name.casefold() == guide.technology.casefold():
             return guide
     raise EvidenceError(rule="report_technology")

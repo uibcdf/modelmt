@@ -21,7 +21,8 @@ Run `python -m modelmt.experimental` to list the report guides and
 catalogue names. For [one output](assistance.md#understand-one-output),
 add `--output s1` to the example command above. Replace
 `PepMLM` with another name to see its explanation. The same four
-[guides](../modelmt/experimental/report_guides.py) are available from Python.
+[guides](../modelmt/experimental/report_guides.py) are available from Python
+through the common API and [technology modules](technologies.md).
 
 | Example file | What can I tell from it? | What remains unknown? |
 | --- | --- | --- |

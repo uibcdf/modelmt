@@ -99,7 +99,8 @@ def test_missing_reader_and_internal_failure_are_distinguishable(tmp_path, provi
     assert caught.value is failure
 
 
-def test_recorda_delegation_preserves_the_failed_slot(tmp_path, provider):
+@pytest.mark.parametrize("read", [mmt.open_prediction, mmt.boltz.open_prediction])
+def test_recorda_delegation_preserves_the_failed_slot(tmp_path, provider, read):
     manifest = tmp_path / "manifest.json"
     pin = "d" * 64
     record = object()
@@ -128,9 +129,7 @@ def test_recorda_delegation_preserves_the_failed_slot(tmp_path, provider):
         },
         record,
     )
-    result, received = mmt.open_prediction(
-        manifest, manifest_sha256=pin, return_recorda=True
-    )
+    result, received = read(manifest, manifest_sha256=pin, return_recorda=True)
     reader.assert_called_once_with(
         manifest, manifest_sha256=pin, return_report=True, return_recorda=True
     )

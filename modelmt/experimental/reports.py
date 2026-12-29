@@ -269,6 +269,12 @@ class ReviewReport:
         return _explain_output(self, output)
 
 
+def _check_report_guide(report, guide):
+    """Require the same technology when opening or explaining an existing review."""
+    if not isinstance(report, ReviewReport) or report.guide != guide:
+        raise EvidenceError(rule="report_mismatch")
+
+
 @signal(tags=["modelmt", "reports"])
 @arg_digest()
 def open_report(manifest, *, manifest_sha256, skip_digestion=False) -> ReviewReport:

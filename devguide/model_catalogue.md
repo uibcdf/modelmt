@@ -18,8 +18,9 @@ Of the [15 methods requested by PeptideMT](peptidemt_inventory.md),
 only [Boltz-2](peptidemt_inventory.md#boltz-2) has profiles here.
 An empty search for another method means the catalogue has no matching
 profile. It says nothing about the availability of software elsewhere.
-The [catalogue](../modelmt/experimental/profiles.py) includes only profiles
-with a recorded observation. Each profile describes one task, representation
+The [catalogue](../modelmt/experimental/profiles.py) collects profiles with
+a recorded observation from the [technology modules](technologies.md).
+Each profile describes one task, representation
 and route. For example, to find saved results that may contain predicted
 aligned error (PAE) and select the MolSysMT archive reader, use
 

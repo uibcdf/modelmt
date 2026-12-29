@@ -20,11 +20,9 @@ from packaging.version import Version
 from smonitor import signal
 
 from ..exceptions import EvidenceError
+from ..technologies import _REGISTRY
 
-# The distribution, import root and identifying files are distinct choices.
-# Only top-level names can be discovered without importing a parent package.
-_BOLTZ = ("boltz", ("__init__.py", "main.py"))
-_PROVIDERS = {"boltz": _BOLTZ, "boltz-community": _BOLTZ}
+_PROVIDERS = _REGISTRY.providers
 
 
 @dataclass(frozen=True, slots=True)

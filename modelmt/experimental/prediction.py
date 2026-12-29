@@ -11,6 +11,7 @@ from depdigest import dep_digest
 from smonitor import signal
 
 from ..exceptions import EvidenceError, MissingReaderError
+from ..technologies.boltz import _ARCHIVE
 
 
 @dataclass(frozen=True, slots=True)
@@ -139,8 +140,8 @@ def _receive(saved, pin, reader_version):
     models, fields = tuple(saved["candidates"]), tuple(saved["confidence"])
     if (
         saved["manifest_sha256"] != pin
-        or report["schema"] != "molsysmt.structure_prediction@1"
-        or report["engine"] != "Boltz-2"
+        or report["schema"] != _ARCHIVE.format
+        or report["engine"] != _ARCHIVE.model
         or len(models) != len(fields)
         or len(report["candidates"]) != report["n_candidates"]
     ):

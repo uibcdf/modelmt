@@ -6,10 +6,11 @@ from argdigest import arg_digest
 from smonitor import signal
 
 from ..exceptions import EvidenceError
-from .catalogue import ProfileCapabilities, get_capabilities, get_profile, list_profiles
+from ..technologies import _REGISTRY
+from .catalogue import ProfileCapabilities, get_capabilities, get_profile
 from .profiles import ModelProfile
-from .report_guides import ReportGuide, list_report_guides
-from .reports import ReviewReport, example_report, open_report
+from .report_guides import ReportGuide
+from .reports import ReviewReport, _check_report_guide, example_report, open_report
 
 _PROVIDER_STATUS = {
     "identified": "The checked files match one installation. Runtime dependencies remain unchecked.",
@@ -126,8 +127,7 @@ class TechnologyHelp:
         """Verify both the saved report and the caller's choice of technology."""
         guide = self._require_guide()
         report = open_report(manifest, manifest_sha256=manifest_sha256)
-        if report.guide != guide:
-            raise EvidenceError(rule="report_mismatch")
+        _check_report_guide(report, guide)
         return report
 
     def to_dict(self) -> dict:
@@ -225,9 +225,7 @@ class TechnologyHelp:
 @signal(tags=["modelmt", "assistance"])
 def list_technologies() -> tuple[str, ...]:
     """List canonical names with report guidance or catalogue evidence, without probing."""
-    names = [g.technology for g in list_report_guides()]
-    names.extend(p.model for p in list_profiles())
-    return tuple(dict.fromkeys(names))
+    return _REGISTRY.names
 
 
 @signal(tags=["modelmt", "assistance"])
@@ -238,27 +236,21 @@ def assist(technology, *, inspect_profile=None, skip_digestion=False) -> Technol
     A unique family name is accepted for browsing. A profile always requires
     the complete owner, identifier and revision. No provider is imported.
     """
-    key = technology.casefold()
-    guide = next(
-        (g for g in list_report_guides() if g.technology.casefold() == key), None
-    )
-    profiles = list_profiles(model=technology)
-    if not guide and not profiles:
-        profiles = list_profiles(family=technology)
-        if len({p.model for p in profiles}) != 1:
-            raise EvidenceError(rule="technology")
+    entry = _REGISTRY.by_name.get(technology.casefold())
+    if entry is None:
+        raise EvidenceError(rule="technology")
 
     check = None
     if inspect_profile is not None:
-        if not profiles:
+        if not entry.profiles:
             raise EvidenceError(rule="no_inspection")
         selected = get_profile(inspect_profile)
-        if selected not in profiles:
+        if selected not in entry.profiles:
             raise EvidenceError(rule="technology_profile")
         check = get_capabilities(selected)
     return TechnologyHelp(
-        technology=guide.technology if guide else profiles[0].model,
-        guide=guide,
-        profiles=profiles,
+        technology=entry.name,
+        guide=entry.guide,
+        profiles=entry.profiles,
         inspection=check,
     )

@@ -29,6 +29,16 @@ The [Python assistant](devguide/assistance.md) offers the same guidance,
 including a JSON summary for other components. It checks the local
 environment only when you explicitly choose a catalogue profile to inspect.
 
+If you know the technology, use its [experimental Python module](devguide/technologies.md).
+For example, open an invented report and ask about one recorded output.
+
+```python
+from modelmt import bindcraft
+
+report = bindcraft.example()
+print(bindcraft.explain(report, result_id=report.result_id, output_id="s2"))
+```
+
 The [four report guides](devguide/reports.md) also cover DiffPepBuilder,
 PepPrCLIP and BindCraft. They explain which attempt produced each record,
 what is missing and where an interpretation would go beyond the evidence.

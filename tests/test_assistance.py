@@ -45,6 +45,10 @@ def test_discovery_uses_both_existing_inventories():
 def test_browsing_in_a_fresh_interpreter_has_no_side_effects():
     script = """
 import sys
+import modelmt
+assert 'modelmt.experimental' not in sys.modules
+from modelmt import bindcraft
+assert 'modelmt.experimental' not in sys.modules
 import modelmt.experimental as api
 from modelmt.experimental import catalogue
 
@@ -58,9 +62,11 @@ def watch(event, args):
         events.append(event)
         raise AssertionError(event)
 sys.addaudithook(watch)
-for name in api.list_technologies():
+for name, key in zip(api.list_technologies(), modelmt.technologies.__all__, strict=True):
     help = api.assist(name)
     assert help.to_dict()['technology'] == name and name in help.explain()
+    module = getattr(modelmt, key)
+    assert module.info() == help and module.capabilities() == help.to_dict()
 assert not events
 assert not {'torch', 'jax', 'pepmlm', 'diffpepbuilder', 'pepprclip', 'bindcraft',
             'molsysmt', 'boltz', 'admet_ai', 'sabueso', 'viablemt'}.intersection(sys.modules)

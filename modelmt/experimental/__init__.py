@@ -1,5 +1,6 @@
 """Offline operations under review. These signatures may change."""
 
+from .. import technologies
 from .assessment import Assessment, SiteMatch, assess
 from .assets import (
     AssetCheck,
@@ -76,4 +77,16 @@ __all__ = [
     "open_prediction",
     "open_report",
     "verify_assets",
+    *technologies.__all__,
 ]
+
+
+def __getattr__(name):
+    """Share the same technology modules as the package shortcuts."""
+    if name in technologies.__all__:
+        return getattr(technologies, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__():
+    return sorted(set(globals()) | set(__all__))

@@ -22,7 +22,7 @@ team. Each row can advance as its inputs become available.
 | In parallel | [Installed offline operations](#verify-an-installed-reader) | Source integration tested | Clean installation with a compatible MolSysMT reader |
 | In parallel | [First receiving component](#verify-use-by-another-component) | ModelMT example only | A receiving team and its own public operation |
 | In parallel | [PeptideMT result reviews](peptide_binder_inventory.md#first-three-software-reviews) | [PepMLM source review](pepmlm.md) and [four ModelMT report examples](reports.md) | Independent original records before any claim of native support |
-| Next | [Common and family APIs](#decide-which-family-operations-to-expose) | Proposed | A specific native distinction and evidence from two families for any shared behavior |
+| Next | [Native family operations](#decide-which-family-operations-to-expose) | [Seven modules](technologies.md) share the existing offline operations | A specific native distinction and evidence from two families for any shared behavior |
 | Next | [Assessment recovery](#recover-and-compare-assessments) | Recalculation tested | Retained assessments with mappings, references and denominators |
 | Later | [BindingMT and Praxis](#3-demonstrate-one-real-cross-component-handoff) | Proposed | Agreed partner roles, joint evidence and a protocol reference |
 | Later | [Execution contract](#test-the-execution-contract) | Request checks available | Explicit implementation, resolved settings and a recording substitute |
@@ -42,12 +42,13 @@ installation evidence and its limits.
 
 ### What callers can use today
 
-These operations live in [`modelmt.experimental`](../modelmt/experimental/__init__.py).
+The common operations live in [`modelmt.experimental`](../modelmt/experimental/__init__.py).
 Each row names the tested scope. None of the five catalogue profiles
 can execute a model.
 
 | Area | Available evidence | Remaining limit |
 | --- | --- | --- |
+| [Technology modules](technologies.md) · [#19](https://git.uibcdf.org/MolI/modelmt/issues/19) | Seven modules share one registry. Each offers `info` and `capabilities`. Four can verify and explain reviews. Boltz delegates to the archive reader. | Each module exposes only its reviewed operations. No native exports or inference. |
 | [Assistance](assistance.md) · [#18](https://git.uibcdf.org/MolI/modelmt/issues/18) | `list_technologies` and `assist` combine the guides and catalogue. `ReviewReport.explain_output` checks the selected occurrence. | Only documented operations and one explicitly selected profile per inspection. |
 | [Review reports](reports.md) · [#16](https://git.uibcdf.org/MolI/modelmt/issues/16) | `list_report_guides`, `example_report` and `open_report` expose the same evidence as the terminal. | Only ModelMT review files. No provider profiles or native exports are implied. |
 | [Providers](providers.md) · [#5](https://git.uibcdf.org/MolI/modelmt/issues/5) | `inspect_provider` checks the selected Boltz distribution without importing the engine. | The installed package cannot identify the producer of an archive. |

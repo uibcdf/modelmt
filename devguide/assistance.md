@@ -17,6 +17,10 @@ explains which files you can open. The third shows an invented observation
 whose value and source are unknown. **The workflow name cannot identify
 the component that supplied a particular value.**
 
+If you know which technology to expect, use its [Python module](technologies.md).
+For example, `modelmt.bindcraft.info()` returns the same description as
+`modelmt.assist("BindCraft")`.
+
 The [report guides](reports.md) and [catalogue](model_catalogue.md)
 answer different questions. A name in this list does not imply that its
 software is installed. ModelMT has no model execution adapter.

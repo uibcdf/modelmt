@@ -1,6 +1,6 @@
 # Using ModelMT from Python
 
-[Guide](README.md) · Proposed interface for review · Updated 28 December 2026
+[Guide](README.md) · Proposed interface for review · Updated 29 December 2026
 
 **Start with the evidence you have.** Someone with a saved result can
 inspect it directly. Someone planning a calculation can first find a
@@ -24,6 +24,8 @@ operations below are questions for that design review.
 For a working entry point, start with [`modelmt.experimental.assist`](assistance.md).
 It combines the current catalogue and review guides, explains the scope
 of each route and can report the result of an explicit software check.
+The [seven experimental modules](technologies.md) also expose these
+operations for a known technology. The table below includes future work.
 
 **The task defines the operation. The profile identifies the route and
 its limits. The family module explains native details.** A scientist and a
@@ -369,10 +371,12 @@ order when only rank is available. Keep the existing import usable
 without either Boltz distribution.
 
 For [AlphaFold DB](alphafold.md#alphafold-db-receiving-case), Sabueso
-already reads the deposit. A future AlphaFold module would need its own
+already reads the deposit. A native AlphaFold operation would need its own
 use case, such as distinguishing a top-ranked copy from a new sample in
 an [AlphaFold 3 export](alphafold.md#alphafold-3-receiving-design).
-Neither family module ships today.
+The current [Boltz and AlphaFold modules](technologies.md#choose-the-entry-point)
+expose the reviewed profiles. Boltz also delegates to the existing archive
+reader. Neither module handles original exports.
 
 ### How to check both entry points
 
