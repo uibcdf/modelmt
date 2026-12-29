@@ -18,3 +18,5 @@ Write repository materials in English. Follow the
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
 Check the [project status](README.md) before treating a proposed interface as available.
 See [the review controls](devguide/evidence/README.md) for local checks.
+When changing either Boltz archive entry point or its MolSysMT reader,
+repeat the [Recorda delegation review](devguide/optional_engine_review.md#recorda-delegation-for-archive-reads).

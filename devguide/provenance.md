@@ -3,8 +3,10 @@
 [Guide](README.md) · Proposed boundaries for Recorda and related tools
 
 The [experimental reader](offline.md#inspect-a-saved-single-chain-archive)
-can return the MolSysMT record of an offline read. The [source review](optional_engine_review.md)
-describes the captured facts. Other capture points below remain proposals.
+and the Boltz module can return the MolSysMT record of an offline read.
+The [delegation review](optional_engine_review.md#recorda-delegation-for-archive-reads)
+describes both paths. The [AlphaFold DB receipt](alphafold.md#keep-a-reference-in-another-component)
+identifies saved content. Other capture points below remain proposals.
 
 ## Three records with different lifetimes
 
@@ -36,8 +38,8 @@ policy. Reopen the journal in another process and resolve a linked result
 from its digest.
 
 The existing [MolSysMT reader tests](https://git.uibcdf.org/MolI/molsysmt/src/commit/121648d181db81272a26846f0fabf99bb18ee77d/tests/build/test_load_structure_prediction.py)
-include a bounded Recorda read receipt. This is a precedent. ModelMT
-capture and consumer adoption remain unimplemented.
+include a bounded Recorda read receipt. ModelMT forwards that receipt.
+ModelMT-owned capture and downstream adoption remain open.
 
 ## Scientific credit and privacy
 
