@@ -27,6 +27,16 @@ or variant names in one article and eleven production labels in another,
 plus related names. Counts describe those sources. Labels can overlap,
 refer to a workflow or leave the release unspecified.
 
+## Peptide binder studies
+
+The [inventory of molecular AI methods and tools](peptide_binder_inventory.md)
+groups 35 entries by the results they report. It includes the original
+PeptideMT request below and 20 additional records. Use it to distinguish
+a peptide proposal, a retrieved record, an interaction prediction and
+a structural candidate. Each row links a primary source and asks what
+a reviewer could check in a saved result. See the [limits of the current
+profiles](peptide_binder_inventory.md#what-modelmt-can-verify-today).
+
 ## Methods requested by PeptideMT
 
 The [15 method records](peptidemt_inventory.md) answer

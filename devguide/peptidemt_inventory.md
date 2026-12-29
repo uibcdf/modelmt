@@ -17,6 +17,11 @@ with BindingMT.
 - [Four workflow names](#workflow-records) help trace the origin of a
   result. The complete workflows remain outside the current catalogue.
 
+For the wider literature, see the [peptide binder inventory](peptide_binder_inventory.md)
+under [ModelMT #14](https://git.uibcdf.org/MolI/modelmt/issues/14). It
+includes these 15 decisions and 20 additional records. The decisions
+below retain the scope of the original request.
+
 ## What the records establish
 
 The [PeptideMT index at f2a0d16](https://git.uibcdf.org/MolI/peptidemt/src/commit/f2a0d160b8c7d7b42e03df7ce2535a23f46eab28/devguide/scientific_resources/tools/README.md)
