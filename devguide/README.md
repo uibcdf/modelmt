@@ -52,6 +52,7 @@ and representation data. No live provider has been qualified.
 | Identify a method or model revision | [Model taxonomy](model_taxonomy.md) | [Capability evidence](validation.md) |
 | Find a technology named by Tamarind Bio | [Two-article inventory](tamarind_inventory.md) | [Responsibilities across MolI](boundaries.md) |
 | Explore AI methods and tools for peptide binder studies | [35 entries by type of result](peptide_binder_inventory.md) | [What ModelMT can verify today](peptide_binder_inventory.md#what-modelmt-can-verify-today) |
+| Check which proposal a score belongs to | [PepMLM evidence review](pepmlm.md) | [Run the invented example](pepmlm.md#reproduce-the-example) and [compare the three review questions](peptide_binder_inventory.md#first-three-software-reviews) |
 | Check a method requested by PeptideMT | [15 method records](peptidemt_inventory.md) | [Catalogue decisions](engine_inventory.md#methods-requested-by-peptidemt) and [Peptriever example](peptidemt_inventory.md#peptriever) |
 | Evaluate a technology | [Provider inventory](engine_inventory.md) | [Integration policy](engine_integration.md), [Boltz](boltz.md) and [AlphaFold](alphafold.md) |
 | Collaborate across MolI | [Boundaries](boundaries.md) | [Reference cases](reference_cases.md) |

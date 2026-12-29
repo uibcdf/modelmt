@@ -43,8 +43,9 @@ add three. The [experimental package](offline.md#reproduce-the-controls)
 adds five [integration checks](evidence/test_profiles.py) and five
 [consumer controls](evidence/test_consumer.py).
 Ordinary pytest also runs three launcher regressions,
-four [collection checks](collective_analysis.md) and five
-[synthetic life cycle checks](evidence/test_lifecycle.py).
+four [collection checks](collective_analysis.md), five
+[synthetic life cycle checks](evidence/test_lifecycle.py) and the
+[proposal attribution checks](pepmlm.md#reproduce-the-example).
 The [optional capture comparison](optional_engine_review.md#editable-reader-check)
 runs separately from the dedicated replay and needs Recorda.
 

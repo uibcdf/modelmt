@@ -71,6 +71,14 @@ results, batch retries and the scope of a correction. They require no
 original files. These are checks on the example records. They exercise
 no installed catalogue, adapter or runtime.
 
+**Separate proposal review, 28 December 2026.** [ModelMT #15](https://git.uibcdf.org/MolI/modelmt/issues/15)
+adds an [invented delivery](proposals.json) and a [reader for this example](review_proposals.py).
+The [checks](test_proposals.py) verify relocation and detect a changed
+assignment between repeated identities. They run under ordinary pytest,
+independently of the reference study and its replay counts. See the
+[PepMLM review](../pepmlm.md#reproduce-the-example) for commands, expected
+results and the distinction from a native export.
+
 **Replay correction, 15 December 2026.** In [the initial revision](https://git.uibcdf.org/MolI/modelmt/commit/31cf9b5f03fb9ba594642ede30f07e951bdae9be)
 an inherited `PYTEST_ADDOPTS="-k strict_thresholds"` produced a successful
 one-test subset even with an invalid dataset path. The original four-test

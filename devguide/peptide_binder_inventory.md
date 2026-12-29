@@ -11,8 +11,9 @@ The 35 entries cover the [15 records requested by PeptideMT](peptidemt_inventory
 and 20 additional records. The selection draws on the [PeptideMT index at
 `f2a0d16`](https://git.uibcdf.org/MolI/peptidemt/src/commit/f2a0d160b8c7d7b42e03df7ce2535a23f46eab28/devguide/scientific_resources/tools/README.md) and primary studies.
 The questions in the tables are proposed checks on saved results. The
-review provides no performance ranking. For implemented operations see
-[what ModelMT can verify today](#what-modelmt-can-verify-today).
+review provides no performance ranking. See the [first three software
+reviews](#first-three-software-reviews) and [what ModelMT can verify
+today](#what-modelmt-can-verify-today).
 
 | What are you looking for? | Entries |
 | --- | ---: |
@@ -158,6 +159,33 @@ peptide.
 | [BoltzGen](https://doi.org/10.1101/2025.11.20.689494) (preprint) | Model | Proposed molecular identities and structures, including peptides | Is an original proposal distinguishable from a later prediction of its structure? | [Deferred](peptidemt_inventory.md#boltzgen) |
 | [ProteinMPNN](https://doi.org/10.1126/science.add2187) | Model | Sequences associated with a supplied protein structure | Which chains and positions belong to the supplied structure and to each sequence? | [Deferred](peptidemt_inventory.md#proteinmpnn) |
 | [RFdiffusion](https://doi.org/10.1038/s41586-023-06415-8) | Model | Protein backbone proposals in the original study | Can a later sequence assignment be traced to the right backbone and producer? | [Deferred](peptidemt_inventory.md#rfdiffusion) |
+
+## First three software reviews
+
+[ModelMT #15](https://git.uibcdf.org/MolI/modelmt/issues/15) records the
+engineering priorities for PeptideMT. Each review asks a different
+question about attribution. The order reflects the scope of the records
+to compare. Each case stands alone.
+
+1. **[PepMLM](pepmlm.md)**. Can two occurrences of the same identity
+   retain distinct scores, with no coordinates required? The [invented
+   example](pepmlm.md#reproduce-the-example) checks this. A native export,
+   terms for specific artifacts and Python compatibility remain open.
+2. **[DiffPepBuilder](peptidemt_inventory.md#diffpepbuilder)**. Can a
+   reader associate a proposal with its own structures and mappings
+   after files change order? The [PeptideMT card](https://git.uibcdf.org/MolI/peptidemt/src/commit/f2a0d160b8c7d7b42e03df7ce2535a23f46eab28/devguide/scientific_resources/tools/diffpepbuilder.md)
+   distinguishes the code and parameter deposit. This review still needs
+   an independently documented association. Two structures of one proposal
+   must count as [one proposed identity](architecture_cases.md#a-proposed-identity-with-two-structures).
+3. **[PepPrCLIP](peptidemt_inventory.md#pepprclip)**. Can a reader
+   identify the collection revision, candidate and scoring component behind
+   a reported rank? The [PeptideMT card](https://git.uibcdf.org/MolI/peptidemt/src/commit/f2a0d160b8c7d7b42e03df7ce2535a23f46eab28/devguide/scientific_resources/tools/pepprclip.md)
+   leaves the exact artifacts unresolved. Preserve the rank with its
+   original collection and reject attempts to assign it to a different
+   collection. Keep the workflow name as provenance.
+
+These priorities leave the 35 records and the existing profile decisions
+unchanged. None of these three has a qualified runtime in ModelMT.
 
 ## What ModelMT can verify today
 

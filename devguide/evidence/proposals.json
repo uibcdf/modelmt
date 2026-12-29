@@ -1,0 +1,17 @@
+{
+  "schema": "example.proposals@1",
+  "result_id": "demo-result",
+  "run_id": "demo-run",
+  "generator": {"name": "example/generator", "revision": null, "reason": "not_recorded"},
+  "attempts": [
+    {"attempt_id": "a3", "status": "available", "output_id": "p3", "identity": "object-B"},
+    {"attempt_id": "a4", "status": "failed", "reason": "interrupted"},
+    {"attempt_id": "a1", "status": "available", "output_id": "p1", "identity": "object-A"},
+    {"attempt_id": "a2", "status": "available", "output_id": "p2", "identity": "object-A"}
+  ],
+  "scores": [
+    {"output_id": "s2", "subject": "p2", "producer": "example/scorer@1", "definition": "example/number@1", "status": "available", "value": 7},
+    {"output_id": "s1", "subject": "p1", "producer": "example/scorer@1", "definition": "example/number@1", "status": "available", "value": 0},
+    {"output_id": "s3", "subject": "p3", "producer": "example/scorer@1", "definition": "example/number@1", "status": "unavailable", "value": null, "reason": "not_reported"}
+  ]
+}

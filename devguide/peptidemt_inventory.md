@@ -151,6 +151,10 @@ reports differing use statements for an earlier manuscript and the
 artifact, check the applicable terms and attribute a saved score to
 the correct proposal.
 
+The [follow-up review](pepmlm.md) distinguishes the publication, code
+snapshot and model card. The [invented example](pepmlm.md#reproduce-the-example)
+checks attribution while leaving the original decision in place.
+
 ### Peptriever
 
 [Gurvich et al. (2024)](https://doi.org/10.1093/bioinformatics/btae303)

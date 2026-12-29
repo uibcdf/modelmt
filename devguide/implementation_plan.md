@@ -21,6 +21,7 @@ team. Each row can advance as its inputs become available.
 | First | [Original Boltz-2 sample audit](#check-an-original-boltz-export) | Awaiting files | Authorized export and independent sample records |
 | In parallel | [Installed offline operations](#verify-an-installed-reader) | Source integration tested | Clean installation with a compatible MolSysMT reader |
 | In parallel | [First receiving component](#verify-use-by-another-component) | ModelMT example only | A receiving team and its own public operation |
+| In parallel | [PeptideMT result reviews](peptide_binder_inventory.md#first-three-software-reviews) | [PepMLM source review and invented example](pepmlm.md) | Independent original records before any claim of native support |
 | Next | [Common and family APIs](#decide-which-family-operations-to-expose) | Proposed | A specific native distinction and evidence from two families for any shared behavior |
 | Next | [Assessment recovery](#recover-and-compare-assessments) | Recalculation tested | Retained assessments with mappings, references and denominators |
 | Later | [BindingMT and Praxis](#3-demonstrate-one-real-cross-component-handoff) | Proposed | Agreed partner roles, joint evidence and a protocol reference |
@@ -258,7 +259,7 @@ across tasks. These are design checks under [MolSysSuite #146](https://git.uibcd
 
 | Consumer | Evidence now | What would justify sharing |
 | --- | --- | --- |
-| PeptideMT | [Proposed identity example](architecture_cases.md#a-proposed-identity-with-two-structures) | Recover one child and two samples. Reject an incorrect parent. Leave selection to PeptideMT. |
+| PeptideMT | [Score attribution example](pepmlm.md#what-the-reviewer-retained) and [one identity with two structures](architecture_cases.md#a-proposed-identity-with-two-structures) | Preserve separate occurrences, scores and missing values. Recover one child and two samples. Reject an incorrect parent. Leave selection to PeptideMT. |
 | ProteinMT | [Invented ESM-2 example](evidence/model_cases.md#reading-outputs-without-coordinates) | Check an original export for layer, token map and missing positions even when pooled values agree. |
 | ViableMT | [Eight retained ADMET-AI profiles](evidence/model_cases.md#reading-outputs-without-coordinates) | Keep all eight results despite four native IDs. Recover occurrences and endpoints without inventing coordinates. ViableMT interprets the findings. |
 
