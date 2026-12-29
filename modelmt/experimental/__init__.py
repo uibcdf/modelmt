@@ -9,6 +9,7 @@ from .assets import (
     ModelAssets,
     open_asset_registry,
 )
+from .assistance import TechnologyHelp, assist, list_technologies
 from .catalogue import (
     ProfileCapabilities,
     get_capabilities,
@@ -60,7 +61,9 @@ __all__ = [
     "RequestResolution",
     "ReviewReport",
     "SiteMatch",
+    "TechnologyHelp",
     "assess",
+    "assist",
     "check_request",
     "example_report",
     "get_capabilities",
@@ -68,6 +71,7 @@ __all__ = [
     "inspect_provider",
     "list_profiles",
     "list_report_guides",
+    "list_technologies",
     "open_asset_registry",
     "open_prediction",
     "open_report",

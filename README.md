@@ -15,12 +15,19 @@ same molecular question. PeptideMT, BindingMT and ProteinMT
 could use the same operations while retaining their own scientific
 decisions. Researchers could also use ModelMT directly without an agent.
 
-**Read a report in plain English.** Try an invented example from the
-repository root or an installation of this development version.
+**Explore ModelMT.** From the repository root or an installation of
+this development version, list the available technologies, check what
+one supports and ask about a single output of an invented example.
 
 ```bash
-python -m modelmt.experimental --example PepMLM
+python -m modelmt.experimental
+python -m modelmt.experimental --technology PepMLM
+python -m modelmt.experimental --example PepMLM --output s1
 ```
+
+The [Python assistant](devguide/assistance.md) offers the same guidance,
+including a JSON summary for other components. It checks the local
+environment only when you explicitly choose a catalogue profile to inspect.
 
 The [four report guides](devguide/reports.md) also cover DiffPepBuilder,
 PepPrCLIP and BindCraft. They explain which attempt produced each record,

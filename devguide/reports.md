@@ -17,7 +17,9 @@ The report links score `s1` with value **0** to `p1`, and `s2` with value
 The last attempt was interrupted and has no proposal. A review that kept
 only one number per identity would lose information.
 
-Run `python -m modelmt.experimental` to list the examples. Replace
+Run `python -m modelmt.experimental` to list the report guides and
+catalogue names. For [one output](assistance.md#understand-one-output),
+add `--output s1` to the example command above. Replace
 `PepMLM` with another name to see its explanation. The same four
 [guides](../modelmt/experimental/report_guides.py) are available from Python.
 
@@ -54,6 +56,8 @@ assert review.outputs["s3"].reason == "not_reported"
 ```
 
 The terminal displays the same explanation followed by the result ID.
+Use `mmt.assist("PepMLM").open_report(path, manifest_sha256=expected)`
+when the caller also needs to reject a report about a different technology.
 Use `attempts`, `outputs` and `summary` for programmatic checks. The wording
 of the English explanation can change. An output's `subject` is a proposal
 ID. Match it to `attempt.proposal_id`, even when rows occur out of order.

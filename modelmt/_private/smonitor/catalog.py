@@ -34,6 +34,11 @@ CODES = {
 }
 SIGNALS = {}
 REASONS = {
+    "technology": "Choose one name from list_technologies() or run python -m modelmt.experimental to list the choices.",
+    "technology_profile": "Select a profile listed for this technology before inspecting the environment.",
+    "no_inspection": "Only a review guide is available. There is no software profile to inspect.",
+    "technology_report": "The selected technology has no ModelMT review guide. Check its catalogue profiles.",
+    "report_mismatch": "The verified report names a different technology. Check the selection and original receipt.",
     "report_technology": "Choose PepMLM, DiffPepBuilder, PepPrCLIP or BindCraft from list_report_guides().",
     "report_file": "Supply one regular local review file of at most 1 MiB.",
     "report_pin": "The report differs from the expected SHA-256. Check the original receipt.",

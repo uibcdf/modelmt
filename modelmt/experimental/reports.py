@@ -12,7 +12,7 @@ from smonitor import signal
 
 from .._private.manifests import decode_manifest, read_manifest
 from ..exceptions import EvidenceError
-from .report_guides import ReportGuide, _explain, _guide
+from .report_guides import ReportGuide, _explain, _explain_output, _guide
 
 
 @dataclass(frozen=True, slots=True)
@@ -261,6 +261,12 @@ class ReviewReport:
     def explain(self) -> str:
         """Describe the reported evidence, missing observations and limits in plain English."""
         return _explain(self)
+
+    @signal(tags=["modelmt", "reports"])
+    def explain_output(self, *, result_id, output_id) -> str:
+        """Check a two-part reference and explain only its own occurrence and limits."""
+        output = self.get_output(result_id=result_id, output_id=output_id)
+        return _explain_output(self, output)
 
 
 @signal(tags=["modelmt", "reports"])

@@ -290,3 +290,18 @@ assert not attempts and not {'boltz', 'torch', 'molsysmt'}.intersection(sys.modu
         check=False,
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_assistance_distinguishes_python_incompatibility_and_no_adapter(site):
+    _layout(site, version="2.14.0", requires="<3")
+    info = mmt.assist("Boltz", inspect_profile="modelmt/boltz-2-community@1")
+    data = info.to_dict()
+    local = data["inspection"]
+    assert local["provider_status"] == "incompatible_python"
+    assert local["version"] == "2.14.0" and local["requires_python"] == "<3"
+    assert "unreviewed_version" in local["reasons"]
+    assert data["execution_reason"] == "no_execution_adapter"
+    assert str(site) not in str(data) and str(site) not in info.explain()
+    assert "excludes this Python" in info.explain()
+    assert "differs from the one reviewed" in info.explain()
+    assert "boltz" not in sys.modules

@@ -315,3 +315,43 @@ def test_terminal_never_prints_unverified_values(tmp_path):
         result = _cli(*args)
         assert result.returncode == 2 and result.stdout == ""
         assert result.stderr.count(message) == 1 and "Traceback" not in result.stderr
+
+
+def test_terminal_discovers_names_and_reports_capabilities():
+    names = _cli("--json")
+    assert names.returncode == 0
+    assert json.loads(names.stdout) == {"technologies": list(mmt.list_technologies())}
+    info = mmt.assist("PepMLM")
+    text = _cli("--technology", "pepmlm")
+    assert text.returncode == 0 and text.stdout == info.explain() + "\n"
+    data = _cli("--technology", "PepMLM", "--json")
+    assert data.returncode == 0 and json.loads(data.stdout) == info.to_dict()
+    ref = "modelmt/alphafold-db@1"
+    check = _cli("--technology", "AlphaFold", "--inspect", ref, "--json")
+    assert check.returncode == 0
+    selected = json.loads(check.stdout)["inspection"]
+    assert selected["profile"] == ref and selected["reasons"] == ["external_reader"]
+
+
+def test_terminal_checks_name_before_explaining_one_output(tmp_path):
+    report = mmt.example_report("PepMLM")
+    path = tmp_path / "copy.json"
+    path.write_bytes(report.raw)
+    saved = ["--report", path, "--sha256", report.manifest_sha256]
+    text = report.explain_output(result_id=report.result_id, output_id="s1")
+    for selection in (["--example", "PepMLM"], [*saved, "--technology", "PepMLM"]):
+        result = _cli(*selection, "--output", "s1")
+        assert result.returncode == 0
+        assert result.stdout == text + "\n\nResult ID  " + report.result_id + "\n"
+    for args, diagnostic in (
+        ([*saved, "--technology", "BindCraft"], "different technology"),
+        ([*saved, "--output", "wrong"], "same saved review"),
+        (["--inspect", "modelmt/boltz-2-original@1"], "--technology"),
+        (["--technology", "Boltz", "--inspect", "Boltz"], "Several profiles"),
+        (["--output", "s1"], "Select an"),
+        (["--example", "PepMLM", "--json"], "Use --json"),
+    ):
+        failure = _cli(*args)
+        assert failure.returncode == 2 and not failure.stdout
+        assert diagnostic in failure.stderr and "object-A" not in failure.stderr
+        assert "Traceback" not in failure.stderr

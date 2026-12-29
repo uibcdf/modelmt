@@ -9,6 +9,7 @@ records the [first manifest review](development.md#package-adoption). See the [o
 
 | Experimental operation | Provider and access | Evidence |
 | --- | --- | --- |
+| `list_technologies`, `assist` and `ReviewReport.explain_output` | Local descriptions and existing ModelMT review records. An explicit profile delegates to `get_capabilities`. No new provider, dependency or execution route. | [Assistance](assistance.md) and [selection controls](../tests/test_assistance.py) |
 | `open_prediction` and `Prediction.to_molsys` | [MolSysMT Python reader](https://git.uibcdf.org/MolI/molsysmt/src/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1/molsysmt/build/load_structure_prediction.py) for a local manifest, then `molsysmt.copy` for a selected view | [Direct read](evidence/test_model_cases.py) and [ModelMT read](evidence/test_profiles.py) of artificial input, with missing slots, changed bytes and index checks |
 | `assess` | ModelMT assessment using `molsysmt.get` and `molsysmt.structure.get_distances` for two single-frame native systems | [Reference control](evidence/test_reference.py) and [mapped comparison](offline.md#compare-explicitly-mapped-sites) with explicit quantities and support |
 | `inspect_provider` | DepDigest discovery of the `boltz` import and ModelMT checks of the selected Python distribution | [Identity controls](../tests/test_providers.py) and [static wheel comparison](evidence/boltz_python.md#distribution-inspection) |

@@ -25,6 +25,7 @@ and representation data. No live provider has been qualified.
 | I want to… | Start here | Then inspect |
 | --- | --- | --- |
 | Run the experimental package | [Offline examples](offline.md) | [Integration checks](evidence/test_profiles.py) and [development](development.md) |
+| Find out what I can do with a technology | [Assistance in Python and the terminal](assistance.md) | [One output](assistance.md#understand-one-output) and [a structured answer](assistance.md#use-the-answer-in-another-component) |
 | Understand a saved review in plain English | [Four reports in Python or the terminal](reports.md) | [File format](reports.md#what-can-i-open) and [reader tests](../tests/test_reports.py) |
 | Verify a deposited result in a fresh process | [Standalone consumer](offline.md#verify-a-deposit-from-a-separate-program) | [Original files](evidence/README.md#source-and-provenance) and [receiving controls](evidence/test_consumer.py) |
 | Identify a local Boltz distribution without importing it | [Provider inspection](providers.md) | [Identity controls](../tests/test_providers.py) and [wheel comparison](evidence/boltz_python.md#distribution-inspection) |

@@ -90,15 +90,62 @@ def _describe(output):
     )
 
 
+def _title(report):
+    title = "Invented example" if report.example else "Saved review"
+    return [
+        f"{report.guide.technology} ({report.guide.kind})  |  {title}",
+        f"Run {report.run_id or 'unknown'}, revision {report.revision or 'unknown'}.",
+    ]
+
+
+_LIMITS = (
+    "ModelMT checked the report bytes and internal links. The sources remain unverified.",
+    "These records alone cannot establish binding or biological activity.",
+)
+
+
+def _explain_output(report, output):
+    # The reader requires one and only one occurrence for every subject.
+    attempt = next(a for a in report.attempts if a.proposal_id == output.subject)
+    lines = [
+        *_title(report),
+        f"Attempt {attempt.attempt_id} recorded proposal {attempt.proposal_id} ({attempt.identity}).",
+        _describe(output),
+        "",
+        report.guide.interpretation,
+    ]
+    if any(a.identity == attempt.identity and a != attempt for a in report.attempts):
+        lines.append(
+            "This identity occurs again. The output belongs only to the proposal shown here."
+        )
+    if output.status == "unavailable":
+        lines.append(
+            "There is no value for this output. The proposal was recorded successfully."
+        )
+    elif output.kind == "score":
+        lines.append(
+            "Check the named definition for the scale. This report gives no uncertainty or calibration."
+        )
+    elif output.kind == "structure":
+        lines.append("Only the reference was read. No coordinates were opened.")
+        if output.mapping is None:
+            lines.append("The report gives no mapping for this structure.")
+    elif output.kind == "rank":
+        lines.append(
+            "Positions start at one. The collection may include items absent from this report."
+        )
+    if output.producer is None:
+        lines.append("The report does not identify the source of this output.")
+    return "\n".join((*lines, "", *_LIMITS))
+
+
 def _explain(report):
     by_subject = defaultdict(list)
     for output in report.outputs.values():
         by_subject[output.subject].append(output)
     counts = report.summary
-    title = "Invented example" if report.example else "Saved review"
     lines = [
-        f"{report.guide.technology} ({report.guide.kind})  |  {title}",
-        f"Run {report.run_id or 'unknown'}, revision {report.revision or 'unknown'}.",
+        *_title(report),
         f"Attempts {counts.attempts}, failed {counts.failed}. "
         f"Proposals {counts.proposals}, distinct identities {counts.identities}.",
         f"Outputs available {counts.available}, unavailable {counts.unavailable}.",
@@ -139,11 +186,4 @@ def _explain(report):
             f"{attempt.attempt_id}  Proposal {attempt.proposal_id} ({attempt.identity})"
         )
         lines.extend(_describe(o) for o in by_subject[attempt.proposal_id])
-    lines.extend(
-        (
-            "",
-            "ModelMT checked the report bytes and internal links. The sources remain unverified.",
-            "These records alone cannot establish binding or biological activity.",
-        )
-    )
-    return "\n".join(lines)
+    return "\n".join((*lines, "", *_LIMITS))

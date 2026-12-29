@@ -11,6 +11,7 @@ structure to assess can start directly with that evidence. The
 
 | Question | Proposed operation | Return and decisive guard |
 | --- | --- | --- |
+| What can I do with this technology today? | [`list_technologies` and `assist`](assistance.md) | Review guides, exact profiles and limitations. Only an explicitly selected profile can trigger a local check. |
 | Which profiles fit my task and representation? | `list_profiles`, `get_profile` | List matching [descriptions](model_catalogue.md#what-to-keep-for-a-profile) or retrieve one exact revision. Leave local availability unknown until checked. |
 | Can this installation read the files or perform inference? | `get_capabilities` | Separate reader, runtime, asset, permission and validation evidence for the selected profile. Identify the environment and time of each check. |
 | Does this copy match the declared asset revision? | `open_asset_registry`, `verify_assets` | [Compare files by role, size and digest](assets.md). Keep byte verification separate from permission and model execution. |

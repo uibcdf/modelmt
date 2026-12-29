@@ -21,6 +21,10 @@ operations below are questions for that design review.
 
 ## Which API should a caller use?
 
+For a working entry point, start with [`modelmt.experimental.assist`](assistance.md).
+It combines the current catalogue and review guides, explains the scope
+of each route and can report the result of an explicit software check.
+
 **The task defines the operation. The profile identifies the route and
 its limits. The family module explains native details.** A scientist and a
 MolSysSuite component should be able to make the same calls directly.

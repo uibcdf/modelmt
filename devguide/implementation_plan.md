@@ -48,6 +48,7 @@ can execute a model.
 
 | Area | Available evidence | Remaining limit |
 | --- | --- | --- |
+| [Assistance](assistance.md) · [#18](https://git.uibcdf.org/MolI/modelmt/issues/18) | `list_technologies` and `assist` combine the guides and catalogue. `ReviewReport.explain_output` checks the selected occurrence. | Only documented operations and one explicitly selected profile per inspection. |
 | [Review reports](reports.md) · [#16](https://git.uibcdf.org/MolI/modelmt/issues/16) | `list_report_guides`, `example_report` and `open_report` expose the same evidence as the terminal. | Only ModelMT review files. No provider profiles or native exports are implied. |
 | [Providers](providers.md) · [#5](https://git.uibcdf.org/MolI/modelmt/issues/5) | `inspect_provider` checks the selected Boltz distribution without importing the engine. | The installed package cannot identify the producer of an archive. |
 | [Catalogue](model_catalogue.md) · [#6](https://git.uibcdf.org/MolI/modelmt/issues/6) | `list_profiles`, `get_profile` and `get_capabilities` distinguish five profiles. Boltz has one archive profile and two local Python profiles. | A family name leaves the implementation or format unresolved. |
